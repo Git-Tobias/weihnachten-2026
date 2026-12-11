@@ -5,7 +5,8 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 
 ## Spielen
 - Online über GitHub Pages: `https://git-tobias.github.io/weihnachten-2026/`
-- Spielleitung (Kapitel springen, Orte/Geschenke freischalten, Reset): URL mit `?admin` aufrufen.
+- Spielleitung (Kapitel springen, Orte/Geschenke freischalten, Stationen testen, Reset): URL mit `?admin` aufrufen.
+  „Stationen testen“ spielt Rätsel/Minispiele ohne Belohnung; „Rätsel-Vorlagen“ sind Beispiele, die noch nicht in der Story vorkommen.
 - Lokal testen: im Ordner `python3 -m http.server` starten und `http://localhost:8000` öffnen
   (ES-Module funktionieren nicht per Doppelklick auf `index.html`).
 

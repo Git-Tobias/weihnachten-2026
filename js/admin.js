@@ -5,6 +5,7 @@ import { state, apply, save, reset, replaceState, emit } from './state.js';
 import { el, toast, ask, openModal, closeModal } from './ui.js';
 import { runStation, completeStation, runGame } from './engine.js';
 import { puzzles } from './data/puzzles.js';
+import { minigames } from './minigames/index.js';
 import { selfcheck } from './selfcheck.js';
 import { playIntro } from './scenes/intro.js';
 import { scrollToLoc } from './world.js';
@@ -44,8 +45,13 @@ function render() {
       ${locations.map((l) => `<button class="${state.unlocked.includes(l.id) ? 'on' : ''}" data-act="loc" data-v="${l.id}">${l.name}</button>`).join('')}
       <button data-act="unlock-all">Alle freischalten</button>
     </div></section>
-    <section><h3>Rätsel testen <small>(ohne Belohnung)</small></h3><div class="adm-row">
-      ${Object.entries(puzzles).map(([id, p]) => `<button data-act="puzzle" data-v="${id}">${p.title}</button>`).join('')}
+    <section><h3>Stationen testen <small>(ohne Belohnung, Spielstand bleibt gleich)</small></h3><div class="adm-row">
+      ${Object.entries(stations).filter(([, st]) => st.game !== 'test').map(([id, st]) =>
+        `<button data-act="try" data-v="${id}">${id}: ${st.puzzle ? puzzles[st.puzzle]?.title : st.opts?.title || minigames[st.game]?.name.split(':')[0]}</button>`).join('')}
+    </div></section>
+    <section><h3>Rätsel-Vorlagen <small>(noch nicht in der Story)</small></h3><div class="adm-row">
+      ${Object.entries(puzzles).filter(([id]) => !Object.values(stations).some((st) => st.puzzle === id))
+        .map(([id, p]) => `<button data-act="puzzle" data-v="${id}">${p.title}</button>`).join('')}
     </div></section>
     <section><h3>Selbsttest <small>(prüft Story-Daten, Verzeichnisse, Grafik)</small></h3>
       <div class="adm-row"><button data-act="check">Jetzt prüfen</button></div>
@@ -75,6 +81,13 @@ async function onClick(e) {
     case 'station': hide(); if (stations[v]) await runStation(v); return;
     case 'reward': hide(); await completeStation(v); return;
     case 'puzzle': hide(); await runGame(puzzles[v].game || 'quiz', puzzles[v]); return;
+    case 'try': {
+      hide();
+      const st = stations[v];
+      if (st.puzzle) await runGame(puzzles[st.puzzle].game || 'quiz', puzzles[st.puzzle]);
+      else await runGame(st.game, { ...st.opts, station: v });
+      return;
+    }
     case 'check': checkResult = selfcheck(); break;
     case 'intro': hide(); await playIntro(); return;
     case 'intro-dialog': hide(); scrollToLoc('absturz'); await dialog.play('intro'); return;
