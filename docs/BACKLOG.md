@@ -5,14 +5,15 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 ## Geplant (Etappen)
 - ☑ Etappe 3: Kapitel 2 (Bettina) – Glocken-Simon mit Gitarre, Wechselgeld + Plätzchen-Memory in der Bäckerei, Couch-Krimi bei Frieda
 - ☑ Etappe 4: Kapitel 3 (Steffen) – W20-Logikrätsel, Kino-Filmriss, Badminton-Reaktion; Finale mit Startcheckliste und Abflug
-- ☐ Etappe 5: `print.html` (A4-Etiketten), Feinschliff, Testdurchlauf
+- ☑ Etappe 5: `print.html` (A4-Etiketten), Feinschliff, Gesamttest
+- ☐ Probedurchlauf von Tobi am Laptop (bis 21.12.)
 
 ## Verbesserungen
 - ☐ Echte Aufnahmen (CC0/gemeinfrei) als Alternative zur Synth-Musik
 - ☐ Leerlauf-Hinweis: Nach 2 Minuten ohne Fortschritt blinkt die nächste Figur stärker
 - ☐ Kamerafahrt zum neu freigeschalteten Ort
 - ☐ Figuren-Gesten (Weihnachtsmann winkt, Pixel blättert im Klemmbrett)
-- ☐ Fortschrittsanzeige im Titelbildschirm (z. B. „3/9 Geschenke“)
+- ☑ Fortschrittsanzeige im Titelbildschirm (9 Symbole + „x von 9 Geschenken gefunden“)
 - ☑ Weitere Dorfbewohner: Bürgermeister, Tüftlerin Tilda, Camper Henk, Küster Klöppel, Bäckerin Hanne, Frieda Federbett, Lotte Leinwand (Kino), Spielleiter Bodo, Trainer Udo
 - ☑ Nebenfiguren für die Orte von Kapitel 2/3: Elf Klingel (Glockenturm), Elf Streusel (Bäckerei), Elf Popcorn + Elf Abspann (Kino), Goblin Grubbel (Elf Zipfel, Saaltür)
 - ☐ Rollenrennen: Bestzeit speichern und im Finale zeigen
@@ -37,13 +38,19 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☑ Premiere im Kino: „Die Bergwacht von Frostwinkel – Der Kinofilm“, Frieda schläft natürlich ein.
 
 ## Ideen nach Etappe 4 (11.12.)
-- ☐ „!“-Markierung pro Figur verschiebbar machen (bei Bodo mit Zauberhut überdeckt sie ein Stück der Kino-Leuchtschrift)
+- ☑ „!“-Markierung pro Figur verschiebbar (`markAt`), bei Bodo genutzt
 - ☐ Finale: Dorfbewohner stehen beim Abflug an der Absturzstelle und winken (jetzt nur in der Startcheckliste zu sehen)
-- ☐ Nach dem Finale: Titelbild zeigt „9/9 – Frohe Weihnachten“ und einen Knopf „Abflug noch mal ansehen“
+- ☑ Nach dem Finale: Titelbild zeigt „Frohe Weihnachten!“, 9/9 und „Abflug noch mal ansehen“
 - ☐ Badminton: längste Serie merken und im Finale anzeigen
-- ☐ Nach dem Finale neue Quatsch-Sprüche (Udo im Kino, Grubbel als Drache, Frieda wach)
+- ☑ Nach dem Finale: Abschiedssätze von 10 Dorfbewohnern, Lage-Ticker mit Abflug-Meldungen
+
+## Ideen nach Etappe 5 (11.12.)
+- ☐ Wandernde Elfen (Popcorn, Abspann) laufen manchmal vor Lotte/Zipfel/Bodo und fangen den Klick ab → ggf. beim Hover kurz anhalten oder hinter die Figuren legen
+- ☐ Lösungsblatt für die Spielleitung (alle Antworten auf einer Seite, druckbar)
+- ☐ Gesamttest in der GitHub Action (dauert ca. 6 Minuten)
 
 ## Erledigt
+- ☑ Etappe 5: Etiketten-Seite, Titelbild mit Fortschritt, Abschiedssätze, Ticker nach Spielstand, Baum-Stern-Fehler behoben, Gesamttest-Skript – 11.12.
 - ☑ Etappe 4: Kapitel 3 mit 3 Geschenk-Stationen, 3 Zwischen-Rätseln, 4 neuen Figuren, 2 Quatsch-Elfen und Finale (Startcheckliste + Abflug) – 11.12.
 - ☑ Etappe 3: Kapitel 2 mit 3 Geschenk-Stationen, 3 Zwischen-Rätseln, 3 neuen Figuren und 2 Quatsch-Elfen – 11.12.
 - ☑ Zwischen-Rätsel in Kapitel 1 (Tür-Passwort, Eis-Prüftrupp, Kasimirs Lied) – 11.12.

@@ -58,6 +58,7 @@ function render() {
       ${checkResult ? `<ul class="adm-check">${checkResult.length ? checkResult.map((r) => `<li class="${r.level === 'Fehler' ? 'bad' : ''}"><b>${r.level}:</b> ${r.m}</li>`).join('') : '<li class="ok">Alles in Ordnung ✓</li>'}</ul>` : ''}
     </section>
     <section><h3>Sonstiges</h3><div class="adm-row">
+      <button data-act="print">Etiketten drucken</button>
       <button data-act="intro">Intro abspielen</button>
       <button data-act="intro-dialog">Intro-Dialog</button>
       <button data-act="export">Spielstand kopieren</button>
@@ -72,6 +73,7 @@ async function onClick(e) {
   const v = b.dataset.v;
   switch (b.dataset.act) {
     case 'close': hide(); return;
+    case 'print': window.open('print.html', '_blank'); return;
     case 'chapter': apply(`chapter:${v}`); break;
     case 'loc':
       if (state.unlocked.includes(v)) apply(`lock:${v}`); else apply(`unlock:${v}`);

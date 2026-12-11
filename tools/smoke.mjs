@@ -54,6 +54,12 @@ for (const [w, h] of VIEWPORTS) {
     const problems = await page.evaluate(async () => (await import('./js/selfcheck.js')).selfcheck());
     problems.filter((p) => p.level === 'Fehler').forEach((p) => R.err('js/selfcheck.js', p.m));
 
+    // Klickflächen: Eine riesige Fläche verdeckt Nachbarn (z. B. Baum über Schlitten, weil ein Teil an den Nullpunkt gesprungen ist)
+    const huge = await page.evaluate(() => [...document.querySelectorAll('#layer-world [data-hs]')].map((g) => {
+      const r = g.firstElementChild; return { id: g.dataset.hs, w: +r.getAttribute('width'), h: +r.getAttribute('height'), x: +r.getAttribute('x') };
+    }).filter((r) => r.w > 560 || r.h > 800));
+    huge.forEach((r) => R.err(null, `Hotspot ${r.id}: Klickfläche ${Math.round(r.w)}×${Math.round(r.h)} ab x=${Math.round(r.x)} – verdeckt Nachbarn (Teil an falscher Position?)`));
+
     // Story-Anfang: Spiel starten, Intro überspringen, erster Dialog erscheint
     await page.click('[data-a="new"]');
     await page.click('.intro-skip', { timeout: 5000 });
@@ -94,6 +100,13 @@ for (const [w, h] of VIEWPORTS) {
     }
 
     R.info(`${games.length} Minispiele/Rätsel gestartet`);
+
+    // Etiketten-Seite
+    await page.goto(`${base}print.html`);
+    await page.waitForSelector('.label', { timeout: 5000 });
+    const labels = await page.$$eval('.label', (x) => x.length);
+    if (labels !== 9) R.err('print.html', `${labels} statt 9 Etiketten`);
+    await shot('etiketten');
   } catch (e) {
     R.err(null, `Ablauf abgebrochen: ${e.message.split('\n')[0]}`);
     await shot('abbruch');

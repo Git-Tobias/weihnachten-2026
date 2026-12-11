@@ -1,6 +1,6 @@
 // HUD: Titelzeile mit Kapitel, Lage-Ticker, Knöpfe (Notizbuch, Tafel, Ton, Menü) und Ortsleiste.
 import { chapters, locations, ticker } from './data/story.js';
-import { state, on, emit } from './state.js';
+import { state, on, emit, check } from './state.js';
 import { el, icon, toast, anyModal } from './ui.js';
 import * as notebook from './notebook.js';
 import * as board from './giftboard.js';
@@ -30,8 +30,6 @@ export function init({ onMenu }) {
   chapterEl = hud.querySelector('.ch-title');
   statusEl = hud.querySelector('.ch-status');
 
-  const track = hud.querySelector('.ticker-track span');
-  track.textContent = [...ticker, ...ticker].join('   ✦   ');
 
   hud.querySelector('#btn-notebook').onclick = () => { emit('sfx', 'click'); notebook.toggle(); };
   hud.querySelector('#btn-board').onclick = () => { emit('sfx', 'click'); board.toggle(); };
@@ -86,9 +84,18 @@ export function init({ onMenu }) {
 
 const isPanel = (id) => !document.getElementById(id)?.classList.contains('hidden');
 
+/** Lage-Ticker: nur Meldungen, deren Bedingung gerade stimmt. Text nur bei Änderung setzen (sonst springt das Laufband). */
+function updateTicker() {
+  const track = document.querySelector('#hud .ticker-track span');
+  const lines = ticker.filter((t) => typeof t === 'string' || check(t.if)).map((t) => (typeof t === 'string' ? t : t.text));
+  const txt = [...lines, ...lines].join('   ✦   ');
+  if (track.textContent !== txt) track.textContent = txt;
+}
+
 function update() {
   const c = chapters.find((q) => q.id === state.chapter) || chapters[0];
   chapterEl.textContent = c.title;
   statusEl.textContent = c.status;
+  updateTicker();
   placebar.querySelectorAll('.place').forEach((b) => b.classList.toggle('locked', !state.unlocked.includes(b.dataset.loc)));
 }

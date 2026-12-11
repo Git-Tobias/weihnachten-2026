@@ -45,6 +45,7 @@ Jedes Kapitel hat eine eigene Datei (`kapitel1.js` bis `kapitel3.js`, Kapitel 3 
 Nützlich in Hotspots:
 - `show: '!note:zettel1'` – Objekt ist nur sichtbar, solange die Bedingung stimmt (z. B. Zettel verschwindet nach dem Einsammeln)
 - `attention: ['flag:metHenk', '!gift:m3']` – Listen = alle Bedingungen müssen stimmen
+- `markAt: [50, 66]` – „!“-Markierung um x/y Pixel verschieben, falls sie etwas Wichtiges verdeckt
 - `cycle: ['d1', 'd2']` – jeder Klick spielt den nächsten Dialog (macht `nebenfiguren.js` automatisch)
 
 **Kapitelwechsel:** Die letzte Station setzt `chapter:n`, ihr `after`-Dialog setzt `flag:funkeRuft` („!“ über Funke).
@@ -103,12 +104,19 @@ In `music.js` anhängen. Noten in C-Dur als `Ton+Oktave:Dauer` (z. B. `E5:1.5`),
 Die Begleitung wird automatisch gewählt. Echte Aufnahmen (CC0/gemeinfrei): Datei nach `assets/audio/` und
 `{ title: '…', file: 'assets/audio/datei.mp3' }`.
 
+## Lage-Ticker und Etiketten
+- Ticker (`ticker` in `story.js` bzw. den Kapitel-Dateien): Eintrag ist ein Text oder `{ text: '…', if: 'gift:m1' }`.
+  Bedingte Meldungen erscheinen nur, solange die Bedingung stimmt (z. B. „Server piept“ nur bis zum ersten Geschenk).
+- Etiketten: `print.html` liest `js/data/gifts.js`. Titel/Symbol dort ändern, dann stimmen Spiel und Etiketten überein.
+  Drucken: A4 hochkant, Skalierung 100 %, Hintergrundgrafiken an. Titel und Namen lassen sich oben abwählen.
+
 ## Prüf-Tool (Pflicht vor jedem Push)
 ```
 node tools/check.mjs        # Daten, Verweise, Story-Graph, Module – ohne Browser, ohne Abhängigkeiten
 node tools/check.mjs -q     # nur Fehler zeigen (Hinweise zählen nur)
 node tools/smoke.mjs        # Browser (Playwright): Konsole, Selbsttest mit echtem DOM, alle Minispiele, Story-Start
 node tools/smoke.mjs --shots  # zusätzlich Screenshots 1920×1080 + 1440×900 nach tools/out/ (nicht eingecheckt)
+node tools/gesamttest.mjs   # ganzes Spiel von vorn bis zum Abflug (ca. 6 Min.), Option 1440x900 und --shots
 ```
 Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS …`; Exit-Code 1 bei Fehlern.
 **Fehler müssen weg, Hinweise sind Info** (z. B. Platzhalter-Stationen, Rätsel-Vorlagen). Die GitHub Action
@@ -121,6 +129,7 @@ Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS �
 | Dateien & SVG-Verweise | `href/src/url()/fetch()`/Playlist-Dateien existieren; jedes `href="#id"` / `url(#id)` hat ein Ziel |
 | Selbsttest | derselbe Code wie unter `?admin` (`js/selfcheck.js`), Grafik-Infos aus `sprites.svg` und `js/art/` |
 | Verweise, Flags, tote & doppelte Einträge | jede abgefragte Flag/Notiz/Geschenk/Ort wird irgendwo gesetzt; unbekannte Bedingungen (wären immer falsch); unbenutzte Dialoge, Notizen, Figuren, Minispiele; Stationen ohne `station:`-Start; doppelte Schlüssel (auch beim Zusammenführen der Kapitel in `story.js`); Dialog-Fallen (`if` ohne `goto`, unerreichbare Zeilen, doppelte Sprungmarken) |
+| CSS-Animation vs. SVG-Position | kein SVG-Element hat `transform="…"` **und** eine Klasse, deren CSS-Animation `transform` ändert (die Animation würde die Position überschreiben) |
 | Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu |
 | Story-Durchlauf (Graph) | spielt vom Start alle Klick- und Antwort-Kombinationen durch (mit `check`/`apply` aus `state.js`): Geschenke und Finale erreichbar? **Sackgassen** (mit Klickweg)? Dialoge, die nie drankommen? Zustände ohne „!“? |
 
@@ -135,3 +144,4 @@ Was auch im Spiel helfen soll, gehört in `js/selfcheck.js` (läuft dann unter `
 4. **Code-Review** des neuen Codes auf Bugs und doppelten Code.
 5. Gefundene Fehler mit Ursache und Lösung in `docs/LERNLOG.md`, neue Ideen in `docs/BACKLOG.md`.
 6. Nach dem Push: GitHub Action „Prüfung“ grün?
+7. Vor größeren Veröffentlichungen: **`node tools/gesamttest.mjs`** in beiden Auflösungen (spielt alles einmal durch).

@@ -52,6 +52,13 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Mehrstufige Figur ohne ODER-Bedingungen** → `attention` kennt nur UND → wie bei Funke ein Ruf-Flag (`lotteRuft`): wird gesetzt, wenn Lotte etwas Neues hat (Kapitelstart, nach s1), und erst gelöscht, wenn ihr Teil fertig ist (Platzanweisung). So bleibt das „!“ auch nach „Später“ stehen.
 - **Finale ohne Engine-Änderung** → Abflug ist eine Station ohne Geschenk (`game: 'abflug'`), danach `flag:abgeflogen`: Schlitten, Weihnachtsmann und Kasimir verschwinden per `show`, ein Landeplatz-Schild erscheint. `chapter:5` („Frohe Weihnachten!“) ändert den Titel oben links.
 
+## Etappe 5: Feinschliff + Gesamttest (11.12.)
+- **Stern vom Dorfbaum saß oben links in der Ecke, und der Baum schluckte Klicks auf Schlitten, Weihnachtsmann und Pixel** → Die CSS-Animation `star-glow` setzt `transform` und überschreibt damit das `transform="translate(…)"`-Attribut des SVG-Elements: Der Stern sprang an den Nullpunkt, die Klickfläche des Baums (aus `getBBox()`) wuchs auf 1145 × 878 px. Fiel nicht auf, weil Tests Figuren per `interact()` ansprechen statt per Klick. Lösung: Position in ein äußeres `<g transform>`, Animation nur am inneren `<g class>`. Merke: **Nie ein SVG-Element mit `transform`-Attribut per CSS-transform animieren.** `tools/check.mjs` meldet das jetzt („CSS-Animation vs. SVG-Position“), `tools/smoke.mjs` meldet übergroße Klickflächen.
+- **Gesamttest von Anfang bis Ende** → `node tools/gesamttest.mjs [1440x900] [--shots]` startet ein neues Spiel, folgt nur den „!“-Markierungen, wählt immer die erste Antwort und löst jedes Spiel wirklich (ca. 6 Minuten). Prüft nebenbei per `elementFromPoint`, ob eine Figur verdeckt ist. Ergebnis 11.12.: beide Auflösungen 9/9, Finale, Konsole sauber.
+- **Lage-Ticker meldete nach dem Finale noch „Schlitten raucht“** → Ticker-Einträge dürfen `{ text, if }` sein, `hud.js` zeigt nur passende und setzt den Text nur bei Änderung neu (sonst springt das Laufband). Das Prüf-Tool prüft auch diese Bedingungen.
+- **„!“ von Bodo verdeckte die Kino-Leuchtschrift** → neues Hotspot-Feld `markAt: [dx, dy]` verschiebt die Markierung.
+- **Etiketten-Seite** → `print.html` + `js/print.js` nutzen dieselben Daten (`gifts.js`, `symbols.js`) wie die Belohnungskarte. A4 mit `@page { margin: 0 }` und `print-color-adjust: exact`, sonst fehlen beim Drucken die Farbflächen. Das Prüf-Tool zählt `print.html` als zweiten Einstieg (sonst „verwaist“).
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

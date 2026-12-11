@@ -16,6 +16,7 @@ export function collect(g) {
     C(h.show, f, `Hotspot ${id} (show)`);
     (h.talk || []).forEach((t, i) => C(t.if, f, `Hotspot ${id}, talk ${i + 1}`));
   }
+  (g.ticker || []).forEach((t, i) => { if (typeof t === 'object') C(t.if, 'js/data/story.js', `Ticker-Meldung ${i + 1} („${t.text}“)`); });
   for (const [id, lines] of Object.entries(g.dialogs)) {
     const f = g.fileOf('dialogs', id);
     lines.forEach((l, i) => {

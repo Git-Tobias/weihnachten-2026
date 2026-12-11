@@ -72,7 +72,7 @@ export function markt(x) {
     ${lights(tx - 60, G - 360, tx + 70, G - 300, 8, 8, 21)}
     ${lights(tx - 105, G - 240, tx + 110, G - 170, 12, 11, 22)}
     ${lights(tx - 140, G - 110, tx + 150, G - 40, 14, 14, 23)}
-    <g class="tree-star" transform="translate(${tx} ${G - 488})"><polygon points="0,-34 9,-11 33,-11 14,4 21,28 0,14 -21,28 -14,4 -33,-11 -9,-11" fill="#f7d23c" stroke="#f7d23c" stroke-width="5" stroke-linejoin="round"/></g>
+    <g transform="translate(${tx} ${G - 488})"><g class="tree-star"><polygon points="0,-34 9,-11 33,-11 14,4 21,28 0,14 -21,28 -14,4 -33,-11 -9,-11" fill="#f7d23c" stroke="#f7d23c" stroke-width="5" stroke-linejoin="round"/></g></g>
     <g transform="translate(${tx + 60} ${G - 2})"><rect x="-20" y="-30" width="40" height="30" rx="3" fill="#e5484d"/><rect x="-3" y="-30" width="6" height="30" fill="#fff"/></g>
     <g transform="translate(${tx - 70} ${G - 2})"><rect x="-16" y="-24" width="32" height="24" rx="3" fill="#5ad1ff"/><rect x="-16" y="-14" width="32" height="5" fill="#fff"/></g>`)}
   <g transform="translate(${x + 470} ${G})">

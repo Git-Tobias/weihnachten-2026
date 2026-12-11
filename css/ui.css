@@ -185,6 +185,13 @@ body.title-open #placebar { display: none; }
 .title-sub { font-size: 1.5em; color: var(--gold); margin: .4em 0 1.4em; font-weight: 500; }
 .title-buttons { display: flex; flex-direction: column; gap: 1em; align-items: center; }
 .title-hint { margin-top: 2em; opacity: .7; }
+.title-progress { margin: -.6em 0 1.4em; }
+.tp-icons { display: flex; gap: .5em; justify-content: center; }
+.tp-icons span { width: 2.3em; height: 2.3em; border-radius: 50%; background: rgba(255, 255, 255, .12); display: grid; place-items: center; }
+.tp-icons span:not(.got) { opacity: .35; }
+.tp-icons span.got { background: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
+.tp-icons .gift-symbol { width: 1.5em; height: 1.5em; }
+.tp-text { margin-top: .5em; font-size: .95em; opacity: .85; }
 
 /* ── Intro ── */
 .intro { z-index: 75; background: linear-gradient(180deg, #1d1440 0%, #3a2766 40%, #6b3f8f 70%, #c86a8c 100%); backdrop-filter: none; transition: opacity .7s; }

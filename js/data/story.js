@@ -61,19 +61,23 @@ export const notes = {
   },
 };
 
-// Lage-Ticker oben im Bildschirm
+// Lage-Ticker oben im Bildschirm. Eintrag = Text oder { text, if: Bedingung } (wird nur angezeigt, solange sie stimmt)
 export const ticker = [
-  'Schlitten raucht weiterhin, aber stilvoll',
+  { text: 'Schlitten raucht weiterhin, aber stilvoll', if: '!flag:abgeflogen' },
   'Plätzchenvorrat: stabil',
-  'Rentier Kasimir zuletzt am Waldrand gesichtet',
+  { text: 'Rentier Kasimir zuletzt am Waldrand gesichtet', if: 'chapter<4' },
   'Krisenstab empfiehlt: Ruhe bewahren, Glühwein trinken',
   'Lichterkette am Marktplatz flackert planmäßig',
   'Kirchturm meldet: „War nicht meine Schuld“',
-  'Dorfkino zeigt heute: nichts (Projektor verschwunden)',
+  { text: 'Dorfkino zeigt heute: nichts (Projektor verschwunden)', if: '!gift:s1' },
   'Wetter: Schnee, Schnee, gelegentlich Schnee',
   ...k1.ticker,
   ...k2.ticker,
   ...k3.ticker,
+  { text: 'Schlitten 1 gestartet, Kurs Nordpol, Kirchturm weiträumig umflogen', if: 'flag:abgeflogen' },
+  { text: 'Rentier Kasimir zieht allein, Fachwelt gerührt', if: 'flag:abgeflogen' },
+  { text: 'Krisenstab aufgelöst, Megafon bleibt', if: 'flag:abgeflogen' },
+  { text: 'Frostwinkel wünscht frohe Weihnachten', if: 'flag:abgeflogen' },
 ];
 
 // Klickbare Figuren und Objekte in der Welt.

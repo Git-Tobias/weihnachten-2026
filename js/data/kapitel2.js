@@ -7,8 +7,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const ticker = [
-  'Glockenturm spielt seit dem Absturz in Moll',
-  'Bäckerei Zuckerguss: Warteschlange reicht bis zum Rathaus',
+  { text: 'Glockenturm spielt seit dem Absturz in Moll', if: '!gift:b1' },
+  { text: 'Glockenturm wieder in Dur, Küster Klöppel gerührt', if: 'gift:b1' },
+  { text: 'Bäckerei Zuckerguss: Warteschlange reicht bis zum Rathaus', if: '!gift:b2' },
   'Krisenstab lagert Warnbaken in Privatwohnzimmern, Bevölkerung gelassen',
   'Neue Folge „Die Bergwacht von Frostwinkel“: Frieda Federbett schläft bereits',
 ];
@@ -45,6 +46,7 @@ export const hotspots = {
     label: 'Küster Klöppel',
     attention: '!gift:b1',
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'kloeppel_ende' },
       { if: 'gift:b1', dialog: 'kloeppel_idle' },
       { if: 'flag:turmOffen', dialog: 'kloeppel_retry' },
       { if: 'flag:metKloeppel', dialog: 'kloeppel_tuer' },
@@ -64,6 +66,7 @@ export const hotspots = {
     label: 'Bäckerin Hanne',
     attention: '!gift:b2',
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'hanne_ende' },
       { if: 'gift:b2', dialog: 'hanne_idle' },
       { if: 'flag:kasseOk', dialog: 'hanne_retry' },
       { if: 'flag:metHanne', dialog: 'hanne_kasse' },
@@ -74,6 +77,7 @@ export const hotspots = {
     label: 'Frieda Federbett',
     attention: ['gift:b2', '!gift:b3'],
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'frieda_ende' },
       { if: 'gift:b3', dialog: 'frieda_done' },
       { if: 'flag:friedaWach', dialog: 'frieda_retry' },
       { if: 'gift:b2', dialog: 'frieda_wecken' },

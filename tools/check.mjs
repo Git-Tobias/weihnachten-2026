@@ -8,6 +8,7 @@ import { checkRefs } from './lib/refs.mjs';
 import { checkGraph } from './lib/graph.mjs';
 import { checkSyntax, checkImports, checkAssets } from './lib/modules.mjs';
 import { checkPuzzles, checkWuerfel } from './lib/puzzles.mjs';
+import { checkCssTransforms } from './lib/css.mjs';
 
 const report = createReport();
 const run = async (name, fn) => { const R = report.section(name); try { await fn(R); } catch (e) { R.err(null, `Prüfung abgestürzt: ${e.stack?.split('\n').slice(0, 2).join(' ') || e}`); } };
@@ -18,6 +19,7 @@ try { g = await loadGame(); } catch (e) { report.section('Daten laden').err(null
 if (g) {
   await run('Imports & Minispiel-Schnittstelle', (R) => checkImports(g, R));
   await run('Dateien & SVG-Verweise', (R) => checkAssets(g, R));
+  await run('CSS-Animation vs. SVG-Position', (R) => { checkCssTransforms(R); });
   await run('Selbsttest (js/selfcheck.js)', async (R) => {
     const { selfcheck } = await import('../js/selfcheck.js');
     selfcheck(g.env).forEach((p) => (p.level === 'Fehler' ? R.err : R.warn)(null, p.m));

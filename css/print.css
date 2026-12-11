@@ -1,0 +1,50 @@
+/* Etiketten-Seite: A4 hochkant, 3 × 3 Etiketten. Am Bildschirm als Papier-Vorschau. */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('../assets/fonts/fredoka-latin.woff2') format('woff2');
+  font-weight: 300 700;
+}
+@page { size: A4 portrait; margin: 0; }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif; color: #2b2b3a;
+  background: radial-gradient(ellipse at top, #5b4790, #241a45 70%); min-height: 100vh;
+}
+
+.toolbar { max-width: 210mm; margin: 0 auto; padding: 18px 0 14px; color: #fff; }
+.toolbar h1 { margin: 0 0 4px; font-size: 28px; }
+.toolbar p { margin: 0 0 12px; opacity: .8; }
+.opts { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.opts label { cursor: pointer; }
+.opts button, .opts a {
+  font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 8px 22px; cursor: pointer;
+  background: #f7d23c; color: #2b2b3a; text-decoration: none;
+}
+.opts a { background: rgba(255, 255, 255, .15); color: #fff; }
+
+.sheet {
+  width: 210mm; height: 297mm; margin: 0 auto 30px; background: #fff; padding: 9mm 10mm;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+.cut { border: .3mm dashed #b9b4c9; margin: -.15mm; padding: 3.5mm; display: flex; }
+
+.label {
+  flex: 1; border: 2.6mm solid var(--pc); border-radius: 7mm; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3mm;
+  break-inside: avoid;
+}
+.lb-symbol { width: 40mm; height: 40mm; border-radius: 50%; background: var(--pl); display: grid; place-items: center; margin-bottom: 3.5mm; }
+.lb-symbol .gift-symbol { width: 28mm; height: 28mm; }
+.lb-title { font-size: 15.5pt; font-weight: 700; color: var(--pd); line-height: 1.15; }
+.lb-name { margin-top: 2mm; font-size: 13pt; font-weight: 600; color: #fff; background: var(--pc); border-radius: 999px; padding: .6mm 5mm; }
+.lb-foot { margin-top: 3mm; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; opacity: .45; }
+.no-title .lb-title, .no-name .lb-name { display: none; }
+
+@media print {
+  body { background: none; }
+  .toolbar { display: none; }
+  .sheet { margin: 0; box-shadow: none; }
+}

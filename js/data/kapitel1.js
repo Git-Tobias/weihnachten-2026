@@ -9,9 +9,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const ticker = [
-  'Rathaus-Server piept im Dreivierteltakt',
+  { text: 'Rathaus-Server piept im Dreivierteltakt', if: '!gift:m1' },
+  { text: 'Rathaus-Server läuft wieder und heißt jetzt Rudolf', if: 'gift:m1' },
   'Tüftlerwerkstatt meldet Rekordverbrauch: 4000 Watt',
-  'Campingplatz Tannenblick: starke Böen, Zettel bitte festhalten',
+  { text: 'Campingplatz Tannenblick: starke Böen, Zettel bitte festhalten', if: '!gift:m3' },
 ];
 
 export const notes = {
@@ -48,6 +49,7 @@ export const hotspots = {
     label: 'Bürgermeister Brösel',
     attention: '!gift:m1',
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'buergermeister_ende' },
       { if: 'gift:m1', dialog: 'bm_idle' },
       { if: 'flag:metBM', dialog: 'bm_retry' },
       { dialog: 'bm_first' },
@@ -65,6 +67,7 @@ export const hotspots = {
     label: 'Tüftlerin Tilda',
     attention: '!gift:m2',
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'tilda_ende' },
       { if: 'gift:m2', dialog: 'tilda_idle' },
       { if: 'flag:metTilda', dialog: 'tilda_retry' },
       { dialog: 'tilda_first' },
@@ -82,6 +85,7 @@ export const hotspots = {
     label: 'Camper Henk',
     attention: '!flag:metHenk',
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'henk_ende' },
       { if: 'gift:m3', dialog: 'henk_done' },
       { if: 'flag:metHenk', dialog: 'henk_idle' },
       { dialog: 'henk_first' },

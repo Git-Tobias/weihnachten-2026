@@ -80,7 +80,8 @@ function addAttentionMarkers() {
     if (!def?.attention) return;
     const m = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     m.setAttribute('class', 'attn-mark');
-    m.setAttribute('transform', `translate(${b.x + b.width / 2} ${b.y - 34})`);
+    const [dx, dy] = def.markAt || [0, 0]; // optional: „!“ verschieben, falls es etwas verdeckt
+    m.setAttribute('transform', `translate(${b.x + b.width / 2 + dx} ${b.y - 34 + dy})`);
     m.innerHTML = '<g class="attn-bounce"><circle r="22" fill="#f7d23c" stroke="#fff" stroke-width="4"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2b3a">!</text></g>';
     g.append(m);
   });

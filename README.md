@@ -7,6 +7,7 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 - Online über GitHub Pages: `https://git-tobias.github.io/weihnachten-2026/`
 - Spielleitung (Kapitel springen, Orte/Geschenke freischalten, Stationen testen, Reset): URL mit `?admin` aufrufen.
   „Stationen testen“ spielt Rätsel/Minispiele ohne Belohnung; „Rätsel-Vorlagen“ sind Beispiele, die noch nicht in der Story vorkommen.
+- Etiketten drucken: `https://git-tobias.github.io/weihnachten-2026/print.html` (auch über die Spielleitung).
 - Lokal testen: im Ordner `python3 -m http.server` starten und `http://localhost:8000` öffnen
   (ES-Module funktionieren nicht per Doppelklick auf `index.html`).
 
@@ -34,6 +35,8 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 | `js/hud.js`, `notebook.js`, `giftboard.js`, `reward.js` | Oberfläche |
 | `js/audio.js` | Musik und Soundeffekte (WebAudio) |
 | `js/admin.js` | Spielleiter-Seite (`?admin`) |
+| `print.html`, `js/print.js`, `css/print.css` | Etiketten-Seite: 9 Geschenk-Etiketten auf A4 (gleiche Daten wie die Belohnungskarten) |
+| `tools/` | Prüf-Tool `check.mjs`, Browser-Test `smoke.mjs`, Gesamttest `gesamttest.mjs` |
 | `js/scenes/intro.js` | Absturz-Intro (Finale-Animation: `js/minigames/abflug.js`) |
 | `js/minigames/` | Verzeichnis `index.js`, gemeinsame Bausteine `shared.js`, Rätsel `quiz.js` und je ein Modul pro Minispiel |
 | `js/selfcheck.js` | Selbsttest der Daten (Spielleitung) |

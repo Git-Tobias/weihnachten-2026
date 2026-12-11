@@ -75,7 +75,7 @@ function checklist(host, opts) {
 }
 
 /** Teil 2: Abflug im Vollbild. */
-function takeoff(names) {
+export function takeoff(names = 'Markus, Bettina und Steffen') {
   return new Promise(async (resolve) => {
     const o = el(`<div class="overlay intro outro">
       <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">

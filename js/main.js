@@ -10,6 +10,15 @@ import * as engine from './engine.js';
 import * as audio from './audio.js';
 import { startSnow } from './snow.js';
 import { playIntro } from './scenes/intro.js';
+import { people, gifts } from './data/gifts.js';
+import { symbolSvg } from './art/symbols.js';
+
+/** Fortschritt für den Titelbildschirm: 9 Symbole, gefundene in Personenfarbe. */
+function progressRow() {
+  const n = gifts.filter((g) => state.gifts[g.id]).length;
+  const icons = gifts.map((g) => `<span class="${state.gifts[g.id] ? 'got' : ''}">${symbolSvg(g.symbol, state.gifts[g.id] ? people[g.person].color : '#fff')}</span>`).join('');
+  return `<div class="title-progress"><div class="tp-icons">${icons}</div><div class="tp-text">${n} von 9 Geschenken gefunden</div></div>`;
+}
 
 async function loadSprites() {
   const txt = await (await fetch('assets/svg/sprites.svg')).text();
@@ -19,13 +28,16 @@ async function loadSprites() {
 
 function titleScreen() {
   const canContinue = hasSave();
+  const ended = canContinue && state.flags.abgeflogen;
   const t = el(`<div id="title" class="overlay title">
     <div class="title-card">
-      <div class="title-kicker">Eine Weihnachtsgeschichte in 3 Kapiteln</div>
+      <div class="title-kicker">${ended ? 'Frohe Weihnachten!' : 'Eine Weihnachtsgeschichte in 3 Kapiteln'}</div>
       <h1>Frostwinkel</h1>
       <div class="title-sub">Notlandung an Heiligabend</div>
+      ${canContinue ? progressRow() : ''}
       <div class="title-buttons">
-        ${canContinue ? '<button class="btn btn-big" data-a="continue">Weiterspielen</button>' : ''}
+        ${canContinue ? `<button class="btn btn-big" data-a="continue">${ended ? 'Durchs Dorf spazieren' : 'Weiterspielen'}</button>` : ''}
+        ${ended ? '<button class="btn" data-a="replay">Abflug noch mal ansehen</button>' : ''}
         <button class="btn ${canContinue ? 'btn-ghost' : 'btn-big'}" data-a="new">${canContinue ? 'Neu beginnen' : 'Spiel starten'}</button>
       </div>
       <p class="title-hint">Für Markus, Bettina und Steffen · Ton an!</p>
@@ -44,6 +56,12 @@ function titleScreen() {
       save();
       close(t);
       await newGame();
+    } else if (b.dataset.a === 'replay') {
+      close(t);
+      const { takeoff } = await import('./minigames/abflug.js');
+      openModal('replay');
+      await takeoff();
+      closeModal('replay');
     } else {
       close(t);
       if (!state.flags.introDone) { world.scrollToLoc('absturz', true); dialog.play('intro'); }

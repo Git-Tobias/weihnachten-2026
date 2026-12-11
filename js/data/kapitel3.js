@@ -9,9 +9,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const ticker = [
-  'Lichtspiele: Projektor weiterhin vermisst, Popcornvorrat stabil',
+  { text: 'Lichtspiele: Projektor weiterhin vermisst, Popcornvorrat stabil', if: '!gift:s1' },
+  { text: 'Lichtspiele: Projektor zurück, Premiere ausverkauft', if: 'gift:s2' },
   'Saal 1 meldet Drachensichtung (Pappe, mit Lichterkette)',
-  'Trainer Udo trainiert seit 1987 ohne Pause, Fachwelt ratlos',
+  { text: 'Trainer Udo trainiert seit 1987 ohne Pause, Fachwelt ratlos', if: '!gift:s3' },
+  { text: 'Trainer Udo geschlagen, geht erstmals seit 1987 ins Kino', if: 'gift:s3' },
   'Krisenstab erklärt Kino für systemrelevant, Krisenstab hat Karten',
 ];
 
@@ -47,6 +49,7 @@ export const hotspots = {
     label: 'Lotte Leinwand (Kino)',
     attention: 'flag:lotteRuft',   // gesetzt beim Kapitelstart und nach s1, weg nach der Platzanweisung
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'lotte_ende' },
       { if: 'flag:sitzOk', dialog: 'lotte_idle' },
       { if: 'gift:s2', dialog: 'lotte_sitz' },
       { if: 'flag:projektorDa', dialog: 'lotte_film_retry' },
@@ -64,6 +67,7 @@ export const hotspots = {
     label: 'Goblin Grubbel (Elf Zipfel)',
     attention: ['flag:metLotte', '!flag:saalOffen'],
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'zipfel_ende' },
       { if: 'flag:saalOffen', dialog: 'zipfel_idle' },
       { if: 'flag:metLotte', dialog: 'zipfel_tuer' },
       { dialog: 'zipfel_first' },
@@ -73,7 +77,9 @@ export const hotspots = {
     label: 'Spielleiter Bodo',
     show: 'flag:saalOffen',
     attention: ['flag:saalOffen', '!gift:s1'],
+    markAt: [50, 66], // sonst verdeckt das „!“ die Kino-Leuchtschrift
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'bodo_ende' },
       { if: 'gift:s1', dialog: 'bodo_idle' },
       { if: 'flag:metBodo', dialog: 'bodo_retry' },
       { dialog: 'bodo_first' },
@@ -83,6 +89,7 @@ export const hotspots = {
     label: 'Trainer Udo',
     attention: ['flag:sitzOk', '!gift:s3'],
     talk: [
+      { if: 'flag:abgeflogen', dialog: 'udo_ende' },
       { if: 'gift:s3', dialog: 'udo_idle' },
       { if: 'flag:hallOffen', dialog: 'udo_retry' },
       { if: 'flag:metUdo', dialog: 'udo_tuer' },
@@ -429,5 +436,37 @@ export const dialogs = {
   ],
   krater: [
     { who: 'info', text: 'Ein Krater im Schnee, daneben Kufenspuren, die in den Himmel führen. Auf dem neuen Schild: „Hier landete der Weihnachtsmann. Heiligabend 2026. Der Kirchturm war unschuldig.“' },
+  ],
+
+  // ── Nach dem Abflug: alle haben noch einen Satz übrig ──
+  buergermeister_ende: [
+    { who: 'buergermeister', text: 'Der Krisenstab ist offiziell aufgelöst! Die Warnbaken bleiben trotzdem stehen. Die sind jetzt Kunst.' },
+  ],
+  tilda_ende: [
+    { who: 'tilda', text: 'Ich hatte einen Leistungsmesser am Schlitten. Kasimir hat beim Start 412 Watt getreten. Ohne Rolle, ohne Windschatten. Respekt.' },
+  ],
+  henk_ende: [
+    { who: 'henk', text: 'Mooi, mooi! Der Wind steht perfekt. Für Schlitten und für Surfbretter. Morgen fahre ich nach Zandvoort. Wer kommt mit?' },
+  ],
+  kloeppel_ende: [
+    { who: 'kloeppel', text: 'Die Glocke summt seit dem Abflug „Jingle Bells“ vor sich hin. Ich lasse sie. Ist ja Weihnachten.' },
+  ],
+  hanne_ende: [
+    { who: 'hanne', text: 'Die Schlange vor der Bäckerei ist weg. Ich vermisse sie ein bisschen. Nehmt ein Plätzchen. Nehmt zwei. Heute zählt keiner.' },
+  ],
+  frieda_ende: [
+    { who: 'frieda', text: 'Ich bin wach! Hellwach! Ich habe den ganzen Abflug gesehen. Also, bis zum Countdown. Wie ging er aus?' },
+  ],
+  lotte_ende: [
+    { who: 'lotte', text: 'Nächste Woche zeige ich den Abflug auf großer Leinwand. In Zeitlupe. Eintritt frei, Popcorn leider nicht.' },
+  ],
+  zipfel_ende: [
+    { who: 'zipfel', text: 'Grubbel ist aufgestiegen! Ich bin jetzt ein Drache. Rawr. Der Karton ist noch derselbe.' },
+  ],
+  bodo_ende: [
+    { who: 'bodo', text: 'Neue Kampagne: „Der Flug des Schlittens“. Kasimir bekommt einen eigenen Charakterbogen. Stärke 20, Geduld 3.' },
+  ],
+  udo_ende: [
+    { who: 'udo', text: 'Ich trainiere schon für die Revanche. Nächstes Jahr, gleiche Halle, gleiche Zeit. Bringt Handtücher mit.' },
   ],
 };

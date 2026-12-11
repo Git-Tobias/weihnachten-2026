@@ -70,9 +70,12 @@ export function checkImports(g, R) {
     graph['js/minigames/index.js'].push(p);
     checkGameModule(id, p, R);
   });
-  // Verwaiste Dateien: vom Einstieg (index.html → js/main.js) aus nie geladen
-  const entry = [...read('index.html').matchAll(/<script[^>]*src="([^"]+)"/g)].map((m) => m[1]);
-  entry.forEach((e) => { if (!existsSync(join(ROOT, e))) R.err('index.html', `Skript ${e} fehlt`); });
+  // Verwaiste Dateien: von den Einstiegen (index.html, print.html) aus nie geladen
+  const pages = ['index.html', 'print.html'].filter((p) => existsSync(join(ROOT, p)));
+  const entry = pages.flatMap((p) => [...read(p).matchAll(/<script[^>]*src="([^"]+)"/g)].map((m) => {
+    if (!existsSync(join(ROOT, m[1]))) R.err(p, `Skript ${m[1]} fehlt`);
+    return m[1];
+  }));
   const seen = new Set(), stack = entry.filter((e) => graph[e]);
   while (stack.length) { const f = stack.pop(); if (seen.has(f)) continue; seen.add(f); stack.push(...(graph[f] || [])); }
   all.filter((f) => !seen.has(f)).forEach((f) => R.warn(f, 'wird nirgends geladen (verwaist?)'));
