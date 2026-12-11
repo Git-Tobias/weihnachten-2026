@@ -1,0 +1,25 @@
+name: Prüfung
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Daten, Verweise, Story-Graph (node tools/check.mjs)
+        run: node tools/check.mjs
+      - name: Playwright installieren
+        run: npm i --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Browser-Test (node tools/smoke.mjs)
+        run: node tools/smoke.mjs --shots
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: tools/out/
+          if-no-files-found: ignore

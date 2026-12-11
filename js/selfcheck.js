@@ -1,5 +1,6 @@
 // Selbsttest: prüft, ob Story-Daten, Verzeichnisse und Grafik zusammenpassen.
-// Läuft mit ?admin beim Start (Konsole) und auf Knopfdruck in der Spielleitung.
+// Läuft mit ?admin beim Start (Konsole), auf Knopfdruck in der Spielleitung und ohne Browser in
+// `node tools/check.mjs` (dort liefert `env` die Grafik-Infos statt des DOM).
 import { hotspots, dialogs, notes, stations, chapters } from './data/story.js';
 import { characters } from './data/characters.js';
 import { locations } from './data/locations.js';
@@ -11,11 +12,18 @@ import { locationArt } from './art/index.js';
 import { minigames } from './minigames/index.js';
 import { parse } from './music.js';
 
-export function selfcheck() {
+/** env.hasSymbol(id): gibt es das SVG-Symbol? env.placed: Liste der Hotspot-IDs in der Welt (data-hs). */
+const domEnv = () => ({
+  hasSymbol: (id) => !!document.getElementById(id),
+  placed: [...document.querySelectorAll('[data-hs]')].map((g) => g.dataset.hs),
+});
+
+export function selfcheck(env = domEnv()) {
   const out = [];
   const err = (m) => out.push({ level: 'Fehler', m });
   const warn = (m) => out.push({ level: 'Hinweis', m });
-  const hasSymbol = (id) => !!document.getElementById(id);
+  const { hasSymbol } = env;
+  const placed = new Set(env.placed);
 
   const checkAction = (a, where) => {
     const [t, arg] = a.split(':');
@@ -43,9 +51,9 @@ export function selfcheck() {
 
   Object.entries(hotspots).forEach(([id, h]) => {
     [...(h.talk || []).map((t) => t.dialog), ...(h.cycle || [])].forEach((d) => { if (!dialogs[d]) err(`Hotspot ${id}: Dialog „${d}“ fehlt`); });
-    if (!document.querySelector(`[data-hs="${id}"]`)) warn(`Hotspot ${id} ist in der Welt nicht platziert (js/art/)`);
+    if (!placed.has(id)) warn(`Hotspot ${id} ist in der Welt nicht platziert (js/art/)`);
   });
-  document.querySelectorAll('[data-hs]').forEach((g) => { if (!hotspots[g.dataset.hs]) err(`Welt-Objekt ${g.dataset.hs} hat keinen Eintrag in hotspots`); });
+  placed.forEach((id) => { if (!hotspots[id]) err(`Welt-Objekt ${id} hat keinen Eintrag in hotspots`); });
 
   locations.forEach((l) => { if (!locationArt[l.art || l.id]) err(`Ort ${l.id}: keine Zeichenfunktion in js/art/`); });
   Object.entries(characters).forEach(([id, c]) => {

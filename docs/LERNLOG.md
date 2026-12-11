@@ -22,14 +22,23 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Drehende Kabelstücke drehten sich um die falsche Mitte** → `transform-origin` bezieht sich bei SVG standardmäßig auf die viewBox → `transform-box: fill-box` + unsichtbares Rechteck in voller Kachelgröße im gedrehten `<g>`.
 - **Kabelnetz-Generator konnte abstürzen** → leere Kandidatenliste wurde nicht geprüft → Prüfung am Schleifenanfang, Stresstest mit 300 Netzen.
 - **Rennen lief nach dem Sieg im Hintergrund weiter** → alte Schleife wartete noch auf `wait()` → jede Runde bekommt ein eigenes Objekt (`me.over`), die Schleife prüft es nach jedem Warten.
-- **Syntaxfehler fiel erst im Browser auf** → `node --check datei.js` vor dem Playwright-Test laufen lassen.
+- **Syntaxfehler fiel erst im Browser auf** → `node --check datei.js` vor dem Playwright-Test laufen lassen. **Achtung:** siehe Prüf-Tool unten, `node --check` allein reicht nicht.
 - **Weg zum Rathaus öffnete sich erst beim zweiten Gespräch mit Funke** → Freischaltung direkt in `funke_first`. Merke: Jeder Story-Schritt braucht ein sichtbares „!“ oder eine Freischaltung im selben Dialog.
 - **Schneemann verdeckte das Teich-Schild** → Platz in beiden Auflösungen per Screenshot prüfen, bevor etwas in der Nähe von Schildern steht.
 - **Stationen ohne Geschenk führten zu „Geschenk undefined“** → `completeStation` setzte immer `gift:` → Belohnung nur, wenn `st.gift` gesetzt ist; Selbsttest prüft `gift` nur, wenn vorhanden.
 - **Logikrätsel hatte zwei Lösungen** (erster Entwurf „Welcher Elf lügt?“) → jede Variante per Hand/Skript durchzählen, bis genau eine Lösung bleibt.
 - **Playwright hing bei Figuren-Klick** → `page.evaluate(() => interact(id))` wartet auf das Dialogende → im Test nicht awaiten (`import(...).then(m => m.interact(id))`).
 
+## Prüf-Tool (11.12.)
+- **`node --check datei.js` meldete Syntaxfehler nicht** (Exit 0 bei `const x = ;`) → Node 22 erkennt ES-Module ohne `package.json` automatisch und prüft dann nicht richtig → als Modul prüfen: `node --input-type=module --check < datei.js` (macht `tools/check.mjs`).
+- **Selbsttest lief nur im Browser** → `js/selfcheck.js` las Sprites/Hotspots direkt aus dem DOM → `selfcheck(env)` nimmt optional `{ hasSymbol, placed }`; das Tool baut beides aus `sprites.svg` und den `js/art/`-Funktionen.
+- **Tippfehler in Bedingungen bleiben still** (`flg:x` ist in `check()` einfach falsch, eine nie gesetzte Flag ebenso) → Tool meldet unbekannte Bedingungen und abgefragte, aber nie gesetzte Flags/Notizen/Orte.
+- **`{ if: …, do: [...] }` ohne `goto` führt die Aktionen immer aus** (`dialog.js` wertet `if` nur bei `{ if, goto }` ohne `text` aus) → Tool meldet das als Fehler.
+- **Smoke-Test: `waitForFunction(...).jsonValue()` lieferte `true` statt des Spiel-Ergebnisses** → liefert den Wert der Prüf-Funktion → Ergebnis danach mit `page.evaluate(() => window.__mg)` lesen.
+- **Minispiele lagen unter dem Titelbild** → Titel-Overlay liegt höher → im Smoke-Test `#title` vorher entfernen.
+
 ## Prüfroutine vor jedem Push
+0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).
 2. `?admin` → Selbsttest muss „Alles in Ordnung“ (Hinweise zu Platzhaltern sind ok) zeigen.
 3. Konsole frei von Fehlern.
