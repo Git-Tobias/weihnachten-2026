@@ -1,4 +1,5 @@
 // Inhaltliche Prüfung von Rätseln: Ist das Zahlenschloss eindeutig lösbar? Passen Zettel und Notizen zusammen?
+// W20-Logik (Minispiel wuerfel): Lassen die Aussagen genau eine Verteilung zu? Ist jede Aussage nötig?
 const WORDS = { keine: 0, eine: 1, zwei: 2, drei: 3, alle: 3 };
 
 /** „Eine Ziffer stimmt und steht richtig. Eine weitere stimmt, steht aber falsch.“ → { right, wrong } */
@@ -44,5 +45,26 @@ export function checkPuzzles(g, R) {
     }
     if (fits.length !== 1) R.err(f, `Rätsel ${id}: Hinweise lassen ${fits.length} Codes zu (${fits.slice(0, 5).join(', ')}) – muss genau einer sein`);
     else if (fits[0] !== p.code) R.err(f, `Rätsel ${id}: Hinweise ergeben ${fits[0]}, eingetragen ist ${p.code}`);
+  }
+}
+
+const perms = (a) => (a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p])));
+
+/** Stationen mit game: 'wuerfel' – jede Zahl genau einmal, die Aussagen (test) müssen genau eine Lösung ergeben. */
+export function checkWuerfel(g, R) {
+  for (const [id, st] of Object.entries(g.stations)) {
+    if (st.game !== 'wuerfel') continue;
+    const f = g.fileOf('stations', id);
+    const { heroes = [], values = [], clues = [], solution = {} } = st.opts || {};
+    if (heroes.length !== values.length) { R.err(f, `Station ${id}: ${heroes.length} Helden, aber ${values.length} Zahlen`); continue; }
+    clues.forEach((c) => { if (c.who && !heroes.some((h) => h.id === c.who)) R.err(f, `Station ${id}: Aussage von unbekanntem Helden „${c.who}“`); });
+    const tests = clues.filter((c) => typeof c.test === 'function');
+    const all = perms(values).map((p) => Object.fromEntries(heroes.map((h, i) => [h.id, p[i]])));
+    const fits = (skip) => all.filter((w) => tests.every((c, j) => j === skip || c.test(w)));
+    const sols = fits(-1);
+    const key = (w) => heroes.map((h) => `${h.id}=${w[h.id]}`).join(' ');
+    if (sols.length !== 1) R.err(f, `Station ${id}: Aussagen lassen ${sols.length} Verteilungen zu – muss genau eine sein`);
+    else if (key(sols[0]) !== key(solution)) R.err(f, `Station ${id}: Aussagen ergeben ${key(sols[0])}, eingetragen ist ${key(solution)}`);
+    tests.forEach((c, j) => { if (fits(j).length === 1) R.warn(f, `Station ${id}: Aussage „${c.text.slice(0, 40)}…“ ist überflüssig`); });
   }
 }

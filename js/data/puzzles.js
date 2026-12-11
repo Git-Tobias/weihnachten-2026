@@ -104,6 +104,44 @@ export const puzzles = {
     solution: 'Bruno, der Hütten-Bernhardiner. Alle Menschen hatten ein Alibi.',
   },
 
+  // ── Kapitel 3 (Steffen) ──
+  saal_zauber: {
+    title: 'Grubbels Zauberspruch', type: 'answer', who: 'zipfel',
+    intro: 'Der Spielleiter hat den Zauberspruch für die Saaltür aufgeschrieben. Grubbel hat den Zettel leider geschüttelt, und jetzt stehen die Buchstaben durcheinander. Welcher Zauber ist es?',
+    show: 'L E B R U F A L E',
+    answers: ['feuerball'],
+    hints: ['In Rollenspielen ist das der Lieblingszauber aller Magier. Er macht BUMM.',
+      'Das Wort hat zwei Teile: etwas sehr Heißes und etwas Rundes zum Spielen.',
+      'F E U E R …'],
+    solution: 'Feuerball',
+  },
+  premiere_plaetze: {
+    title: 'Platzanweisung zur Premiere', type: 'choice', who: 'lotte',
+    intro: 'Reihe 1 hat fünf Plätze, von links nach rechts Platz 1 bis 5. Gäste: Frieda, Bürgermeister Brösel, Henk, Hanne und Tilda. Lottes Notizen:\n'
+      + '1. Frieda will an den Rand. Da kann sie sich zum Schlafen an die Wand lehnen.\n'
+      + '2. Der Bürgermeister sitzt in der Mitte. Wegen der Würde des Amtes.\n'
+      + '3. Henk will direkt neben Frieda sitzen. Er erzählt so gern von Zandvoort, und Frieda widerspricht nie.\n'
+      + '4. Tilda sitzt nicht neben dem Bürgermeister. Sonst erklärt sie ihm wieder den Projektor.\n'
+      + '5. Hanne sitzt rechts vom Bürgermeister, also auf einem Platz mit höherer Nummer.\n'
+      + 'Wer sitzt ganz rechts auf Platz 5?',
+    options: ['Frieda', 'Bürgermeister Brösel', 'Henk', 'Hanne', 'Tilda'],
+    correct: 4,
+    hints: ['Der Bürgermeister sitzt auf Platz 3. Damit fallen für Tilda die Plätze 2 und 4 weg.',
+      'Tilda und Frieda sitzen also beide am Rand, auf Platz 1 und 5. Henk sitzt direkt neben Frieda.',
+      'Säße Frieda auf Platz 5, müsste Henk auf Platz 4. Dann bliebe für Hanne rechts vom Bürgermeister kein Platz mehr.'],
+    solution: 'Tilda. Reihenfolge: Frieda, Henk, Bürgermeister, Hanne, Tilda.',
+  },
+  udo_rebus: {
+    title: 'Udos Bilderrätsel', type: 'answer', who: 'udo',
+    intro: 'Das Passwort der Turnhalle als Bilderrätsel. Erst wird jedes Bild zu einem Wort, dann wird gerechnet.',
+    show: '🦋 − LING + ⚽',
+    answers: ['schmetterball'],
+    hints: ['Das erste Bild ist ein bunter Falter. Wie heißt er auf Deutsch?',
+      'Schmetterling ohne „ling“ ergibt den ersten Teil. Das zweite Bild ist rund und rollt.',
+      'SCHMETTER + BALL: ein harter Schlag von oben, Udos Lieblingsschlag.'],
+    solution: 'Schmetterball',
+  },
+
   // ── Vorlagen (noch nicht in der Story) ──
   beispiel_anagramm: {
     title: 'Beispiel: Buchstabensalat', type: 'answer', who: 'pixel',

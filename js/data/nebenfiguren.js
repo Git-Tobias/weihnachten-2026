@@ -81,4 +81,23 @@ export const nebenfiguren = {
       'Der Krisenstab sagt: Plätzchen sind systemrelevant. Ich sage: Krümel auch. Aber auf mich hört ja keiner.',
     ],
   },
+  // Kapitel 3
+  elf_popcorn: {
+    name: 'Elf Popcorn', portrait: 'p-popcorn', label: 'Elf Popcorn',
+    sprueche: [
+      'Ich trage das Popcorn für die Premiere. Ich habe es probiert. Ich habe es öfter probiert. Wir brauchen neues Popcorn.',
+      ['Wusstet ihr, dass Popcorn beim Platzen bis zu einem Meter hoch springt?', 'Ich auch. Wegen der Maschine. Ich stand zu nah dran.'],
+      'Süß oder salzig? Ich sage: beides. Und dann noch mal süß. Der Krisenstab nennt das „ausgewogen“.',
+      'Ich war mal Popcorn-Tester. Dann haben sie gemerkt, dass ich nie etwas zurückgebe.',
+    ],
+  },
+  elf_abspann: {
+    name: 'Elf Abspann', portrait: 'p-abspann', label: 'Elf Abspann (liest)',
+    sprueche: [
+      'Ich bleibe immer bis zum Ende des Abspanns. Manchmal kommt danach noch eine Szene. Bei diesem Film nicht. Ich warte seit drei Tagen.',
+      ['Beste Nebenrolle: Schneemann Gustav als „Schneemann“.', 'Er hat sich sehr in die Rolle hineingesteigert.'],
+      'Die 3D-Brille trage ich auch draußen. Dann ist Frostwinkel noch frostiger. Und ein bisschen rot-blau.',
+      ['Psst. Ich kann euch das Ende von jedem Film verraten.', 'Am Ende kommt der Abspann.'],
+    ],
+  },
 };

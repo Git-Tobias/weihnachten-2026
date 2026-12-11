@@ -27,6 +27,13 @@ export function absturz(x) {
     <rect x="${x + 500}" y="${G - 40}" width="60" height="40" fill="transparent"/>`)}
   ${hs('santa', `<rect x="-46" y="-44" width="92" height="44" rx="6" fill="#a0663f"/><path d="M-46 -30 h92 M-46 -14 h92" stroke="#7a4a2f" stroke-width="3"/>
      <use href="#santa-sit" x="-80" y="-249" width="160" height="255"/>`, x + 135, G + 4)}
+  ${hs('krater', `<path d="M-150 14 q120 -6 210 -40 q60 -24 110 -90" stroke="#b9addc" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="26 12"/>
+    <path d="M-150 30 q130 -4 226 -44 q60 -26 104 -92" stroke="#b9addc" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="26 12"/>
+    <g transform="translate(-40 0) rotate(-3)"><rect x="-4" y="-96" width="8" height="96" fill="#6b4a36"/>
+      <rect x="-74" y="-128" width="148" height="52" rx="8" fill="#a0663f"/><rect x="-69" y="-123" width="138" height="42" rx="6" fill="none" stroke="#fff4dc" stroke-opacity=".35" stroke-width="2"/>
+      <text x="0" y="-106" text-anchor="middle" font-size="13" font-weight="700" fill="#fff4dc">Hier landete der</text>
+      <text x="0" y="-89" text-anchor="middle" font-size="13" font-weight="700" fill="#fff4dc">Weihnachtsmann · 2026</text>
+      ${snowCap(-72, 72, -128, 6)}</g>`, x + 330, G + 4)}
   ${hs('pixel', `<use href="#elf-pixel" x="-30" y="-110" width="60" height="110"/>`, x + 440, G + 8)}
   ${elfHs('elf_schraube', x + 250, x + 180, x + 400, 'elf-box', 34)}
   ${hs('ortsschild', `

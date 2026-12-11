@@ -4,7 +4,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 
 ## Geplant (Etappen)
 - ☑ Etappe 3: Kapitel 2 (Bettina) – Glocken-Simon mit Gitarre, Wechselgeld + Plätzchen-Memory in der Bäckerei, Couch-Krimi bei Frieda
-- ☐ Etappe 4: Kapitel 3 (Steffen) – W20-Logikrätsel, Kino-Film-Emojis, Badminton-Reaktion; Finale mit Abflug
+- ☑ Etappe 4: Kapitel 3 (Steffen) – W20-Logikrätsel, Kino-Filmriss, Badminton-Reaktion; Finale mit Startcheckliste und Abflug
 - ☐ Etappe 5: `print.html` (A4-Etiketten), Feinschliff, Testdurchlauf
 
 ## Verbesserungen
@@ -13,8 +13,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Kamerafahrt zum neu freigeschalteten Ort
 - ☐ Figuren-Gesten (Weihnachtsmann winkt, Pixel blättert im Klemmbrett)
 - ☐ Fortschrittsanzeige im Titelbildschirm (z. B. „3/9 Geschenke“)
-- ◐ Weitere Dorfbewohner: Bürgermeister, Tüftlerin Tilda, Camper Henk, Küster Klöppel, Bäckerin Hanne, Frieda Federbett ☑ · Kinobetreiberin offen
-- ◐ Nebenfiguren für die Orte von Kapitel 2/3: Elf Klingel (Glockenturm), Elf Streusel (Bäckerei) ☑ · Kino offen
+- ☑ Weitere Dorfbewohner: Bürgermeister, Tüftlerin Tilda, Camper Henk, Küster Klöppel, Bäckerin Hanne, Frieda Federbett, Lotte Leinwand (Kino), Spielleiter Bodo, Trainer Udo
+- ☑ Nebenfiguren für die Orte von Kapitel 2/3: Elf Klingel (Glockenturm), Elf Streusel (Bäckerei), Elf Popcorn + Elf Abspann (Kino), Goblin Grubbel (Elf Zipfel, Saaltür)
 - ☐ Rollenrennen: Bestzeit speichern und im Finale zeigen
 - ☐ Kabelsalat: Brummgeräusch, das leiser wird, je mehr Geräte am Netz sind
 
@@ -22,21 +22,29 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - Pro Kapitel 2–3 Zwischen-Rätsel ohne Geschenk, die Orte oder Hinweise freischalten (siehe ERWEITERN.md → Kapitel).
 - ☑ Kapitel 1: Serverraum-Passwort (Buchstabensalat), Eis-Prüftrupp (Welcher Elf lügt?), Kasimirs Lieblingslied (Emoji)
 - ☑ Kapitel 2 (Bettina): Noten-Losungswort (GABE), Wechselgeld an der Kasse, Friedas Schlaflied (Melodie erkennen)
-- ☐ Kapitel 3 (Steffen): z. B. Kino-Kassen-Code, D&D-Zauberspruch-Anagramm, Vorlage „Lied-Rätsel“ als Film-Emoji
+- ☑ Kapitel 3 (Steffen): Zauberspruch-Anagramm (FEUERBALL), Platzanweisung zur Premiere (Logik), Bilderrätsel an der Turnhalle (SCHMETTERBALL)
 
 ## Minispiel-Ideen von Tobi (11.12.)
 - ☑ Dual-N-Back mit nur 1-Back → Kapitel 1, MyWusch-Rollenrennen (m2)
-- ☐ Reaktionsspiele wie bei Lumosity (z. B. „Gleich oder anders?“, schnelles Antippen) → passt zu Steffens Badminton-Reaktion (s3)
+- ☑ Reaktionsspiele wie bei Lumosity → Badminton (s3): links/rechts/schmettern, Schneebälle nicht schlagen (Go/No-Go)
 - ◐ Kleine, einfache Denkspiele wie bei Elevate: Kopfrechnen steckt im Wechselgeld (ab Kunde 3 ohne Summe); Wörter ergänzen → Steffens Kino?
 - ☑ Wechselgeld rechnen wie „Learn to give change“ (Kapitel 2, Kasse Zuckerguss): Kundschaft zahlt am Weihnachtsmarkt- oder Bäckereistand, man legt Münzen/Scheine aufs Tablett → Kapitel 2 (Bettina, Bäckerei)
 
 ## Für Kapitel 3 merken
-- ☐ Kapitelende Bettina (`b3_after`) setzt noch kein `flag:funkeRuft`: In Etappe 4 dort ergänzen und Funke einen `funke_k3_start`-Dialog geben (Kino freischalten, `unflag:funkeRuft`).
-- ☐ Pixel kündigt am Ende von Kapitel 2 an: Projektor im Kino verschwunden, „der Kinosaal würfelt“ (D&D-Anspielung) – Story dort anknüpfen.
-- ☐ Glocken-Simon: Glocke könnte im Finale beim Abflug läuten.
-- ☐ Friedas Serie „Die Bergwacht von Frostwinkel“ als Running Gag (Kino zeigt den Film zur Serie?).
+- ☑ Kapitelende Bettina (`b3_after`) setzt `flag:funkeRuft`, Funke schaltet mit `funke_k3_start` das Kino frei.
+- ☑ Projektor verschwunden, „der Kinosaal würfelt“: Rollenspielrunde in Saal 1 nutzt den Projektor als „Kristall des ewigen Lichts“.
+- ☑ Beim Abflug läutet „Jingle Bells“ mit Glockenklang; Klöppel stimmt in der Startcheckliste die Schlittenglocke.
+- ☑ Premiere im Kino: „Die Bergwacht von Frostwinkel – Der Kinofilm“, Frieda schläft natürlich ein.
+
+## Ideen nach Etappe 4 (11.12.)
+- ☐ „!“-Markierung pro Figur verschiebbar machen (bei Bodo mit Zauberhut überdeckt sie ein Stück der Kino-Leuchtschrift)
+- ☐ Finale: Dorfbewohner stehen beim Abflug an der Absturzstelle und winken (jetzt nur in der Startcheckliste zu sehen)
+- ☐ Nach dem Finale: Titelbild zeigt „9/9 – Frohe Weihnachten“ und einen Knopf „Abflug noch mal ansehen“
+- ☐ Badminton: längste Serie merken und im Finale anzeigen
+- ☐ Nach dem Finale neue Quatsch-Sprüche (Udo im Kino, Grubbel als Drache, Frieda wach)
 
 ## Erledigt
+- ☑ Etappe 4: Kapitel 3 mit 3 Geschenk-Stationen, 3 Zwischen-Rätseln, 4 neuen Figuren, 2 Quatsch-Elfen und Finale (Startcheckliste + Abflug) – 11.12.
 - ☑ Etappe 3: Kapitel 2 mit 3 Geschenk-Stationen, 3 Zwischen-Rätseln, 3 neuen Figuren und 2 Quatsch-Elfen – 11.12.
 - ☑ Zwischen-Rätsel in Kapitel 1 (Tür-Passwort, Eis-Prüftrupp, Kasimirs Lied) – 11.12.
 - ☑ Etappe 2: Kapitel 1 (Markus) – Kabelsalat im Rathaus-Server, MyWusch-Rollenrennen (Dual-1-Back), Kastenwagen-Zahlenschloss mit 4 Zetteln – 11.12.

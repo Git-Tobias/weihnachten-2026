@@ -32,6 +32,15 @@ export const characters = {
     about: 'Bäckerei Zuckerguss. Bäckermütze, Mehl auf der Wange, rosa Schürze. Backt für das ganze Dorf, Geheimzutat: Zeit.' },
   frieda: { name: 'Frieda Federbett', portrait: 'p-frieda', sprite: 'frieda',
     about: 'Nachbarin der Bäckerei. Lockenwickler, Wolldecke, Couch im Schnee vor dem Fernseher. Schläft bei jeder Folge ein.' },
+  // Kapitel 3 (Steffen)
+  lotte: { name: 'Lotte Leinwand', portrait: 'p-lotte', sprite: 'lotte',
+    about: 'Lichtspiele. Schwarzer Bob, Headset, rote Platzanweiser-Weste mit Fliege, Popcorneimer. Macht Kasse, Einlass und Vorführung allein.' },
+  bodo: { name: 'Spielleiter Bodo', portrait: 'p-bodo', sprite: 'bodo',
+    about: 'Bodo Würfelbart, leitet seit vier Jahren die Rollenspielrunde in Saal 1. Zauberhut aus Pappe, Brille, langer Bart mit Perle, W20-Amulett.' },
+  udo: { name: 'Trainer Udo', portrait: 'p-udo', sprite: 'udo',
+    about: 'Udo Unterhand, Badminton-Vereinsmeister von 1987, seitdem ungeschlagen. Blauer Trainingsanzug, Stirnband, Schnauzer, Pfeife. Trainiert immer.' },
+  zipfel: { name: 'Grubbel (Elf Zipfel)', portrait: 'p-zipfel', sprite: 'elf-goblin',
+    about: 'Elf Zipfel spielt in der Rollenspielrunde den Goblin Grubbel und bewacht mit Pappmaske die Saaltür. Nimmt seine Rolle sehr ernst.' },
   info: { name: '', portrait: null, about: 'Erzähler / Beschreibung von Objekten.' },
   // Nebenfiguren (nebenfiguren.js) werden automatisch ergänzt
   ...Object.fromEntries(Object.entries(nebenfiguren).map(([id, n]) => [id, { name: n.name, portrait: n.portrait, about: 'Nebenfigur' }])),

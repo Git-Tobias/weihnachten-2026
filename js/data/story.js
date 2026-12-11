@@ -17,6 +17,7 @@
 
 import * as k1 from './kapitel1.js';
 import * as k2 from './kapitel2.js';
+import * as k3 from './kapitel3.js';
 import { nebenfiguren } from './nebenfiguren.js';
 
 // Nebenfiguren → Hotspots mit wechselnden Sprüchen (cycle) + je ein Dialog pro Spruch
@@ -37,6 +38,7 @@ export const chapters = [
   { id: 2, title: 'Kapitel 2: Bettina',    status: 'Lage: ernst, aber lecker', person: 'bettina' },
   { id: 3, title: 'Kapitel 3: Steffen',    status: 'Lage: kritischer Treffer', person: 'steffen' },
   { id: 4, title: 'Finale: Abflug',        status: 'Lage: startklar' },
+  { id: 5, title: 'Frohe Weihnachten!',    status: 'Lage: festlich' },
 ];
 
 
@@ -44,6 +46,7 @@ export const chapters = [
 export const notes = {
   ...k1.notes,
   ...k2.notes,
+  ...k3.notes,
   absturz: {
     title: 'Notlandung über Frostwinkel',
     text: 'Der Weihnachtsmann ist mit dem Schlitten abgestürzt. Die Elfen haben fast alle Geschenke eingesammelt – nur die 9 für Markus, Bettina und Steffen fehlen. Dorfbewohner haben sie mitgenommen.',
@@ -70,6 +73,7 @@ export const ticker = [
   'Wetter: Schnee, Schnee, gelegentlich Schnee',
   ...k1.ticker,
   ...k2.ticker,
+  ...k3.ticker,
 ];
 
 // Klickbare Figuren und Objekte in der Welt.
@@ -82,14 +86,34 @@ export const hotspots = {
   santa: {
     label: 'Weihnachtsmann',
     attention: '!flag:introDone',
-    talk: [{ if: '!flag:introDone', dialog: 'intro' }, { dialog: 'santa_idle' }],
+    show: '!flag:abgeflogen',   // nach dem Finale ist er weg
+    talk: [
+      { if: '!flag:introDone', dialog: 'intro' },
+      { if: 'flag:finaleBereit', dialog: 'finale_retry' },
+      { if: 'chapter>=4', dialog: 'finale_start' },
+      { dialog: 'santa_idle' },
+    ],
   },
   pixel: {
     label: 'Oberelfin Pixel',
     attention: '!flag:introDone',
-    talk: [{ if: '!flag:introDone', dialog: 'intro' }, { dialog: 'pixel_idle' }],
+    talk: [
+      { if: '!flag:introDone', dialog: 'intro' },
+      { if: 'flag:abgeflogen', dialog: 'pixel_ende' },
+      { if: 'chapter>=4', dialog: 'pixel_finale' },
+      { dialog: 'pixel_idle' },
+    ],
   },
-  schlitten: { label: 'Schlittenwrack', talk: [{ dialog: 'schlitten' }] },
+  schlitten: {
+    label: 'Schlittenwrack',
+    attention: ['chapter>=4', '!flag:abgeflogen'],   // Finale: hier startet die Startcheckliste
+    show: '!flag:abgeflogen',
+    talk: [
+      { if: 'flag:finaleBereit', dialog: 'finale_retry' },
+      { if: 'chapter>=4', dialog: 'finale_start' },
+      { dialog: 'schlitten' },
+    ],
+  },
   ortsschild: { label: 'Ortsschild', talk: [{ dialog: 'ortsschild' }] },
   funke: {
     label: 'Elf Funke',
@@ -103,6 +127,11 @@ export const hotspots = {
       { if: '!gift:b1', dialog: 'funke_k2_turm' },
       { if: '!gift:b2', dialog: 'funke_k2_baeckerei' },
       { if: '!gift:b3', dialog: 'funke_k2_frieda' },
+      { if: '!unlocked:kino', dialog: 'funke_k3_start' },
+      { if: '!gift:s1', dialog: 'funke_k3_kino' },
+      { if: '!flag:sitzOk', dialog: 'funke_k3_premiere' },
+      { if: '!gift:s3', dialog: 'funke_k3_udo' },
+      { if: '!flag:abgeflogen', dialog: 'funke_finale' },
       { dialog: 'funke_idle' },
     ],
   },
@@ -110,11 +139,13 @@ export const hotspots = {
   zelt: { label: 'Krisenstab-Zelt', talk: [{ dialog: 'zelt' }] },
   kasimir: {
     label: 'Rentier Kasimir',
+    show: '!flag:abgeflogen',   // zieht im Finale den Schlitten
     attention: ['flag:metHenk', '!note:zettel4'],
     talk: [{ if: ['flag:metHenk', '!note:zettel4'], dialog: 'kasimir_zettel' }, { if: 'flag:liedOk', dialog: 'kasimir_happy' }, { dialog: 'kasimir' }],
   },
   ...k1.hotspots,
   ...k2.hotspots,
+  ...k3.hotspots,
   ...nfHotspots,
 };
 
@@ -125,14 +156,15 @@ export const hotspots = {
 // Minispiel: m2: { gift: 'm2', game: 'schlittenkurs', opts: { speed: 1 }, after: 'm2_after' },
 // Jede Station ist mit dem Test-Modul vorbelegt, damit die Spielleiter-Seite den Ablauf testen kann.
 export const stations = {
-  ...Object.fromEntries(['s1', 's2', 's3'].map((id) => [id, { gift: id, game: 'test', opts: {} }])),
   ...k1.stations,
   ...k2.stations,
+  ...k3.stations,
 };
 
 export const dialogs = {
   ...k1.dialogs,
   ...k2.dialogs,
+  ...k3.dialogs,
   ...nfDialogs,
   intro: [
     { who: 'santa', text: 'Hohoho … ho … autsch. Wer hat denn da einen Kirchturm mitten in meine Flugroute gestellt?' },

@@ -2,7 +2,7 @@
 import { GROUND as G, smoke, pine, win, lights, bake, snowCap, sign, elf, elfHs, hs, house, zettel } from './helpers.js';
 
 export function kino(x) {
-  const bx = x + 60, bw = 340, bh = 280, by = G - bh;
+  const bx = x + 40, bw = 330, bh = 280, by = G - bh, dx = bx + 115;
   let bulbs = '';
   for (let i = 0; i < 18; i++) {
     const t = i / 17;
@@ -19,11 +19,43 @@ export function kino(x) {
   <rect x="${bx + 20}" y="${by + 130}" width="70" height="96" rx="6" fill="#f3c95b"/><rect x="${bx + 26}" y="${by + 136}" width="58" height="84" rx="4" fill="#3d3550"/>
   <path d="M${bx + 40} ${by + 200} l15 -40 l15 40z" fill="#5ad1ff"/><circle cx="${bx + 55}" cy="${by + 150}" r="8" fill="#f3c95b"/>
   <rect x="${bx + bw - 90}" y="${by + 130}" width="70" height="96" rx="6" fill="#f3c95b"/><rect x="${bx + bw - 84}" y="${by + 136}" width="58" height="84" rx="4" fill="#3d3550"/>
-  <text x="${bx + bw - 55}" y="${by + 192}" text-anchor="middle" font-size="44" font-weight="700" fill="#e5484d">?</text>
-  <path d="M${bx + 120} ${G} v-100 a50 50 0 0 1 100 0 v100z" fill="#5a1828"/>
-  <rect x="${bx + 130}" y="${G - 96}" width="80" height="20" rx="4" fill="#ffd66b" opacity=".8"/>
-  ${house(x + 430, 150, 180, { wall: '#7a8fd9', roof: '#5a3f7a', seed: 7 })}
+  <text x="${bx + bw - 55}" y="${by + 160}" text-anchor="middle" font-size="13" font-weight="700" fill="#f7d23c">HEUTE</text>
+  <text x="${bx + bw - 55}" y="${by + 200}" text-anchor="middle" font-size="40" font-weight="700" fill="#e5484d">?</text>
+  <path d="M${dx} ${G} v-100 a50 50 0 0 1 100 0 v100z" fill="#2a1730"/>
+  <path d="M${dx + 10} ${G} v-96 a40 40 0 0 1 80 0 v96z" fill="#ffb347" opacity=".35"/>
+  <g class="win-flicker"><circle cx="${dx + 30}" cy="${G - 60}" r="5" fill="#f7d23c"/><circle cx="${dx + 70}" cy="${G - 74}" r="4" fill="#5ad1ff"/></g>
+  ${hs('saaltuer', `<path d="M0 0 v-100 a50 50 0 0 1 100 0 v100z" fill="#5a1828"/>
+    <rect x="10" y="-96" width="80" height="20" rx="4" fill="#ffd66b" opacity=".8"/>
+    <text x="50" y="-81" text-anchor="middle" font-size="13" font-weight="700" fill="#5a1828">SAAL 1</text>
+    <path d="M50 -70 V0" stroke="#3d0f1c" stroke-width="3"/><circle cx="42" cy="-38" r="4" fill="#f3c95b"/><circle cx="58" cy="-38" r="4" fill="#f3c95b"/>`, dx, G)}
+  ${hs('lotte', '<use href="#lotte" x="-40" y="-175" width="80" height="175"/>', x + 92, G + 10)}
+  ${hs('bodo', '<use href="#bodo" x="-40" y="-175" width="80" height="175"/>', dx + 50, G + 4)}
+  ${hs('zipfel', '<use href="#elf-goblin" x="-30" y="-110" width="60" height="110"/>', x + 290, G + 8)}
+  ${turnhalle(x + 398)}
+  ${hs('elf_abspann', '<use href="#elf-3d" x="-30" y="-110" width="60" height="110"/>', x + 372, G + 14)}
+  ${elfHs('elf_popcorn', x + 200, x + 40, x + 360, 'elf-popcorn', 26)}
   ${sign(bx + bw / 2, G + 70, 'Lichtspiele Frostwinkel', { size: 20 })}`;
+}
+
+/** Kleine Turnhalle neben dem Kino (Trainer Udo, Kapitel 3). x = linke Kante */
+function turnhalle(x) {
+  const w = 170, h = 186, y = G - h;
+  return `
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#5fb3a1"/>
+  <path d="M${x - 10} ${y + 6} h${w + 20} v-22 q-${(w + 20) / 2} -24 -${w + 20} 0z" fill="#3d4f8f"/>
+  ${snowCap(x - 10, x + w + 10, y - 16, 10)}
+  <g transform="translate(${x + 150} ${y - 30}) rotate(24)"><path d="M-7 0 L-12 -22 H12 L7 0Z" fill="#fff" stroke="#c9cde0" stroke-width="1.5"/><path d="M-4 -22 L-3 0 M4 -22 L3 0" stroke="#c9cde0" stroke-width="1.2"/><circle cy="4" r="7" fill="#e5484d"/></g>
+  <rect x="${x + 14}" y="${y + 18}" width="${w - 28}" height="34" rx="8" fill="#2b2b3a"/>
+  <text x="${x + w / 2}" y="${y + 42}" text-anchor="middle" font-size="18" font-weight="700" fill="#f7d23c" letter-spacing="2">TURNHALLE</text>
+  ${win(x + 16, y + 66, 60, 44, { flicker: true })}
+  <g transform="translate(${x + 128} ${y + 67}) scale(.7)"><circle r="22" fill="#fff" stroke="#3d4f8f" stroke-width="4"/>
+    <path d="M-6 8 L-11 -12 H11 L6 8Z" fill="#f4f1ff" stroke="#9a9aa8" stroke-width="1.5"/><path d="M-3.5 -12 L-2.5 8 M3.5 -12 L2.5 8" stroke="#9a9aa8" stroke-width="1.2"/><circle cy="11" r="6" fill="#e5484d"/></g>
+  ${hs('hallentuer', `<rect x="-26" y="-104" width="52" height="104" rx="6" fill="#2f6b57"/>
+    <rect x="-20" y="-96" width="40" height="30" rx="4" fill="#bfe3f7"/>
+    <rect x="-15" y="-56" width="30" height="24" rx="2" fill="#fffbe6" stroke="#e6dcb8" stroke-width="2" transform="rotate(-4)"/>
+    <path d="M-9 -49 h18 M-9 -42 h12" stroke="#9a9aa8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="17" cy="-28" r="4" fill="#f3c95b"/>`, x + 128, G)}
+  ${hs('udo', '<use href="#udo" x="-40" y="-175" width="80" height="175"/>', x + 54, G + 12)}`;
 }
 
 export function werkstatt(x) {
@@ -34,7 +66,7 @@ export function werkstatt(x) {
     return `<g transform="translate(${cx} ${cy})"><g class="${cls}" fill="#c9a227">${teeth}<circle r="${r}"/><circle r="${r * 0.4}" fill="#3d3550"/></g></g>`;
   };
   return `
-  ${pine(x + 20, G, 1, '#2a5f50')}
+  ${pine(x + 46, G, .9, '#2a5f50')}
   <rect x="${bx + 250}" y="${by - 120}" width="30" height="100" fill="#4a4a5a"/>${smoke(bx + 265, by - 126, { n: 6, size: 1.1 })}
   <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="#a0663f"/>
   <path d="M${bx} ${by + 40} h${bw} M${bx} ${by + 90} h${bw} M${bx} ${by + 140} h${bw} M${bx} ${by + 190} h${bw}" stroke="#8a5434" stroke-width="4"/>

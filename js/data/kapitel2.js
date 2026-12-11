@@ -312,7 +312,7 @@ export const dialogs = {
     { who: 'frieda', text: 'Hier, das Kissen. Ich meine, das Päckchen. „Die nächste Folge“ steht drauf. Wie schön. Die gucke ich jetzt. Also, den Anfang.' },
     { who: 'info', text: 'Frieda kuschelt sich in ihre Decke. Nach elf Sekunden schnarcht sie wieder.' },
     { who: 'pixel', text: 'Lagebericht: Kapitel Bettina abgeschlossen. Glocke repariert, Kasse gerettet, Krimi gelöst. Sechs von neun Geschenken gefunden.' },
-    { who: 'pixel', text: 'Der Krisenstab sammelt gerade die Hinweise für Steffen. Erste Meldung: Im Dorfkino ist der Projektor verschwunden. Und der Kinosaal würfelt.' },
+    { who: 'pixel', text: 'Der Krisenstab sammelt gerade die Hinweise für Steffen. Erste Meldung: Im Dorfkino ist der Projektor verschwunden. Und der Kinosaal würfelt.', do: ['flag:funkeRuft'] },
   ],
   frieda_done: [
     { who: 'frieda', text: 'Zzz … nur noch fünf Minuten … zzz … Staffel 15 …' },

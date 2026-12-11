@@ -3,7 +3,7 @@ import { introCaptions } from '../data/story.js';
 import { emit } from '../state.js';
 import { el, openModal, closeModal, wait } from '../ui.js';
 
-const reindeer = (x) => `<g transform="translate(${x} 0)">
+export const reindeer = (x) => `<g transform="translate(${x} 0)">
   <ellipse cx="0" cy="0" rx="42" ry="18" fill="#7a4e33"/>
   <path d="M-30 10 l-14 26 M-16 12 l-4 28 M18 12 l10 26 M30 8 l20 22" stroke="#7a4e33" stroke-width="8" stroke-linecap="round"/>
   <path d="M30 -8 q14 -20 26 -28 l12 8 q-10 10 -20 30z" fill="#7a4e33"/>
@@ -23,7 +23,7 @@ const SLEIGH = `<g class="sl-bob">
     <rect x="-74" y="-66" width="30" height="26" rx="4" fill="#7b5cd6"/><rect x="-62" y="-66" width="6" height="26" fill="#f3c95b"/>
   </g></g>`;
 
-function village() {
+export function village() {
   let s = '';
   const houses = [[60, 160, 140], [250, 120, 110], [400, 180, 160], [620, 140, 120], [800, 110, 150], [960, 170, 130], [1400, 150, 140], [1580, 130, 170], [1740, 160, 120]];
   houses.forEach(([x, w, h], i) => {

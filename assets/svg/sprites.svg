@@ -505,6 +505,186 @@
       <text x="0" y="8" text-anchor="middle" font-size="18" font-weight="700" fill="#e5484d">347</text></g>
   </symbol>
 
+
+  <!-- ═══ Kapitel 3 (Steffen): Köpfe ═══ -->
+  <!-- Kinobetreiberin Lotte Leinwand: schwarzer Bob mit Pony, Headset, roter Lippenstift -->
+  <symbol id="head-lotte" viewBox="-30 -40 60 60" overflow="visible">
+    <path d="M-17 11 Q-21 -6 -15 -14 Q0 -24 15 -14 Q21 -6 17 11 Q13 13 11 8 V-2 H-11 V8 Q-13 13 -17 11Z" fill="#2b2b3a"/>
+    <ellipse cx="0" cy="0" rx="14" ry="15" fill="#f6c9a8"/>
+    <path d="M-14.6 -2 Q-16 -18 0 -18 Q16 -18 14.6 -2 Q11 -9 6 -7 Q0 -10 -6 -7 Q-11 -9 -14.6 -2Z" fill="#2b2b3a"/>
+    <circle cx="-9" cy="5" r="3" fill="#f08a8a" opacity=".6"/><circle cx="9" cy="5" r="3" fill="#f08a8a" opacity=".6"/>
+    <circle cx="-5" cy="0" r="2.2" fill="#2b2b3a"/><circle cx="5" cy="0" r="2.2" fill="#2b2b3a"/>
+    <circle cx="-4.4" cy="-.7" r=".8" fill="#fff"/><circle cx="5.6" cy="-.7" r=".8" fill="#fff"/>
+    <path d="M-7.6 -1.6 l-1.6 -1.2 M7.6 -1.6 l1.6 -1.2" stroke="#2b2b3a" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="0" cy="4" r="1.8" fill="#efa58a"/>
+    <path d="M-4 8 q4 3.6 8 0 q-4 1.2 -8 0z" fill="#d23c3c"/>
+    <path d="M-16.5 1 Q-18 -25 0 -25 Q18 -25 16.5 1" stroke="#3d3550" stroke-width="2.4" fill="none"/>
+    <rect x="-19.5" y="-4" width="6" height="9" rx="3" fill="#3d3550"/><rect x="13.5" y="-4" width="6" height="9" rx="3" fill="#3d3550"/>
+    <path d="M-16 4 Q-15 12 -6 11.5" stroke="#3d3550" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="-5.5" cy="11.5" r="1.9" fill="#3d3550"/>
+  </symbol>
+
+  <!-- Spielleiter Bodo Würfelbart: Zauberhut aus Pappe (mit Klebeband), Brille, langer Bart mit Perle -->
+  <symbol id="head-bodo" viewBox="-30 -40 60 60" overflow="visible">
+    <circle cx="-15" cy="0" r="4.5" fill="#efb995"/><circle cx="15" cy="0" r="4.5" fill="#efb995"/>
+    <path d="M-15 -3 C-18 14 -10 30 0 34 C10 30 18 14 15 -3 Z" fill="#8a5a3c"/>
+    <ellipse cx="0" cy="-3" rx="14" ry="14" fill="#f6c9a8"/>
+    <path d="M-14 0 Q-7 7 0 6 Q7 7 14 0 C15 14 8 22 0 25 C-8 22 -15 14 -14 0Z" fill="#8a5a3c"/>
+    <path d="M-1 18 q3 3 0 6 q-3 3 0 6" stroke="#6b4530" stroke-width="1.6" fill="none"/>
+    <rect x="-3" y="31" width="6" height="5" rx="2" fill="#f3c95b"/>
+    <path d="M-3.5 10 q3.5 2.4 7 0" stroke="#4a2e1e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="-9" cy="2" r="3" fill="#f08a8a" opacity=".55"/><circle cx="9" cy="2" r="3" fill="#f08a8a" opacity=".55"/>
+    <circle cx="-5.5" cy="-3" r="2" fill="#2b2b3a"/><circle cx="5.5" cy="-3" r="2" fill="#2b2b3a"/>
+    <g fill="#fff" fill-opacity=".3" stroke="#2b2b3a" stroke-width="1.3"><circle cx="-5.5" cy="-3" r="4.3"/><circle cx="5.5" cy="-3" r="4.3"/></g>
+    <path d="M-1.2 -3 h2.4" stroke="#2b2b3a" stroke-width="1.3"/>
+    <path d="M-10 -9 q4 -3 8 -1 M2 -10 q4 -2 8 1" stroke="#6b4530" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="0" cy="2" r="2.4" fill="#ec9f86"/>
+    <path d="M-13 -12 Q-6 -28 -1 -40 Q2 -46 8 -43 L17 -37 Q11 -37 8 -34 Q10 -24 13 -12 Z" fill="#5b3fa0"/>
+    <ellipse cx="0" cy="-12" rx="20" ry="4.5" fill="#4a3285"/>
+    <path d="M-1 -29 l1.4 2.8 3 .4 -2.2 2.1 .6 3 -2.8 -1.5 -2.8 1.5 .6 -3 -2.2 -2.1 3 -.4z" fill="#f7d23c"/>
+    <circle cx="7" cy="-20" r="1.6" fill="#f7d23c"/><circle cx="3" cy="-37" r="1.3" fill="#f7d23c"/>
+    <rect x="-9" y="-24" width="11" height="4" rx="1" fill="#e6d3a3" opacity=".9" transform="rotate(-28 -3 -22)"/>
+  </symbol>
+
+  <!-- Trainer Udo Unterhand: graue Stoppeln, Stirnband, mächtiger Schnauzer -->
+  <symbol id="head-udo" viewBox="-30 -40 60 60" overflow="visible">
+    <circle cx="-15" cy="1" r="4.5" fill="#e3a884"/><circle cx="15" cy="1" r="4.5" fill="#e3a884"/>
+    <ellipse cx="0" cy="0" rx="14.5" ry="15.5" fill="#f0bd95"/>
+    <path d="M-14.6 -4 Q-15 -19 0 -19 Q15 -19 14.6 -4 Q8 -13 0 -12 Q-8 -13 -14.6 -4Z" fill="#b9b9c8"/>
+    <path d="M-14.6 -4 Q-15.5 4 -13 7 L-12 -2Z M14.6 -4 Q15.5 4 13 7 L12 -2Z" fill="#b9b9c8"/>
+    <rect x="-15.8" y="-12.5" width="31.6" height="6.4" rx="3.2" fill="#e5484d"/>
+    <rect x="-15.8" y="-10.2" width="31.6" height="1.8" fill="#fff"/>
+    <circle cx="-9" cy="5" r="3" fill="#f08a8a" opacity=".55"/><circle cx="9" cy="5" r="3" fill="#f08a8a" opacity=".55"/>
+    <circle cx="-5" cy="-1" r="2.2" fill="#2b2b3a"/><circle cx="5" cy="-1" r="2.2" fill="#2b2b3a"/>
+    <circle cx="-4.4" cy="-1.7" r=".8" fill="#fff"/><circle cx="5.6" cy="-1.7" r=".8" fill="#fff"/>
+    <path d="M-9 -4.5 l5 1 M9 -4.5 l-5 1" stroke="#8d8d9c" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="0" cy="3.5" rx="2.8" ry="2.4" fill="#e39a7c"/>
+    <path d="M0 6 C-4 4 -12 5 -13.5 11 C-9 8 -5 10 0 9 C5 10 9 8 13.5 11 C12 5 4 4 0 6Z" fill="#8d8d9c"/>
+    <path d="M-3 11.6 q3 2 6 0" stroke="#2b2b3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- ═══ Kapitel 3: Welt-Figuren ═══ -->
+  <symbol id="lotte" viewBox="-40 -175 80 175" overflow="visible">
+    <use href="#person" x="-40" y="-175" width="80" height="175" style="--coat:#e5484d;--pants:#2b2b3a;--shoe:#2b2b3a"/>
+    <path d="M-6 -96 L0 -84 L6 -96Z" fill="#fff"/>
+    <path d="M-7 -93 l7 3 l7 -3 v6 l-7 -3 l-7 3z" fill="#f7d23c"/>
+    <g fill="#f7d23c"><circle cx="0" cy="-74" r="2"/><circle cx="0" cy="-64" r="2"/><circle cx="0" cy="-54" r="2"/></g>
+    <g transform="translate(26 -50)">
+      <path d="M-12 -14 L12 -14 L9 14 H-9Z" fill="#fff"/>
+      <path d="M-6 -14 L-4.5 14 M2 -14 L1.5 14 M9 -14 L7 10" stroke="#e5484d" stroke-width="4"/>
+      <g fill="#fff6d6" stroke="#f3c95b" stroke-width="1"><circle cx="-8" cy="-16" r="5"/><circle cx="0" cy="-19" r="5.5"/><circle cx="8" cy="-16" r="5"/><circle cx="-3" cy="-13" r="4"/><circle cx="5" cy="-12" r="4"/></g>
+    </g>
+    <use href="#head-lotte" x="-40" y="-171" width="80" height="80"/>
+  </symbol>
+
+  <symbol id="bodo" viewBox="-40 -175 80 175" overflow="visible">
+    <use href="#person" x="-40" y="-175" width="80" height="175" style="--coat:#5b3fa0;--pants:#4a3285;--shoe:#6b3f2a"/>
+    <path d="M-21 -40 Q-23 -18 -18 -10 H18 Q23 -18 21 -40Z" fill="#5b3fa0"/>
+    <g fill="#f7d23c"><circle cx="-12" cy="-22" r="1.8"/><circle cx="9" cy="-30" r="1.6"/><circle cx="14" cy="-16" r="1.8"/></g>
+    <path d="M-10 -92 Q0 -70 10 -92" stroke="#c9a227" stroke-width="1.6" fill="none"/>
+    <g transform="translate(0 -66)"><path d="M0 -8 L7 -4 V4 L0 8 L-7 4 V-4Z" fill="#f3c95b" stroke="#c9a227" stroke-width="1.4"/>
+      <text y="2.6" text-anchor="middle" font-size="6.5" font-weight="700" fill="#7a4e00">20</text></g>
+    <g transform="translate(-27 -49)"><path d="M0 -7 L6 -3.5 V3.5 L0 7 L-6 3.5 V-3.5Z" fill="#e5484d" stroke="#fff" stroke-width="1"/></g>
+    <use href="#head-bodo" x="-40" y="-171" width="80" height="80"/>
+  </symbol>
+
+  <symbol id="udo" viewBox="-40 -175 80 175" overflow="visible">
+    <use href="#person" x="-40" y="-175" width="80" height="175" style="--coat:#2f5bb0;--pants:#2f5bb0;--shoe:#f4f1ff"/>
+    <path d="M-16 -86 Q-28 -74 -26 -52 M16 -86 Q28 -74 26 -52" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"/>
+    <path d="M-7 -40 V-8 M7 -40 V-8" stroke="#fff" stroke-width="2.4"/>
+    <path d="M-7 -96 L0 -86 L7 -96" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <path d="M-6 -95 Q0 -70 6 -95" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+    <g transform="translate(0 -70)"><rect x="-6" y="-3" width="10" height="6" rx="3" fill="#c9cde0"/><circle cx="4" cy="0" r="4" fill="#c9cde0"/></g>
+    <g transform="translate(28 -46) rotate(18)">
+      <rect x="-2" y="0" width="4" height="24" rx="2" fill="#2b2b3a"/>
+      <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#fff" fill-opacity=".35" stroke="#e5484d" stroke-width="3"/>
+      <path d="M-7 -22 h14 M-9 -14 h18 M-7 -6 h14 M-4 -26 v24 M4 -26 v24" stroke="#c9cde0" stroke-width=".9"/>
+    </g>
+    <use href="#head-udo" x="-40" y="-171" width="80" height="80"/>
+  </symbol>
+
+  <!-- Elf Zipfel als Goblin „Grubbel“: Pappmaske, Pappschwert, Topfdeckel-Schild -->
+  <symbol id="elf-goblin" viewBox="-30 -110 60 110" overflow="visible">
+    <use href="#elf" x="-30" y="-110" width="60" height="110" style="--hat:#2b2b3a;--band:#7a8f3a;--pom:#7a8f3a"/>
+    <path d="M-12 -79 L-30 -88 Q-24 -74 -13 -69Z M12 -79 L30 -88 Q24 -74 13 -69Z" fill="#8fb34a"/>
+    <path d="M-13 -80 Q0 -86 13 -80 Q15 -70 11 -64 Q0 -60 -11 -64 Q-15 -70 -13 -80Z" fill="#8fb34a"/>
+    <ellipse cx="-5" cy="-73" rx="3.4" ry="2.6" fill="#f7d23c"/><ellipse cx="5" cy="-73" rx="3.4" ry="2.6" fill="#f7d23c"/>
+    <circle cx="-5" cy="-73" r="1.3" fill="#2b2b3a"/><circle cx="5" cy="-73" r="1.3" fill="#2b2b3a"/>
+    <path d="M-6 -66 l2 2.4 l2 -2.4 l2 2.4 l2 -2.4 l2 2.4" stroke="#fff" stroke-width="1.4" fill="none"/>
+    <path d="M-12 -80 l-1 -3 M12 -80 l1 -3" stroke="#c4823f" stroke-width="1.6"/>
+    <g transform="translate(22 -40) rotate(-35)"><rect x="-2.5" y="-30" width="5" height="30" rx="1.5" fill="#d9c9a0" stroke="#b9a678" stroke-width="1"/><rect x="-7" y="-2" width="14" height="3.5" rx="1.5" fill="#b07a4f"/><rect x="-1.8" y="1" width="3.6" height="7" rx="1.5" fill="#6b4a36"/></g>
+    <g transform="translate(-20 -38)"><circle r="11" fill="#9a9aa8" stroke="#c9cde0" stroke-width="2"/><circle r="3" fill="#c9cde0"/></g>
+  </symbol>
+
+  <!-- Elf Popcorn: trägt einen Riesen-Popcorneimer -->
+  <symbol id="elf-popcorn" viewBox="-30 -110 60 110" overflow="visible">
+    <use href="#elf" x="-30" y="-110" width="60" height="110" style="--hat:#e5484d;--band:#fff;--pom:#f7d23c"/>
+    <path d="M-15 -56 H15 L12 -24 H-12Z" fill="#fff"/>
+    <path d="M-9 -56 L-7.5 -24 M0 -56 V-24 M9 -56 L7.5 -24" stroke="#e5484d" stroke-width="4.5"/>
+    <g fill="#fff6d6" stroke="#f3c95b" stroke-width="1"><circle cx="-11" cy="-58" r="5"/><circle cx="-3" cy="-62" r="5.5"/><circle cx="6" cy="-61" r="5"/><circle cx="12" cy="-57" r="4.5"/><circle cx="2" cy="-57" r="4"/></g>
+    <circle cx="-17" cy="-38" r="5" fill="#f6c9a8"/><circle cx="17" cy="-38" r="5" fill="#f6c9a8"/>
+  </symbol>
+
+  <!-- Elf Abspann: 3D-Brille, liest die endlose Abspann-Rolle -->
+  <symbol id="elf-3d" viewBox="-30 -110 60 110" overflow="visible">
+    <use href="#elf" x="-30" y="-110" width="60" height="110" style="--hat:#3d4f8f;--band:#5ad1ff;--pom:#e5484d"/>
+    <rect x="-13" y="-75" width="26" height="8" rx="2" fill="#fff"/>
+    <rect x="-11.5" y="-74" width="10" height="6" rx="1.5" fill="#e5484d" opacity=".85"/><rect x="1.5" y="-74" width="10" height="6" rx="1.5" fill="#5ad1ff" opacity=".9"/>
+    <g transform="translate(0 -40)"><rect x="-15" y="-10" width="30" height="22" rx="2" fill="#fffbe6" stroke="#e6dcb8" stroke-width="1.5"/>
+      <path d="M-10 -5 h20 M-10 0 h14 M-10 5 h18" stroke="#9a9aa8" stroke-width="1.6"/><path d="M-4 12 q4 16 -2 30" stroke="#fffbe6" stroke-width="7" fill="none"/></g>
+    <circle cx="-17" cy="-36" r="5" fill="#f6c9a8"/><circle cx="17" cy="-36" r="5" fill="#f6c9a8"/>
+  </symbol>
+
+  <!-- ═══ Kapitel 3: Porträts ═══ -->
+  <symbol id="p-lotte" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="100" fill="#f7d23c"/>
+    <path d="M44 200 Q48 154 100 146 Q152 154 156 200Z" fill="#e5484d"/>
+    <path d="M86 148 L100 176 L114 148Z" fill="#fff"/>
+    <path d="M84 156 l16 7 l16 -7 v14 l-16 -7 l-16 7z" fill="#f7d23c"/>
+    <circle cx="100" cy="190" r="4.5" fill="#f7d23c"/>
+    <use href="#head-lotte" x="10" y="-12" width="180" height="180"/>
+  </symbol>
+  <symbol id="p-bodo" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="100" fill="#3d3550"/>
+    <g fill="#f7d23c" opacity=".7"><circle cx="34" cy="60" r="3"/><circle cx="164" cy="46" r="2.5"/><circle cx="172" cy="120" r="3"/><circle cx="26" cy="128" r="2.5"/></g>
+    <path d="M40 200 Q44 152 100 144 Q156 152 160 200Z" fill="#5b3fa0"/>
+    <use href="#head-bodo" x="10" y="-6" width="180" height="180"/>
+    <g transform="translate(150 176)"><path d="M0 -16 L14 -8 V8 L0 16 L-14 8 V-8Z" fill="#f3c95b" stroke="#c9a227" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#7a4e00">20</text></g>
+  </symbol>
+  <symbol id="p-udo" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="100" fill="#5fb3a1"/>
+    <path d="M44 200 Q48 154 100 146 Q152 154 156 200Z" fill="#2f5bb0"/>
+    <path d="M84 148 L100 172 L116 148" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round"/>
+    <path d="M60 162 L56 200 M140 162 L144 200" stroke="#fff" stroke-width="6"/>
+    <path d="M88 150 Q100 190 112 150" stroke="#e5484d" stroke-width="3" fill="none"/>
+    <g transform="translate(100 184)"><rect x="-14" y="-7" width="22" height="14" rx="7" fill="#c9cde0"/><circle cx="8" cy="0" r="9" fill="#c9cde0"/></g>
+    <use href="#head-udo" x="10" y="-12" width="180" height="180"/>
+  </symbol>
+  <symbol id="p-zipfel" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="100" fill="#e5484d"/>
+    <path d="M50 200 Q54 156 100 148 Q146 156 150 200Z" fill="#36a36a"/>
+    <use href="#elf-head" x="10" y="-12" width="180" height="180" style="--hat:#2b2b3a;--band:#7a8f3a;--pom:#7a8f3a"/>
+    <path d="M64 70 L10 44 Q28 86 62 100Z M136 70 L190 44 Q172 86 138 100Z" fill="#8fb34a"/>
+    <path d="M61 66 Q100 48 139 66 Q145 96 133 114 Q100 126 67 114 Q55 96 61 66Z" fill="#8fb34a"/>
+    <ellipse cx="85" cy="87" rx="10" ry="8" fill="#f7d23c"/><ellipse cx="115" cy="87" rx="10" ry="8" fill="#f7d23c"/>
+    <circle cx="85" cy="87" r="4" fill="#2b2b3a"/><circle cx="115" cy="87" r="4" fill="#2b2b3a"/>
+    <path d="M82 108 l6 7 l6 -7 l6 7 l6 -7 l6 7" stroke="#fff" stroke-width="4" fill="none"/>
+  </symbol>
+  <symbol id="p-popcorn" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="100" fill="#5ad1ff"/>
+    <path d="M50 200 Q54 156 100 148 Q146 156 150 200Z" fill="#36a36a"/>
+    <use href="#elf-head" x="10" y="-12" width="180" height="180" style="--hat:#e5484d;--band:#fff;--pom:#f7d23c"/>
+    <g transform="translate(152 176)"><path d="M-20 -18 H20 L16 26 H-16Z" fill="#fff"/><path d="M-10 -18 L-8 26 M2 -18 V26 M13 -18 L11 22" stroke="#e5484d" stroke-width="6"/>
+      <g fill="#fff6d6" stroke="#f3c95b" stroke-width="1.5"><circle cx="-12" cy="-22" r="8"/><circle cx="0" cy="-27" r="9"/><circle cx="12" cy="-22" r="8"/></g></g>
+  </symbol>
+  <symbol id="p-abspann" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="100" fill="#2b2b3a"/>
+    <g fill="#fff" opacity=".35"><rect x="30" y="24" width="50" height="5" rx="2"/><rect x="120" y="24" width="44" height="5" rx="2"/><rect x="40" y="36" width="34" height="5" rx="2"/><rect x="126" y="36" width="30" height="5" rx="2"/></g>
+    <path d="M50 200 Q54 156 100 148 Q146 156 150 200Z" fill="#36a36a"/>
+    <use href="#elf-head" x="10" y="-12" width="180" height="180" style="--hat:#3d4f8f;--band:#5ad1ff;--pom:#e5484d"/>
+    <rect x="58" y="84" width="84" height="24" rx="6" fill="#fff"/>
+    <rect x="63" y="88" width="34" height="16" rx="4" fill="#e5484d" opacity=".85"/><rect x="103" y="88" width="34" height="16" rx="4" fill="#5ad1ff" opacity=".9"/>
+  </symbol>
+
   <!-- ═══ Icons (24×24) ═══ -->
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M5 19a2 2 0 0 1 2-2h12" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M9 7h6M9 10h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="currentColor"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="currentColor"/><path d="M12 7v14" stroke="#fff" stroke-width="2"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7c2 0 6 1 6-1.5S14 3 12 7z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>

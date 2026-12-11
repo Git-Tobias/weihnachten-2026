@@ -44,6 +44,14 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Minispiel-Töne gingen in der Musik unter** → `duck(true/false)` in `audio.js` stellt die Musik leiser, solange Gitarre oder Summen laufen.
 - **Ganzen Story-Ablauf testen**: Ein Playwright-Skript kann mit einem gespeicherten Spielstand (`localStorage frostwinkel.save.v1`) direkt in ein Kapitel springen, Figuren per `import('./js/engine.js').then(m => m.interact(id))` ansprechen, Antworten per Text wählen und Minispiele lösen. So lief Kapitel 2 komplett durch (beide Auflösungen, keine Konsolenfehler).
 
+## Etappe 4: Kapitel 3 + Finale (11.12.)
+- **Tür der Turnhalle war hinter einer Tanne versteckt** → Orte werden von links nach rechts gezeichnet, die Tanne am linken Rand der Werkstatt (nächster Ort) lag über dem rechten Rand des Kinos → Turnhalle schmaler, Tanne der Werkstatt etwas nach rechts. Merke: Die letzten ~60 px eines Ortes können vom Nachbarort überdeckt werden, dort nichts Klickbares hinstellen.
+- **W20-Logikrätsel: erster Entwurf hatte eine überflüssige Aussage** → per Skript alle Verteilungen durchgezählt → `tools/lib/puzzles.mjs` prüft jetzt jede Station mit `game: 'wuerfel'`: genau eine Lösung, passt zu `solution`, jede Aussage nötig (sonst Hinweis).
+- **Reaktionsspiel (Badminton) im Browser-Test nicht spielbar** → Ball fliegt zufällig → Karte bekommt `data-want` (L/R/U/nichts), solange ein Ball fliegt. Der Test drückt danach die passende Taste.
+- **Playwright: START-Knopf „not stable“** → Knopf wippt endlos (`nudge`-Animation) → im Test `click({ force: true })`.
+- **Mehrstufige Figur ohne ODER-Bedingungen** → `attention` kennt nur UND → wie bei Funke ein Ruf-Flag (`lotteRuft`): wird gesetzt, wenn Lotte etwas Neues hat (Kapitelstart, nach s1), und erst gelöscht, wenn ihr Teil fertig ist (Platzanweisung). So bleibt das „!“ auch nach „Später“ stehen.
+- **Finale ohne Engine-Änderung** → Abflug ist eine Station ohne Geschenk (`game: 'abflug'`), danach `flag:abgeflogen`: Schlitten, Weihnachtsmann und Kasimir verschwinden per `show`, ein Landeplatz-Schild erscheint. `chapter:5` („Frohe Weihnachten!“) ändert den Titel oben links.
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

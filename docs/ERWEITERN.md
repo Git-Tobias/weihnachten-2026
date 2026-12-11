@@ -25,6 +25,10 @@ Nach jeder Änderung: **`node tools/check.mjs`** (Pflicht, ohne Browser, ~2 s). 
 | Glocken-Simon | Station mit `game: 'gitarre'`, `opts: { target, first }` | Akkordfolge nachspielen |
 | Wechselgeld | Station mit `game: 'wechselgeld'`, `opts: { items, customers }` | Preise in Cent, Kundschaft mit Porträt |
 | Memory | Station mit `game: 'memory'`, `opts: { shapes }` | Paare aus Symbolen von `js/art/symbols.js` |
+| W20-Logik | Station mit `game: 'wuerfel'`, `opts: { values, heroes, clues: [{ who, text, test }], solution, hints }` | jede Zahl genau einmal; Prüf-Tool zählt die Lösungen |
+| Filmriss | Station mit `game: 'filmriss'`, `opts: { rounds: [{ show, options, correct }], premiere }` | Emoji-Schnipsel, 4 Titel je Runde |
+| Badminton | Station mit `game: 'badminton'`, `opts: { target }` | Reaktion ←/→/↑, Schneebälle nicht schlagen |
+| Finale | Station `finale` mit `game: 'abflug'`, `opts: { checklist: [{ who, text }], names }` | Startcheckliste, dann Abflug im Vollbild |
 
 ## Kapitel
 **Regel für jedes Kapitel:** neben den 3 Geschenk-Stationen **2–3 Zwischen-Rätsel**, die nur weiterhelfen
@@ -34,9 +38,9 @@ nur die Aktionen in `done` und den Dialog `after`. Beispiel aus Kapitel 1:
 Gestartet wird wie jede Station mit der Aktion `station:k1_eis`. Antwort-Optionen im Dialog können mit
 `if` ein- und ausgeblendet werden (z. B. `{ text: 'Ab in den Serverraum!', if: 'flag:serverTuer', do: ['station:m1'] }`).
 
-Jedes Kapitel hat eine eigene Datei (`kapitel1.js`, `kapitel2.js`, nächste: `kapitel3.js`), alle gleich aufgebaut. In `story.js` oben
-`import * as k3 from './kapitel3.js';` ergänzen und bei `notes`, `ticker`, `hotspots`, `stations`, `dialogs` jeweils
-`...k3.notes` usw. einfügen. Stationen aus der Kapitel-Datei überschreiben die Test-Platzhalter.
+Jedes Kapitel hat eine eigene Datei (`kapitel1.js` bis `kapitel3.js`, Kapitel 3 enthält auch das Finale), alle gleich aufgebaut. Für ein weiteres Kapitel in `story.js` oben
+`import * as k4 from './kapitel4.js';` ergänzen und bei `notes`, `ticker`, `hotspots`, `stations`, `dialogs` jeweils
+`...k4.notes` usw. einfügen. Stationen aus der Kapitel-Datei überschreiben die Test-Platzhalter.
 
 Nützlich in Hotspots:
 - `show: '!note:zettel1'` – Objekt ist nur sichtbar, solange die Bedingung stimmt (z. B. Zettel verschwindet nach dem Einsammeln)
@@ -45,6 +49,10 @@ Nützlich in Hotspots:
 
 **Kapitelwechsel:** Die letzte Station setzt `chapter:n`, ihr `after`-Dialog setzt `flag:funkeRuft` („!“ über Funke).
 Funkes `talk`-Liste in `story.js` bekommt einen Eintrag für den Kapitelstart, dessen Dialog `unflag:funkeRuft` und `unlock:ort` ausführt.
+
+**Finale:** Nach s3 setzt `chapter:4`. Dann zeigt der Schlitten ein „!“ und startet `finale_start` → Station `finale`
+(Startcheckliste + Abflug). Danach `flag:abgeflogen` + `chapter:5`: Schlitten, Weihnachtsmann und Kasimir verschwinden (`show: '!flag:abgeflogen'`),
+das Landeplatz-Schild (`krater`) erscheint.
 
 **Töne in Minispielen:** `import { pluck, strum, bell, playNotes, duck } from '../audio.js'` – `duck(true)` macht die Musik leiser, `duck(false)` am Ende nicht vergessen.
 

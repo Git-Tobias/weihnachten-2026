@@ -13,6 +13,10 @@ export const minigames = {
   gitarre: { name: 'Glocken-Simon: Akkorde auf der Gitarre nachspielen (b1)', file: 'gitarre.js' },
   wechselgeld: { name: 'Kasse Zuckerguss: Wechselgeld herausgeben (Kapitel 2)', file: 'wechselgeld.js' },
   memory: { name: 'Plätzchen-Memory: Plätzchen zur Ausstechform (b2)', file: 'memory.js' },
+  wuerfel: { name: 'Der kritische Treffer: W20-Logikrätsel (s1)', file: 'wuerfel.js' },
+  filmriss: { name: 'Filmriss: Filme an Emoji-Schnipseln erkennen (s2)', file: 'filmriss.js' },
+  badminton: { name: 'Badminton gegen Trainer Udo: Reaktion links/rechts/schmettern (s3)', file: 'badminton.js' },
+  abflug: { name: 'Finale: Startcheckliste + Abflug-Animation', file: 'abflug.js' },
   test: { name: 'Test-Station (nur Spielleitung)', file: 'test.js' },
 };
 
