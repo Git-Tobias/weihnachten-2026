@@ -9,6 +9,7 @@ import { checkGraph } from './lib/graph.mjs';
 import { checkSyntax, checkImports, checkAssets } from './lib/modules.mjs';
 import { checkPuzzles, checkWuerfel } from './lib/puzzles.mjs';
 import { checkCssTransforms } from './lib/css.mjs';
+import { checkAmbient } from './lib/ambient.mjs';
 
 const report = createReport();
 const run = async (name, fn) => { const R = report.section(name); try { await fn(R); } catch (e) { R.err(null, `Prüfung abgestürzt: ${e.stack?.split('\n').slice(0, 2).join(' ') || e}`); } };
@@ -25,6 +26,7 @@ if (g) {
     selfcheck(g.env).forEach((p) => (p.level === 'Fehler' ? R.err : R.warn)(null, p.m));
   });
   await run('Verweise, Flags, tote & doppelte Einträge', (R) => checkRefs(g, R));
+  await run('Ortsgeräusche', (R) => checkAmbient(g, R));
   await run('Rätsel-Logik', (R) => { checkPuzzles(g, R); checkWuerfel(g, R); });
   await run('Story-Durchlauf (Graph)', (R) => checkGraph(g, R));
 }

@@ -3,10 +3,12 @@ import { on, emit } from './state.js';
 import { createPlayer } from './music.js';
 
 const KEY = 'frostwinkel.settings';
-export const settings = { volume: 0.6, muted: false, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+// music = Lautstärke der Lieder, sfx = Soundeffekte und Minispiel-Töne (je 0–1). Alte Spielstände hatten nur „volume“.
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+export const settings = { music: saved.music ?? saved.volume ?? 0.6, sfx: saved.sfx ?? 0.8, muted: !!saved.muted };
 const persist = () => localStorage.setItem(KEY, JSON.stringify(settings));
 
-let ctx, master, musicGain, sfxGain, started = false, player = null;
+let ctx, master, musicGain, sfxGain, ambGain, started = false, player = null;
 
 export function start() {
   if (started) { ctx?.resume(); return; }
@@ -17,23 +19,38 @@ export function start() {
   master = ctx.createGain();
   musicGain = ctx.createGain();
   sfxGain = ctx.createGain();
-  musicGain.gain.value = 0.32;
-  sfxGain.gain.value = 0.7;
-  musicGain.connect(master); sfxGain.connect(master); master.connect(ctx.destination);
+  master.gain.value = settings.muted ? 0 : 1;
+  musicGain.gain.value = settings.music * MUSIC * level;
+  sfxGain.gain.value = settings.sfx * SFX;
+  ambGain = ctx.createGain();
+  ambGain.gain.value = settings.sfx * AMB;
+  musicGain.connect(master); sfxGain.connect(master); ambGain.connect(master); master.connect(ctx.destination);
   player = createPlayer(ctx, musicGain, {
     onSong: (title) => emit('song', title),
-    getVolume: () => (settings.muted ? 0 : settings.volume * 0.5),
+    getVolume: fileVolume,
   });
   applyVolume();
   player.start();
+  emit('audiostart', { ctx, out: ambGain }); // js/ambient.js hängt hier die Ortsgeräusche an
 }
 
-function applyVolume() {
-  const v = settings.muted ? 0 : settings.volume;
-  if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
-  player?.setFileVolume(v * 0.5);
+let ducked = false, level = 1;
+// Musik-Grundpegel; level < 1 = leise unter den Ortsgeräuschen (js/ambient.js), Umgebungsgeräusche hängen am Effekte-Regler
+const MUSIC = 0.32, MUSIC_DUCKED = 0.04, SFX = 0.7, AMB = 0.8;
+const fileVolume = () => (settings.muted ? 0 : settings.music * (ducked ? 0.08 : 0.5 * level));
+function applyVolume(slow = false) {
+  if (!ctx) return;
+  const t = ctx.currentTime, k = slow ? 0.3 : 0.05;
+  master.gain.setTargetAtTime(settings.muted ? 0 : 1, t, 0.05);
+  musicGain.gain.setTargetAtTime(settings.music * (ducked ? MUSIC_DUCKED : MUSIC * level), t, k);
+  sfxGain.gain.setTargetAtTime(settings.sfx * SFX, t, 0.05);
+  ambGain.gain.setTargetAtTime(settings.sfx * AMB * (ducked ? 0.3 : 1), t, k);
+  player?.setFileVolume(fileVolume());
 }
-export function setVolume(v) { settings.volume = v; if (v > 0) settings.muted = false; persist(); applyVolume(); }
+/** Musik-Pegel relativ (1 = voll, z. B. 0.45 = leise unter den Ortsgeräuschen), weich überblendet */
+export function setMusicLevel(v) { if (v === level) return; level = v; applyVolume(true); }
+/** kind: 'music' oder 'sfx', v: 0–1 */
+export function setVolume(kind, v) { settings[kind] = v; if (v > 0) settings.muted = false; persist(); applyVolume(); }
 export function toggleMute() { settings.muted = !settings.muted; persist(); applyVolume(); }
 export function nextSong() { player?.next(); }
 export const currentSong = () => player?.current() || '';
@@ -136,6 +153,6 @@ export function playNotes(notes, { bpm = 90, kind = 'hum' } = {}) {
 /** Musik leiser stellen, solange ein Minispiel selbst Töne macht */
 export function duck(on) {
   if (on) start();
-  if (musicGain) musicGain.gain.setTargetAtTime(on ? 0.04 : 0.32, ctx.currentTime, 0.3);
-  player?.setFileVolume(on ? 0.05 : (settings.muted ? 0 : settings.volume * 0.5));
+  ducked = on;
+  applyVolume(true);
 }

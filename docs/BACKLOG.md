@@ -45,6 +45,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☑ Nach dem Finale: Abschiedssätze von 10 Dorfbewohnern, Lage-Ticker mit Abflug-Meldungen
 
 ## Ideen nach Etappe 5 (11.12.)
+- ☑ Ticker langsamer, Etiketten ohne Namen, getrennte Regler Musik/Effekte, keine Liedanzeige (Tobi, 11.12.)
+- ☑ Ortsgeräusche je Ort mit Überblendung, Musik leise darunter, im Finale voll (Tobi: Variante 2, 11.12.)
+- ☐ Ortsgeräusche: echte CC0-Aufnahmen als Alternative (z. B. Glocke, Eule), falls die erzeugten zu künstlich klingen
 - ☐ Wandernde Elfen (Popcorn, Abspann) laufen manchmal vor Lotte/Zipfel/Bodo und fangen den Klick ab → ggf. beim Hover kurz anhalten oder hinter die Figuren legen
 - ☐ Lösungsblatt für die Spielleitung (alle Antworten auf einer Seite, druckbar)
 - ☐ Gesamttest in der GitHub Action (dauert ca. 6 Minuten)

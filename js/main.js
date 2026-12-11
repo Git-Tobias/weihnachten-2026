@@ -10,6 +10,7 @@ import * as engine from './engine.js';
 import * as audio from './audio.js';
 import { startSnow } from './snow.js';
 import { playIntro } from './scenes/intro.js';
+import * as ambient from './ambient.js';
 import { people, gifts } from './data/gifts.js';
 import { symbolSvg } from './art/symbols.js';
 
@@ -96,6 +97,7 @@ async function boot() {
   board.init();
   hud.init({ onMenu: openMenu });
   engine.init();
+  ambient.init();
   if (new URLSearchParams(location.search).has('admin')) {
     (await import('./admin.js')).init();
   }

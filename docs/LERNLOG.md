@@ -59,6 +59,12 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **„!“ von Bodo verdeckte die Kino-Leuchtschrift** → neues Hotspot-Feld `markAt: [dx, dy]` verschiebt die Markierung.
 - **Etiketten-Seite** → `print.html` + `js/print.js` nutzen dieselben Daten (`gifts.js`, `symbols.js`) wie die Belohnungskarte. A4 mit `@page { margin: 0 }` und `print-color-adjust: exact`, sonst fehlen beim Drucken die Farbflächen. Das Prüf-Tool zählt `print.html` als zweiten Einstieg (sonst „verwaist“).
 
+## Feedback Tobi: Ton und Ortsgeräusche (11.12.)
+- **Ticker zu schnell, Tempo hing an der Textlänge** → feste 70 s für das ganze Band, mit mehr Meldungen wurde es schneller → Dauer aus `scrollWidth / (115 px/s × Höhe/1080)`, gesetzt nur, wenn sich der Text ändert.
+- **Zwei Regler statt einem** → `settings.music` und `settings.sfx` (alte Spielstände mit `volume` werden als Musik übernommen). Stumm (M) schaltet den Master. Ortsgeräusche laufen über einen eigenen Bus am Effekte-Regler.
+- **Ortsgeräusche ohne Dateien** → Das Netz hier erlaubt keine Downloads von Geräusch-Archiven, und das Spiel soll ohne große Dateien auskommen → alles per WebAudio aus Rausch-Puffern, Filtern und LFOs (`js/ambient.js`, Daten in `js/data/ambient.js`). Jeder Ort hat eine eigene Lautstärke, die der Scroll-Position folgt (weiche Überblendung). Pegel per AnalyserNode im Browser-Test gemessen (RMS je Ort 0,02–0,04, Spitzen unter 0,2), damit kein Ort heraussticht.
+- **Musik leise unter den Geräuschen** → `setMusicLevel()` in `audio.js`; `musicLevel.world` (0,45) bis Kapitel 3, ab dem Finale `musicLevel.finale` (1).
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

@@ -104,11 +104,17 @@ In `music.js` anhängen. Noten in C-Dur als `Ton+Oktave:Dauer` (z. B. `E5:1.5`),
 Die Begleitung wird automatisch gewählt. Echte Aufnahmen (CC0/gemeinfrei): Datei nach `assets/audio/` und
 `{ title: '…', file: 'assets/audio/datei.mp3' }`.
 
+## Ortsgeräusche
+`js/data/ambient.js`: pro Ort-id `layers` (Dauergeräusche: wind, murmur, hum, drone, rattle) und `events` (einzelne Geräusche mit
+`every: [min, max]` Sekunden: clink, bell, owl, beep, pop, crackle, ding, scrape, tick, sputter, flap, crunch), jeweils mit `gain`.
+Neuer Geräusch-Typ = neue Funktion in `LAYERS` bzw. `EVENTS` in `js/ambient.js`. `musicLevel` regelt, wie leise die Musik unter
+den Geräuschen läuft (Welt) und wie laut im Finale. Das Prüf-Tool kontrolliert Orte und Typen.
+
 ## Lage-Ticker und Etiketten
 - Ticker (`ticker` in `story.js` bzw. den Kapitel-Dateien): Eintrag ist ein Text oder `{ text: '…', if: 'gift:m1' }`.
   Bedingte Meldungen erscheinen nur, solange die Bedingung stimmt (z. B. „Server piept“ nur bis zum ersten Geschenk).
 - Etiketten: `print.html` liest `js/data/gifts.js`. Titel/Symbol dort ändern, dann stimmen Spiel und Etiketten überein.
-  Drucken: A4 hochkant, Skalierung 100 %, Hintergrundgrafiken an. Titel und Namen lassen sich oben abwählen.
+  Drucken: A4 hochkant, Skalierung 100 %, Hintergrundgrafiken an. Namen stehen bewusst nicht drauf (die Farbe zeigt die Person), Titel lassen sich oben abwählen.
 
 ## Prüf-Tool (Pflicht vor jedem Push)
 ```

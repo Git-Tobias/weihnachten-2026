@@ -39,9 +39,8 @@ body {
 .lb-symbol { width: 40mm; height: 40mm; border-radius: 50%; background: var(--pl); display: grid; place-items: center; margin-bottom: 3.5mm; }
 .lb-symbol .gift-symbol { width: 28mm; height: 28mm; }
 .lb-title { font-size: 15.5pt; font-weight: 700; color: var(--pd); line-height: 1.15; }
-.lb-name { margin-top: 2mm; font-size: 13pt; font-weight: 600; color: #fff; background: var(--pc); border-radius: 999px; padding: .6mm 5mm; }
 .lb-foot { margin-top: 3mm; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; opacity: .45; }
-.no-title .lb-title, .no-name .lb-name { display: none; }
+.no-title .lb-title { display: none; }
 
 @media print {
   body { background: none; }

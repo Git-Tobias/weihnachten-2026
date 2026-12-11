@@ -21,8 +21,8 @@ export function init({ onMenu }) {
       <button id="btn-board" class="hud-btn" title="Geschenke-Tafel (G)">${icon('gift')}<span class="count">0/9</span></button>
       <div class="vol">
         <button id="btn-mute" class="hud-btn" title="Ton an/aus (M)">${icon('vol', 'on')}${icon('mute', 'off')}</button>
-        <input id="vol-range" type="range" min="0" max="100" aria-label="Lautstärke">
-        <button id="btn-next" class="next-song" title="Nächstes Lied">♪ <span class="now">Musik</span> ⏭</button>
+        <label class="vol-row" title="Lautstärke der Musik"><span>Musik</span><input class="vol-range" data-kind="music" type="range" min="0" max="100" aria-label="Lautstärke Musik"></label>
+        <label class="vol-row" title="Lautstärke der Soundeffekte und Ortsgeräusche"><span>Effekte</span><input class="vol-range" data-kind="sfx" type="range" min="0" max="100" aria-label="Lautstärke Soundeffekte"></label>
       </div>
       <button id="btn-menu" class="hud-btn" title="Menü">${icon('menu')}</button>
     </div></header>`);
@@ -35,17 +35,18 @@ export function init({ onMenu }) {
   hud.querySelector('#btn-board').onclick = () => { emit('sfx', 'click'); board.toggle(); };
   hud.querySelector('#btn-menu').onclick = () => { emit('sfx', 'click'); onMenu(); };
 
-  const range = hud.querySelector('#vol-range');
+  const ranges = [...hud.querySelectorAll('.vol-range')];
   const muteBtn = hud.querySelector('#btn-mute');
   const syncVol = () => {
-    range.value = Math.round(audio.settings.volume * 100);
     muteBtn.classList.toggle('muted', audio.settings.muted);
-    range.style.setProperty('--v', `${range.value}%`);
+    ranges.forEach((r) => { r.value = Math.round(audio.settings[r.dataset.kind] * 100); r.style.setProperty('--v', `${r.value}%`); });
   };
-  range.addEventListener('input', () => { audio.setVolume(range.value / 100); syncVol(); });
+  ranges.forEach((r) => {
+    r.addEventListener('input', () => { audio.start(); audio.setVolume(r.dataset.kind, r.value / 100); syncVol(); });
+    // Probeton beim Loslassen des Effekte-Reglers, damit man die Lautstärke hört
+    if (r.dataset.kind === 'sfx') r.addEventListener('change', () => emit('sfx', 'note'));
+  });
   muteBtn.onclick = () => { audio.toggleMute(); syncVol(); };
-  hud.querySelector('#btn-next').onclick = () => { audio.start(); audio.nextSong(); };
-  on('song', (title) => { hud.querySelector('.now').textContent = title; });
   syncVol();
 
   window.addEventListener('keydown', (e) => {
@@ -89,7 +90,11 @@ function updateTicker() {
   const track = document.querySelector('#hud .ticker-track span');
   const lines = ticker.filter((t) => typeof t === 'string' || check(t.if)).map((t) => (typeof t === 'string' ? t : t.text));
   const txt = [...lines, ...lines].join('   ✦   ');
-  if (track.textContent !== txt) track.textContent = txt;
+  if (track.textContent === txt) return;
+  track.textContent = txt;
+  // gleichmäßiges, ruhiges Tempo unabhängig von der Textlänge (Tobi: vorher zu schnell)
+  const pxPerSec = 115 * (window.innerHeight / 1080);
+  track.style.animationDuration = `${Math.round(track.scrollWidth / pxPerSec)}s`;
 }
 
 function update() {
