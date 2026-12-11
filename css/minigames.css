@@ -43,10 +43,30 @@
 .rr-track { display: block; width: 100%; height: auto; background: linear-gradient(#f6f3ff, #ebe5fb); border-radius: 18px; }
 .rr-rival { opacity: .65; }
 .rr-main { display: grid; grid-template-columns: auto 1fr; gap: 1.4em; align-items: center; margin-top: .8em; }
-.rr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .5em; width: min(19em, 34vh); aspect-ratio: 1; padding: .5em; background: #1d2440; border-radius: 20px; }
-.rr-cell { position: relative; min-width: 0; min-height: 0; background: #2a3358; border-radius: 14px; transition: background .15s; }
-.rr-cell.lit { background: #f4f1ff; box-shadow: 0 0 18px rgba(247, 210, 60, .8); animation: pop .25s; }
-.rr-cell .gift-symbol { position: absolute; inset: 15%; width: 70%; height: 70%; } /* absolut: Symbol darf die Zeilenhöhe nicht verändern */
+/* Raster als verschneite Holzfassade mit 9 Fenstern (Frostwinkel-Stil): Symbol = Fenster geht warm an */
+.rr-grid {
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: .55em; width: min(19em, 34vh); aspect-ratio: 1; padding: .7em; margin-top: .6em;
+  background: #a0663f; border: 6px solid #6b4a36; border-radius: 20px; box-shadow: 0 8px 0 rgba(43, 27, 20, .18);
+}
+.rr-grid::before { /* Schneehaube */
+  content: ''; position: absolute; left: -14px; right: -14px; top: -18px; height: 24px; border-radius: 14px;
+  background: #f4f1ff; box-shadow: 0 4px 0 rgba(58, 39, 102, .12);
+}
+.rr-cell {
+  position: relative; min-width: 0; min-height: 0; border-radius: 12px 12px 8px 8px;
+  background: linear-gradient(#3a2766, #5b4790); box-shadow: inset 0 0 0 4px #6b4a36; transition: background .15s, box-shadow .15s;
+}
+.rr-cell::before { /* Fensterkreuz */
+  content: ''; position: absolute; inset: 4px; border-radius: 8px; opacity: .35;
+  background: linear-gradient(#6b4a36, #6b4a36) center / 4px 100% no-repeat, linear-gradient(#6b4a36, #6b4a36) center / 100% 4px no-repeat;
+}
+.rr-cell::after { /* Schnee auf dem Fensterbrett */
+  content: ''; position: absolute; left: -3px; right: -3px; bottom: -4px; height: 8px; border-radius: 6px; background: #f4f1ff;
+}
+.rr-cell.lit { background: radial-gradient(circle, #fff9e6 0 50%, #ffd66b 100%); box-shadow: inset 0 0 0 4px #6b4a36, 0 0 22px rgba(255, 214, 107, .9); animation: pop .25s; }
+.rr-cell.lit::before { opacity: 0; }
+.rr-cell .gift-symbol { position: absolute; inset: 15%; width: 70%; height: 70%; z-index: 1; } /* absolut: Symbol darf die Zeilenhöhe nicht verändern */
 .rr-side { display: flex; flex-direction: column; gap: .8em; align-items: flex-start; }
 .rr-msg { margin: 0; font-size: 1.1em; line-height: 1.45; min-height: 3em; }
 .rr-count { font-size: 2.2em; color: var(--violet); }

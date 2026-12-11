@@ -90,7 +90,30 @@ function setSpeaker(who) {
   }
 }
 
-/** Spielt einen Dialog (ID aus story.js oder Zeilen-Array). Resolved, wenn er endet. */
+/** Fragerunde erkennen: Alle Antworten springen per goto nach vorn, die hinterste Sprungmarke ist der Hauptweg,
+ *  die anderen sind Nebenfragen (kurze Abschnitte nur aus Textzeilen, die bisher in den Hauptweg „durchgefallen“ sind).
+ *  Liefert { main, side: [{ choice, start, back }] } oder null. */
+export function questionRound(lines, at) {
+  const cs = lines[at]?.choices;
+  if (!cs || cs.length < 2) return null;
+  if (!cs.every((c) => c.goto && !c.if && !(c.do || []).some((a) => a.startsWith('station:')))) return null;
+  const pos = cs.map((c) => lines.findIndex((l) => l.label === c.goto));
+  if (pos.some((k) => k <= at) || new Set(pos).size !== pos.length) return null;
+  const sorted = [...pos].sort((a, b) => a - b);
+  const side = [];
+  for (let n = 0; n < sorted.length - 1; n++) {
+    const body = lines.slice(sorted[n], sorted[n + 1]);
+    if (!body.length || body.some((l) => l.choices || l.end || l.goto || !l.text)) return null;
+    side.push({ choice: cs[pos.indexOf(sorted[n])], start: sorted[n], back: sorted[n + 1] - 1 });
+  }
+  return { main: sorted.at(-1), side };
+}
+
+const WEITER = { text: 'Alles klar, weiter.' };
+
+/** Spielt einen Dialog (ID aus story.js oder Zeilen-Array). Resolved, wenn er endet.
+ *  Nebenfragen (siehe questionRound) bleiben wählbar: Nach der Antwort kommt man zurück zur Auswahl. Wählt man gleich
+ *  den Hauptweg, wandern offene Nebenfragen zur nächsten Auswahl im Dialog bzw. ans Ende („Alles klar, weiter.“). */
 export async function play(idOrLines) {
   const lines = typeof idOrLines === 'string' ? dialogs[idOrLines] : idOrLines;
   if (!lines) { console.warn('Dialog fehlt', idOrLines); return; }
@@ -98,28 +121,75 @@ export async function play(idOrLines) {
   root.classList.remove('hidden');
   requestAnimationFrame(() => root.classList.add('in'));
   const after = [];
+  const act = (list) => (list || []).forEach((a) => (a.startsWith('station:') ? after.push(a) : apply(a)));
+  const find = (label) => { const k = lines.findIndex((l) => l.label === label); return k >= 0 ? k : lines.length; };
   let i = 0, guard = 0;
-  const jump = (label) => { const k = lines.findIndex((l) => l.label === label); i = k >= 0 ? k : lines.length; };
+  let open = [];    // offene Nebenfragen [{ choice, start, back }]
+  let ret = null;   // nach einer Nebenfrage zurück zu: { menu: Zeile mit der Auswahl, back: letzte Zeile der Nebenfrage }
+
+  // Eigene Antworten einer Zeile (ohne ihre Nebenfragen); null = Zeile hat keine Auswahl
+  const own = (k) => {
+    const l = lines[k];
+    if (!l?.choices) return null;
+    const q = questionRound(lines, k);
+    const sideChoices = q ? q.side.map((x) => x.choice) : [];
+    return l.choices.filter((c) => check(c.if) && !sideChoices.includes(c));
+  };
+  // Endet der Dialog nach Zeile k? (ohne Aktionen auszuführen nachsehen)
+  const endsAfter = (k) => {
+    let n = lines[k].goto ? find(lines[k].goto) : k + 1;
+    for (let g = 0; g < 50 && n < lines.length; g++) {
+      const l = lines[n];
+      if (l.end) return true;
+      if (l.text) return false;
+      if (l.if && l.goto) n = check(l.if) ? find(l.goto) : n + 1;
+      else if (l.goto) n = find(l.goto);
+      else n++;
+    }
+    return n >= lines.length;
+  };
+
   while (i < lines.length && guard++ < 500) {
     const line = lines[i];
-    if (line.if && !line.text && line.goto) { if (check(line.if)) { jump(line.goto); continue; } i++; continue; }
+    if (line.if && !line.text && line.goto) { i = check(line.if) ? find(line.goto) : i + 1; continue; }
     if (line.end) break;
-    if (line.text) {
-      setSpeaker(line.who);
-      await typeLine(line.text);
-      (line.do || []).forEach((a) => (a.startsWith('station:') ? after.push(a) : apply(a)));
-      if (line.choices) {
-        const c = await showChoices(line.choices);
-        (c.do || []).forEach((a) => (a.startsWith('station:') ? after.push(a) : apply(a)));
-        if (c.goto) { jump(c.goto); continue; }
-        i++; continue;
-      }
-      await waitAdvance();
-    } else {
-      (line.do || []).forEach((a) => (a.startsWith('station:') ? after.push(a) : apply(a)));
+    if (!line.text) { act(line.do); i = line.goto ? find(line.goto) : i + 1; continue; }
+
+    setSpeaker(line.who);
+    await typeLine(line.text);
+    act(line.do);
+
+    // Welche Auswahl gehört zu dieser Zeile?
+    let menu = null;
+    if (line.choices) {
+      menu = i;
+      const q = questionRound(lines, i);
+      if (q) open = [...open, ...q.side.filter((x) => !open.some((o) => o.choice === x.choice))];
+    } else if (ret && i === ret.back) menu = ret.menu;                    // Nebenfrage zu Ende: zurück zur Auswahl
+    else if (open.length && endsAfter(i)) menu = -1;                       // letzte Zeile: offene Nebenfragen anbieten
+    if (menu === null) { await waitAdvance(); i = line.goto ? find(line.goto) : i + 1; continue; }
+
+    const mine = menu >= 0 ? own(menu) : [WEITER];
+    const sideOrder = menu >= 0 && lines[menu].choices ? lines[menu].choices : [];
+    // Reihenfolge: Nebenfragen dieser Zeile an ihrer Stelle, mitgebrachte Nebenfragen davor
+    const here = sideOrder.filter((c) => open.some((o) => o.choice === c) || mine.includes(c));
+    const carried = open.filter((o) => !sideOrder.includes(o.choice)).map((o) => o.choice);
+    const c = await showChoices([...carried, ...here, ...(menu === -1 ? mine : mine.filter((m) => !here.includes(m)))]);
+    act(c.do);
+    const side = open.find((o) => o.choice === c);
+    if (side) {
+      open = open.filter((o) => o !== side);
+      ret = { menu, back: side.back };
+      i = side.start;
+      continue;
     }
-    if (line.goto) { jump(line.goto); continue; }
-    i++;
+    ret = null;
+    if (c === WEITER) break;
+    if (menu !== i) { // Antwort einer früheren Auswahlzeile: von dort aus weiter
+      i = c.goto ? find(c.goto) : menu + 1;
+      continue;
+    }
+    i = c.goto ? find(c.goto) : i + 1;
   }
   root.classList.remove('in');
   await new Promise((r) => setTimeout(r, 200));

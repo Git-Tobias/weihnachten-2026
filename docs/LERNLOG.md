@@ -69,6 +69,11 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Raster im Dual-1-Back sprang: Zeile mit Symbol wurde höher** → `1fr` heißt `minmax(auto, 1fr)`, das SVG mit `height: 70%` gab der Zeile eine Mindesthöhe → `grid-template-rows/columns: repeat(3, minmax(0, 1fr))` und das Symbol `position: absolute; inset: 15%`. Merke: Inhalte, die auftauchen und verschwinden, dürfen die Rastergröße nicht bestimmen.
 - **Rolle in der Werkstatt sah unstimmig aus** (Rahmen ohne Unterrohr, Gabel senkrecht, Bildschirm über dem Hinterrad) → Rennrad neu gezeichnet: Rahmen-Dreiecke, Gabel mit Vorlauf, Rennlenker, Hinterrad im Rollentrainer mit Bremsrolle, Vorderrad auf dem Klotz, Bildschirm unter dem Dach, Ventilator davor. Die Fahrer im Rennen haben jetzt Rumpf, Arm und Bein auf dem Pedal.
 
+## Feedback Tobi: Dialoge und Raster (11.12.)
+- **Man konnte nicht alle Antworten anhören** → Auswahl war „entweder/oder“: Die vordere Antwort fiel in den Hauptweg durch, die hintere übersprang sie → `dialog.js` erkennt Fragerunden (`questionRound`): Nebenfragen führen zurück zur Auswahl, offene Nebenfragen wandern zur nächsten Auswahl bzw. ans Dialogende („Alles klar, weiter.“). Zwei Dialoge (Kasimir, Bodo) hatten ein `goto` am Ende der Nebenfrage und wurden dafür umgebaut. 13 neue witzige Nebenfragen.
+- **Henks Pössl-Rätsel („fängt mit P an, hinten zwei S“) passte nicht** → ersetzt durch einen Satz über das Leben im Kastenwagen (Socken in der Schublade). Merke: Insider anspielen, nicht als Rätsel verstecken.
+- **Raster im Rollenrennen sah nach App aus** → als verschneite Holzfassade mit 9 Fenstern gestaltet, ein Symbol = Fenster geht warm an (Farben aus der Welt: Holz #6b4a36/#a0663f, Fensterlicht #ffd66b).
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

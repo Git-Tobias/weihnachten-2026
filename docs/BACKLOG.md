@@ -45,6 +45,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☑ Nach dem Finale: Abschiedssätze von 10 Dorfbewohnern, Lage-Ticker mit Abflug-Meldungen
 
 ## Ideen nach Etappe 5 (11.12.)
+- ☑ Alle Dialogoptionen durchspielbar (Fragerunden), 13 neue witzige Nebenfragen, Henks Pössl-Satz ersetzt, Rollenrennen-Raster als Holzfassade (Tobi, 11.12.)
+- ☐ Weitere Nebenfragen in den Folge-Dialogen (retry/idle), falls Tobi mehr möchte
 - ☑ Ticker langsamer, Etiketten ohne Namen, getrennte Regler Musik/Effekte, keine Liedanzeige (Tobi, 11.12.)
 - ☑ Ortsgeräusche je Ort mit Überblendung, Musik leise darunter, im Finale voll (Tobi: Variante 2, 11.12.)
 - ☐ Ortsgeräusche: echte CC0-Aufnahmen als Alternative (z. B. Glocke, Eule), falls die erzeugten zu künstlich klingen

@@ -179,9 +179,11 @@ export const dialogs = {
       choices: [
         { text: 'Wo sind die Geschenke jetzt?', goto: 'wo' },
         { text: 'Wer seid ihr überhaupt?', goto: 'wer' },
+        { text: 'Ist der Schlitten eigentlich versichert?', goto: 'versichert' },
       ] },
     { label: 'wer', who: 'pixel', text: 'Oberelfin Pixel, Leiterin des Weihnachts-Krisenstabs. Mit Klemmbrett. Das Klemmbrett ist das Wichtigste.' },
     { who: 'santa', text: 'Und ich bin der mit dem Bart. Den kennt ihr ja.' },
+    { label: 'versichert', who: 'pixel', text: 'Vollkasko! Ausgenommen sind Kirchtürme, Rentierstreiks und höhere Gewalt. Also genau das hier.' },
     { label: 'wo', who: 'pixel', text: 'Die Leute aus Frostwinkel haben sie aufgesammelt. Aus Hilfsbereitschaft. Oder aus Neugier. Oder weil hier im Winter sonst nichts passiert.' },
     { who: 'santa', text: 'Dann holt ihr sie zurück! Und jedes Geschenk, das ihr findet, darf sofort ausgepackt werden. Das ist die Regel bei Notlandungen.' },
     { who: 'pixel', text: 'Steht so in der Dienstvorschrift. Seite 4, direkt unter dem Absatz über Plätzchen.', do: ['note:absturz', 'note:regel'] },
@@ -208,8 +210,10 @@ export const dialogs = {
       choices: [
         { text: 'Dann ab ins Rathaus!', goto: 'rathaus' },
         { text: 'Was ist ein Krisenstab?', goto: 'krisenstab' },
+        { text: 'Was steht auf den Klebezetteln?', goto: 'zettel' },
       ] },
     { label: 'krisenstab', who: 'funke', text: 'Ein Zelt, ein Megafon und sehr viele Klebezettel. Hauptsächlich die Klebezettel.' },
+    { label: 'zettel', who: 'funke', text: '„Ruhe bewahren“, „Glühwein holen“ und „Wer hat meinen Kugelschreiber?“ Der letzte ist von mir.' },
     { label: 'rathaus', who: 'funke', text: 'Gute Nachricht: Die Kollegen haben den Weg zum Rathaus gerade freigeräumt. Bis auf 14 Warnbaken. Die bleiben. Aus Tradition.',
       do: ['flag:metFunke', 'unflag:funkeRuft', 'note:krisenstab', 'chapter:1', 'unlock:rathaus'] },
   ],

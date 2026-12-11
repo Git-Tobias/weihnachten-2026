@@ -78,6 +78,17 @@ wim_1: [
   { label: 'ende', end: true },
 ]
 ```
+**Nebenfragen (Fragerunde):** Springen alle Antworten einer Auswahl per `goto` nach vorn, ist die hinterste Sprungmarke
+der Hauptweg, die anderen sind Nebenfragen (nur Textzeilen, ohne `goto`/`choices`/`end`, liegen vor dem Hauptweg).
+Nach einer Nebenfrage kommt man zurück zur Auswahl. Wer gleich den Hauptweg nimmt, bekommt offene Nebenfragen bei der
+nächsten Auswahl im Dialog oder am Ende („Alles klar, weiter.“) noch einmal angeboten. So lässt sich alles durchspielen.
+```js
+{ who: 'henk', text: 'Liegt sicher im Kastenwagen.', choices: [
+  { text: 'Zu sicher?', goto: 'sicher' }, { text: 'Schöner Kastenwagen!', goto: 'bus' }, { text: 'Witzige Frage', goto: 'witz' } ] },
+{ label: 'bus', who: 'henk', text: '…' },     // Nebenfrage
+{ label: 'witz', who: 'henk', text: '…' },    // Nebenfrage
+{ label: 'sicher', who: 'henk', text: '…' },  // Hauptweg (hinterste Marke)
+```
 Bedingungen: `flag:x`, `!flag:x`, `gift:m1`, `unlocked:rathaus`, `chapter>=1`.
 Aktionen: `flag:x`, `unflag:x`, `note:id`, `unlock:ort`, `chapter:n`, `station:id`, `gift:id`.
 

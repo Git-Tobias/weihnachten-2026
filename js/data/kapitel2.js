@@ -155,8 +155,10 @@ export const dialogs = {
       choices: [
         { text: 'Bettina spielt Gitarre!', goto: 'gitarre' },
         { text: 'Wir schauen es uns an.', goto: 'weg' },
+        { text: 'Kann man eine Glocke überhaupt stimmen?', goto: 'stimmen' },
       ] },
     { label: 'gitarre', who: 'funke', text: 'Gitarre? Perfekt! Ich hätte nur Megafon im Angebot. Das klingt in Kirchen nicht so gut.' },
+    { label: 'stimmen', who: 'funke', text: 'Laut Dienstvorschrift ja. Seite 12: mit Geduld, Gefühl und einem sehr großen Schraubenschlüssel.' },
     { label: 'weg', who: 'funke', text: 'Der Weg zum Glockenturm ist frei! Bitte nicht unter der Glocke stehen bleiben. Aus Gründen.',
       do: ['unflag:funkeRuft', 'unlock:kirche', 'note:turm'] },
   ],
@@ -181,8 +183,10 @@ export const dialogs = {
       choices: [
         { text: 'Sie spielt Akkorde vor?', goto: 'akkorde' },
         { text: 'Klingt nach Herbst.', goto: 'herbst' },
+        { text: 'Vielleicht hat sie einfach Hunger?', goto: 'hunger' },
       ] },
     { label: 'herbst', who: 'kloeppel', text: 'Klingt nach Moll. Unsere Glocke hat einen Dickkopf.' },
+    { label: 'hunger', who: 'kloeppel', text: 'Eine Glocke? Hunger? … Gestern hat sich ein Spatz in ihr versteckt. Er singt jetzt mit. Falsch.' },
     { label: 'akkorde', who: 'kloeppel', text: 'Früher hat meine Frau abends mit der Gitarre geantwortet. Glocke spielt vor, Gitarre spielt nach. Dann war die Glocke zufrieden und hat wieder rein geklungen.' },
     { who: 'kloeppel', text: 'Meine Frau ist zu Weihnachten bei ihrer Schwester. Und ich kann nur Blockflöte. Die Glocke findet Blockflöte beleidigend.' },
     { who: 'kloeppel', text: 'Ach, und oben im Glockenstuhl hängt seit dem Absturz ein Päckchen. Mit einer Glocke drauf. Die Glocke ist darauf übrigens eifersüchtig.', do: ['note:kloeppel'],
@@ -238,8 +242,10 @@ export const dialogs = {
       choices: [
         { text: 'Können wir helfen?', goto: 'hilfe' },
         { text: 'Haben Sie ein Päckchen gesehen?', goto: 'paeckchen' },
+        { text: 'Gibt es Probierstücke?', goto: 'probieren' },
       ] },
     { label: 'paeckchen', who: 'hanne', text: 'Eins mit Herz? Liegt in meiner Teigschüssel. Ist vom Himmel gefallen, mitten in den Lebkuchenteig. Ich hab es nicht übers Herz gebracht, es rauszuholen.' },
+    { label: 'probieren', who: 'hanne', text: 'Für Helfer immer! Für den Krisenstab nur gegen Formular. Formular B-12, Abschnitt Zimtsterne.' },
     { label: 'hilfe', who: 'hanne', text: 'Ihr seid Engel! Übernehmt bitte die Kasse. Ich muss nach hinten, sonst brennen die Zimtsterne an.' },
     { who: 'hanne', text: 'Rückgeld bitte genau. Die Elfen zählen nach. Die zählen alles nach. Sogar Schneeflocken.',
       choices: [
