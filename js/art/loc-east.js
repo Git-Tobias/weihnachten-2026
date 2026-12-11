@@ -1,0 +1,126 @@
+// Orte 6–10: Kino, Tüftlerwerkstatt, Eislaufteich, Campingplatz, Waldrand
+import { GROUND as G, smoke, pine, win, lights, bake, snowCap, sign, elf, hs, house } from './helpers.js';
+
+export function kino(x) {
+  const bx = x + 60, bw = 340, bh = 280, by = G - bh;
+  let bulbs = '';
+  for (let i = 0; i < 18; i++) {
+    const t = i / 17;
+    bulbs += `<circle class="chase" cx="${bx + 10 + t * (bw - 20)}" cy="${by + 18}" r="5" style="animation-delay:${(i * 0.08).toFixed(2)}s"/>`;
+    bulbs += `<circle class="chase" cx="${bx + 10 + t * (bw - 20)}" cy="${by + 92}" r="5" style="animation-delay:${((17 - i) * 0.08).toFixed(2)}s"/>`;
+  }
+  return `
+  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#b8324a"/>
+  <path d="M${bx - 10} ${by + 4} h${bw + 20} v-30 q-${(bw + 20) / 2} -50 -${bw + 20} 0z" fill="#8a2238"/>
+  ${snowCap(bx - 10, bx + bw + 10, by - 36, 10)}
+  <rect x="${bx - 6}" y="${by + 6}" width="${bw + 12}" height="100" rx="8" fill="#2b2b3a"/>
+  ${bulbs}
+  <text x="${bx + bw / 2}" y="${by + 68}" text-anchor="middle" font-size="40" font-weight="700" fill="#ffd66b" letter-spacing="6">LICHTSPIELE</text>
+  <rect x="${bx + 20}" y="${by + 130}" width="70" height="96" rx="6" fill="#f3c95b"/><rect x="${bx + 26}" y="${by + 136}" width="58" height="84" rx="4" fill="#3d3550"/>
+  <path d="M${bx + 40} ${by + 200} l15 -40 l15 40z" fill="#5ad1ff"/><circle cx="${bx + 55}" cy="${by + 150}" r="8" fill="#f3c95b"/>
+  <rect x="${bx + bw - 90}" y="${by + 130}" width="70" height="96" rx="6" fill="#f3c95b"/><rect x="${bx + bw - 84}" y="${by + 136}" width="58" height="84" rx="4" fill="#3d3550"/>
+  <text x="${bx + bw - 55}" y="${by + 192}" text-anchor="middle" font-size="44" font-weight="700" fill="#e5484d">?</text>
+  <path d="M${bx + 120} ${G} v-100 a50 50 0 0 1 100 0 v100z" fill="#5a1828"/>
+  <rect x="${bx + 130}" y="${G - 96}" width="80" height="20" rx="4" fill="#ffd66b" opacity=".8"/>
+  ${house(x + 430, 150, 180, { wall: '#7a8fd9', roof: '#5a3f7a', seed: 7 })}
+  ${sign(bx + bw / 2, G + 70, 'Lichtspiele Frostwinkel', { size: 20 })}`;
+}
+
+export function werkstatt(x) {
+  const bx = x + 60, bw = 330, bh = 250, by = G - bh;
+  const gear = (cx, cy, r, cls) => {
+    let teeth = '';
+    for (let i = 0; i < 8; i++) teeth += `<rect x="-7" y="${-r - 10}" width="14" height="16" rx="3" transform="rotate(${i * 45})"/>`;
+    return `<g transform="translate(${cx} ${cy})"><g class="${cls}" fill="#c9a227">${teeth}<circle r="${r}"/><circle r="${r * 0.4}" fill="#3d3550"/></g></g>`;
+  };
+  return `
+  ${pine(x + 20, G, 1, '#2a5f50')}
+  <rect x="${bx + 250}" y="${by - 120}" width="30" height="100" fill="#4a4a5a"/>${smoke(bx + 265, by - 126, { n: 6, size: 1.1 })}
+  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="#a0663f"/>
+  <path d="M${bx} ${by + 40} h${bw} M${bx} ${by + 90} h${bw} M${bx} ${by + 140} h${bw} M${bx} ${by + 190} h${bw}" stroke="#8a5434" stroke-width="4"/>
+  <path d="M${bx - 24} ${by + 8} L${bx + bw / 2} ${by - 90} L${bx + bw + 24} ${by + 8}z" fill="#4a4a5a" stroke="#4a4a5a" stroke-width="10" stroke-linejoin="round"/>
+  ${snowCap(bx - 14, bx + bw + 14, by + 6, 14)}
+  <rect x="${bx + 30}" y="${G - 170}" width="150" height="170" rx="8" fill="#6b3f2a"/>
+  <path d="M${bx + 30} ${G - 170} l150 170 M${bx + 180} ${G - 170} l-150 170" stroke="#8a5434" stroke-width="8"/>
+  ${win(bx + 220, by + 60, 70, 60, { flicker: true })}
+  ${gear(bx + bw / 2, by - 14, 26, 'spin')}${gear(bx + bw / 2 + 44, by + 10, 16, 'spin-rev')}
+  <g transform="translate(${x + 470} ${G})">
+    <path d="M-80 -150 h170 v12 h-170z" fill="#4a4a5a"/><rect x="-78" y="-150" width="8" height="150" fill="#6b4a36"/><rect x="82" y="-150" width="8" height="150" fill="#6b4a36"/>
+    ${snowCap(-86, 96, -150, 8)}
+    <rect x="-30" y="-14" width="70" height="14" rx="4" fill="#2b2b3a"/><circle cx="26" cy="-34" r="20" fill="#3d3550"/>
+    <g fill="none" stroke="#2b2b3a" stroke-width="5"><circle cx="-26" cy="-34" r="28"/><circle cx="34" cy="-34" r="28"/></g>
+    <path d="M-26 -34 l22 -38 h36 l-2 38 M-4 -72 l-6 -12 M28 -76 h16 q4 0 4 6" fill="none" stroke="#2f7de1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-26 -34 h60" stroke="#2f7de1" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  ${sign(bx + bw / 2, G + 70, 'Tüftlerwerkstatt')}`;
+}
+
+export function teich(x) {
+  const cx = x + 300;
+  return `
+  ${pine(x + 40, G - 30, 1.1, '#2a5f50')}${pine(x + 560, G - 30, 1.3)}${pine(x + 480, G - 50, .8, '#2a5f50')}
+  <ellipse cx="${cx}" cy="${G + 70}" rx="270" ry="66" fill="#bfe3f7" stroke="#f4f1ff" stroke-width="12"/>
+  <path d="M${cx - 180} ${G + 60} l60 -16 M${cx + 40} ${G + 90} l80 -20 M${cx - 40} ${G + 50} l30 -8" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <g class="skater" data-cx="${cx}" data-cy="${G + 66}" data-rx="200" data-ry="40" data-speed=".35">
+    <g><rect x="-8" y="-50" width="16" height="30" rx="6" fill="#e5484d"/><circle cx="0" cy="-60" r="10" fill="#f6c9a8"/><path d="M-10 -66 q10 -14 20 0z" fill="#5fb3a1"/><path d="M-6 -20 l-4 18 M6 -20 l4 18" stroke="#3d3550" stroke-width="5"/><path d="M-16 0 h14 M4 0 h14" stroke="#9a9aa8" stroke-width="3"/></g>
+  </g>
+  <g class="skater" data-cx="${cx}" data-cy="${G + 70}" data-rx="150" data-ry="30" data-speed="-.5" data-phase="2">
+    <g><rect x="-7" y="-44" width="14" height="26" rx="6" fill="#7b5cd6"/><circle cx="0" cy="-54" r="9" fill="#f6c9a8"/><path d="M-9 -58 q9 -14 18 0z" fill="#f3c95b"/><path d="M-5 -18 l-4 16 M5 -18 l4 16" stroke="#3d3550" stroke-width="5"/><path d="M-14 0 h12 M4 0 h12" stroke="#9a9aa8" stroke-width="3"/></g>
+  </g>
+  <g transform="translate(${x + 80} ${G + 10})"><rect x="-50" y="-34" width="100" height="10" rx="4" fill="#a0663f"/><rect x="-50" y="-56" width="100" height="10" rx="4" fill="#a0663f"/><rect x="-44" y="-56" width="8" height="56" fill="#6b4a36"/><rect x="36" y="-56" width="8" height="56" fill="#6b4a36"/>${snowCap(-52, 52, -56, 4)}</g>
+  ${sign(x + 470, G - 40, 'Betreten? Ja!', { size: 18, color: '#3d4f8f' })}
+  ${sign(cx, G + 160, 'Eislaufteich')}`;
+}
+
+export function camping(x) {
+  return `
+  ${pine(x + 30, G - 40, 1.2, '#2a5f50')}
+  ${lights(x + 230, G - 190, x + 400, G - 150, 10, 9, 51)}
+  <g transform="translate(${x + 60} ${G})">
+    <rect x="0" y="-170" width="220" height="140" rx="22" fill="#f4f1ff"/>
+    <path d="M220 -120 h40 q24 0 30 30 l4 60 h-74z" fill="#f4f1ff"/>
+    <path d="M226 -112 h32 q14 0 18 20 l2 14 h-52z" fill="#5ad1ff" opacity=".8"/>
+    <rect x="0" y="-80" width="294" height="16" fill="#2f7de1"/><rect x="0" y="-62" width="294" height="6" fill="#5ad1ff"/>
+    <rect x="-10" y="-200" width="200" height="34" rx="14" fill="#e8e8f0"/>
+    ${snowCap(-12, 192, -196, 10)}
+    ${win(24, -150, 52, 40)}${win(96, -150, 52, 40, { flicker: true })}
+    <rect x="166" y="-150" width="40" height="112" rx="6" fill="#d6d0e8"/>
+    <circle cx="60" cy="-24" r="26" fill="#2b2b3a"/><circle cx="60" cy="-24" r="10" fill="#9a9aa8"/>
+    <circle cx="236" cy="-24" r="26" fill="#2b2b3a"/><circle cx="236" cy="-24" r="10" fill="#9a9aa8"/>
+    <g transform="translate(-34 -40)" fill="none" stroke-width="4" stroke-linecap="round">
+      <circle cx="-18" cy="0" r="22" stroke="#2b2b3a"/><circle cx="30" cy="0" r="22" stroke="#2b2b3a"/>
+      <path d="M-18 0 l18 -30 h28 l2 30 M0 -30 l-4 -10 M28 -32 h12" stroke="#e5484d"/><path d="M-18 0 h48" stroke="#e5484d"/>
+    </g>
+  </g>
+  <g transform="translate(${x + 410} ${G})">
+    <path d="M0 -40 q-2 -110 90 -120 q90 10 90 120 z" fill="#fbf0d8"/>
+    <path d="M0 -70 h180" stroke="#5fb3a1" stroke-width="14"/>
+    ${snowCap(10, 170, -150, 12)}
+    <circle cx="60" cy="-110" r="20" fill="#ffd66b" stroke="#fff" stroke-width="5"/>
+    <rect x="110" y="-120" width="40" height="80" rx="16" fill="#5fb3a1"/>
+    <circle cx="90" cy="-22" r="20" fill="#2b2b3a"/><circle cx="90" cy="-22" r="7" fill="#9a9aa8"/>
+    <path d="M180 -36 h30" stroke="#3d3550" stroke-width="6"/>
+    <g transform="translate(-18 0) rotate(-14)"><path d="M0 0 q-6 -100 10 -150 q14 50 10 150z" fill="#f7d23c"/><path d="M8 -150 q40 40 30 110 l-28 4z" fill="#e5484d" opacity=".9"/></g>
+  </g>
+  <g transform="translate(${x + 335} ${G})">
+    <path d="M-30 0 l60 -14 M-30 -14 l60 14" stroke="#6b4a36" stroke-width="10" stroke-linecap="round"/>
+    <path class="flame" d="M0 -10 c-26 0 -24 -30 -6 -54 c4 18 14 10 12 -8 c22 20 26 62 -6 62z" fill="#f08a4b"/>
+    <path class="flame flame2" d="M0 -12 c-12 0 -12 -16 -2 -28 c4 10 10 6 8 -2 c10 12 8 30 -6 30z" fill="#ffd66b"/>
+  </g>
+  ${sign(x + 300, G + 70, 'Campingplatz Tannenblick', { size: 20 })}`;
+}
+
+export function wald(x) {
+  let trees = '';
+  [[20, -60, 1.3, '#2a5f50'], [120, -90, 1.0, '#2f6b57'], [400, -100, 1.1, '#2a5f50'], [480, -40, 1.4, '#2f6b57'], [560, -80, 1.2, '#2a5f50'], [610, -30, 1.5, '#2f6b57']]
+    .forEach(([tx, ty, s, c]) => { trees += pine(x + tx, G + ty, s, c); });
+  return `
+  ${trees}
+  <g transform="translate(${x + 340} ${G})">
+    <path d="M-50 -60 h100 l-14 40 h-72z" fill="#a0663f"/><path d="M-50 -60 l20 -30 h60 l20 30" fill="none" stroke="#6b4a36" stroke-width="6"/>
+    <path d="M-36 -64 q10 -14 20 0 q10 -16 22 0 q10 -12 22 0" fill="#c9a227"/>
+    <rect x="-44" y="-22" width="8" height="22" fill="#6b4a36"/><rect x="36" y="-22" width="8" height="22" fill="#6b4a36"/>
+  </g>
+  ${hs('kasimir', `<g class="breathe"><use href="#reindeer" x="-100" y="-200" width="200" height="200"/></g>`, x + 210, G + 14)}
+  ${sign(x + 300, G + 70, 'Waldrand')}`;
+}

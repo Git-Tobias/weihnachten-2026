@@ -1,0 +1,91 @@
+// Spielleiter-Seite (nur mit ?admin in der URL): Kapitel springen, Orte & Geschenke freischalten, Notfall-Reset.
+import { chapters, locations, stations } from './data/story.js';
+import { people, gifts } from './data/gifts.js';
+import { state, apply, save, reset, replaceState, emit } from './state.js';
+import { el, toast, ask, openModal, closeModal } from './ui.js';
+import { runStation, completeStation } from './engine.js';
+import { playIntro } from './scenes/intro.js';
+import { scrollToLoc } from './world.js';
+import * as dialog from './dialog.js';
+
+let panel;
+
+export function init() {
+  const btn = el('<button id="admin-btn" title="Spielleitung">🎅 Spielleitung</button>');
+  document.body.append(btn);
+  btn.onclick = () => (panel.classList.contains('hidden') ? show() : hide());
+  panel = el('<div id="admin" class="hidden"></div>');
+  document.body.append(panel);
+  panel.addEventListener('click', onClick);
+  panel.addEventListener('change', onChange);
+}
+
+function show() { render(); panel.classList.remove('hidden'); openModal('admin'); }
+function hide() { panel.classList.add('hidden'); closeModal('admin'); }
+
+function render() {
+  panel.innerHTML = `
+    <div class="adm-head"><h2>Spielleitung</h2><button class="close" data-act="close">✕</button></div>
+    <p class="adm-note">Nur für Tobi. Alles hier ändert den Spielstand sofort.</p>
+    <section><h3>Kapitel</h3><div class="adm-row">
+      ${chapters.map((c) => `<button class="${state.chapter === c.id ? 'on' : ''}" data-act="chapter" data-v="${c.id}">${c.title}</button>`).join('')}
+    </div></section>
+    <section><h3>Geschenke <small>(Haken = gefunden)</small></h3><div class="adm-gifts">
+      ${gifts.map((g) => `<label style="--pc:${people[g.person].color}"><input type="checkbox" data-gift="${g.id}" ${state.gifts[g.id] ? 'checked' : ''}>
+        <b>${g.id}</b> ${people[g.person].name}: ${g.title}
+        <button data-act="station" data-v="${g.id}" title="Station starten">▶</button>
+        <button data-act="reward" data-v="${g.id}" title="Belohnung zeigen">🎁</button></label>`).join('')}
+    </div></section>
+    <section><h3>Orte</h3><div class="adm-row">
+      ${locations.map((l) => `<button class="${state.unlocked.includes(l.id) ? 'on' : ''}" data-act="loc" data-v="${l.id}">${l.name}</button>`).join('')}
+      <button data-act="unlock-all">Alle freischalten</button>
+    </div></section>
+    <section><h3>Sonstiges</h3><div class="adm-row">
+      <button data-act="intro">Intro abspielen</button>
+      <button data-act="intro-dialog">Intro-Dialog</button>
+      <button data-act="export">Spielstand kopieren</button>
+      <button data-act="import">Spielstand einfügen</button>
+      <button data-act="reset" class="danger">Alles zurücksetzen</button>
+    </div></section>`;
+}
+
+async function onClick(e) {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const v = b.dataset.v;
+  switch (b.dataset.act) {
+    case 'close': hide(); return;
+    case 'chapter': apply(`chapter:${v}`); break;
+    case 'loc':
+      if (state.unlocked.includes(v)) apply(`lock:${v}`); else apply(`unlock:${v}`);
+      scrollToLoc(v);
+      break;
+    case 'unlock-all': locations.forEach((l) => apply(`unlock:${l.id}`)); break;
+    case 'station': hide(); if (stations[v]) await runStation(v); return;
+    case 'reward': hide(); await completeStation(v); return;
+    case 'intro': hide(); await playIntro(); return;
+    case 'intro-dialog': hide(); scrollToLoc('absturz'); await dialog.play('intro'); return;
+    case 'export':
+      try { await navigator.clipboard.writeText(JSON.stringify(state)); toast('Spielstand in die Zwischenablage kopiert.'); }
+      catch { prompt('Spielstand:', JSON.stringify(state)); }
+      return;
+    case 'import': {
+      const txt = prompt('Spielstand (JSON) einfügen:');
+      if (!txt) return;
+      try { replaceState(JSON.parse(txt)); toast('Spielstand geladen.'); } catch { toast('Das war kein gültiger Spielstand.', { kind: 'warn' }); }
+      break;
+    }
+    case 'reset':
+      if (await ask('Wirklich den kompletten Spielstand löschen?', 'Ja, löschen')) { reset(); location.href = location.pathname + '?admin'; }
+      return;
+  }
+  render();
+}
+
+function onChange(e) {
+  const id = e.target.dataset.gift;
+  if (!id) return;
+  apply(e.target.checked ? `gift:${id}` : `ungift:${id}`);
+  save();
+  emit('change', { type: 'admin' });
+}

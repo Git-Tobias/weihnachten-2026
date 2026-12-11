@@ -1,0 +1,90 @@
+// Einstiegspunkt: Sprites laden, Welt + UI aufbauen, Titelbildschirm zeigen.
+import { state, hasSave, reset, save, apply } from './state.js';
+import { el, ask, openModal, closeModal } from './ui.js';
+import * as world from './world.js';
+import * as dialog from './dialog.js';
+import * as notebook from './notebook.js';
+import * as board from './giftboard.js';
+import * as hud from './hud.js';
+import * as engine from './engine.js';
+import * as audio from './audio.js';
+import { startSnow } from './snow.js';
+import { playIntro } from './scenes/intro.js';
+
+async function loadSprites() {
+  const txt = await (await fetch('assets/svg/sprites.svg')).text();
+  const holder = document.getElementById('sprites');
+  holder.innerHTML = txt;
+}
+
+function titleScreen() {
+  const canContinue = hasSave();
+  const t = el(`<div id="title" class="overlay title">
+    <div class="title-card">
+      <div class="title-kicker">Eine Weihnachtsgeschichte in 3 Kapiteln</div>
+      <h1>Frostwinkel</h1>
+      <div class="title-sub">Notlandung an Heiligabend</div>
+      <div class="title-buttons">
+        ${canContinue ? '<button class="btn btn-big" data-a="continue">Weiterspielen</button>' : ''}
+        <button class="btn ${canContinue ? 'btn-ghost' : 'btn-big'}" data-a="new">${canContinue ? 'Neu beginnen' : 'Spiel starten'}</button>
+      </div>
+      <p class="title-hint">Für Markus, Bettina und Steffen · Ton an!</p>
+    </div></div>`);
+  document.body.append(t);
+  document.body.classList.add('title-open');
+  openModal('title');
+  t.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-a]');
+    if (!b) return;
+    audio.start();
+    if (b.dataset.a === 'new') {
+      if (canContinue && !(await ask('Neu beginnen? Der bisherige Spielstand geht verloren.', 'Ja, neu beginnen'))) return;
+      reset();
+      state.started = true;
+      save();
+      close(t);
+      await newGame();
+    } else {
+      close(t);
+      if (!state.flags.introDone) { world.scrollToLoc('absturz', true); dialog.play('intro'); }
+    }
+  });
+}
+
+function close(t) {
+  t.classList.add('out');
+  document.body.classList.remove('title-open');
+  setTimeout(() => t.remove(), 500);
+  closeModal('title');
+}
+
+async function newGame() {
+  world.scrollToLoc('absturz', true);
+  await playIntro();
+  await new Promise((r) => setTimeout(r, 500));
+  await dialog.play('intro');
+}
+
+function openMenu() {
+  titleScreen();
+}
+
+async function boot() {
+  await loadSprites();
+  world.build();
+  startSnow(document.getElementById('snow'));
+  dialog.init();
+  notebook.init();
+  board.init();
+  hud.init({ onMenu: openMenu });
+  engine.init();
+  if (new URLSearchParams(location.search).has('admin')) {
+    (await import('./admin.js')).init();
+  }
+  document.body.classList.add('ready');
+  titleScreen();
+}
+
+boot();
+// für Konsole/Debug
+window.frostwinkel = { state, apply };
