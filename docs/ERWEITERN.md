@@ -13,7 +13,8 @@ Der Selbsttest findet fehlende Dialoge, Figuren, Orte, Sprungziele, Rätsel und 
 | Notizbuch-Eintrag | `notes` in `js/data/story.js` | per Aktion `note:id` |
 | Rätsel | `js/data/puzzles.js` | Freitext oder Auswahl, 3 Tipps + Lösung |
 | Minispiel | Datei in `js/minigames/` + Eintrag in `js/minigames/index.js` | `start(host, opts) → true/false` |
-| Station (= 1 Geschenk) | `stations` in `js/data/story.js` | verbindet Geschenk mit Rätsel/Minispiel |
+| Station (= 1 Geschenk) | `stations` in der Kapitel-Datei | verbindet Geschenk mit Rätsel/Minispiel |
+| Zwischen-Rätsel | Station ohne `gift` in der Kapitel-Datei | schaltet nur frei (Ort, Hinweis) |
 | Lied | `js/data/music.js` | Noten als Text oder echte Datei |
 | Geschenk-Etikett | `js/data/gifts.js` | Symbol, Titel, Farbe je Person |
 | Kapitel | `js/data/kapitel1.js` (Vorlage) | eigene Datei mit `notes`, `hotspots`, `dialogs`, `stations`, `ticker`; in `story.js` einbinden |
@@ -21,6 +22,13 @@ Der Selbsttest findet fehlende Dialoge, Figuren, Orte, Sprungziele, Rätsel und 
 | Zahlenschloss | `js/data/puzzles.js` mit `game: 'zahlenschloss'` | Code, Zettel (aus dem Notizbuch), 3 Tipps |
 
 ## Kapitel
+**Regel für jedes Kapitel:** neben den 3 Geschenk-Stationen **2–3 Zwischen-Rätsel**, die nur weiterhelfen
+(Ort freischalten, Hinweis/Zettel bekommen). Das sind Stationen **ohne `gift`**: Es gibt keine Belohnungskarte,
+nur die Aktionen in `done` und den Dialog `after`. Beispiel aus Kapitel 1:
+`k1_eis: { puzzle: 'eis_weg', after: 'eis_after', done: ['flag:eisOk', 'unlock:camping'] }`.
+Gestartet wird wie jede Station mit der Aktion `station:k1_eis`. Antwort-Optionen im Dialog können mit
+`if` ein- und ausgeblendet werden (z. B. `{ text: 'Ab in den Serverraum!', if: 'flag:serverTuer', do: ['station:m1'] }`).
+
 Jedes Kapitel hat eine eigene Datei, z. B. `js/data/kapitel2.js`, aufgebaut wie `kapitel1.js`. In `story.js` oben
 `import * as k2 from './kapitel2.js';` ergänzen und bei `notes`, `ticker`, `hotspots`, `stations`, `dialogs` jeweils
 `...k2.notes` usw. einfügen. Stationen aus der Kapitel-Datei überschreiben die Test-Platzhalter.

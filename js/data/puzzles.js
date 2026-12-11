@@ -38,6 +38,36 @@ export const puzzles = {
     hints: ['Es geht um einen Baum.', 'Dieser Baum bleibt grün, auch wenn es schneit.', 'O T……baum'],
     solution: 'O Tannenbaum',
   },
+  // ── Kapitel 1: Zwischen-Rätsel (schalten nur frei, kein Geschenk) ──
+  server_passwort: {
+    title: 'Passwort der Serverraum-Tür', type: 'answer', who: 'buergermeister',
+    intro: 'Das Passwort ist ein Gebäck. Aus Sicherheitsgründen hat der Bürgermeister die Buchstaben durcheinander auf einen Zettel geschrieben. Und den Zettel an den Bildschirm geklebt.',
+    show: 'C H Ä P L Z T E N',
+    answers: ['plätzchen', 'plaetzchen', 'platzchen'],
+    hints: ['Man backt es im Advent, gern ganz viele auf einmal.', 'Man sticht es mit Förmchen aus: Sterne, Herzen, Tannen …', 'P L Ä …'],
+    solution: 'Plätzchen',
+  },
+  eis_weg: {
+    title: 'Welcher Elf lügt?', type: 'choice', who: 'funke',
+    intro: 'Drei Elfen vom Eis-Prüftrupp. Nur ein Weg über den Teich ist sicher, und genau ein Elf lügt.\nRot: „Der linke Weg ist nicht sicher.“\nGrün: „Der mittlere Weg ist nicht sicher.“\nBlau: „Rot sagt die Wahrheit.“',
+    options: ['Linker Weg', 'Mittlerer Weg', 'Rechter Weg'],
+    correct: 1,
+    hints: ['Nehmt nacheinander an, ein Weg sei sicher, und zählt, wie viele Elfen dann lügen.',
+      'Rot und Blau sagen entweder beide die Wahrheit oder lügen beide. Da nur einer lügt, sagen beide die Wahrheit.',
+      'Also ist links nicht sicher, und Grün muss der Lügner sein.'],
+    solution: 'Der mittlere Weg. Grün lügt.',
+  },
+  kasimir_lied: {
+    title: 'Kasimirs Lieblingslied', type: 'answer', who: 'ute',
+    intro: 'Kasimir summt ein Lied. Eule Ute übersetzt es in Bilder. Welches Weihnachtslied ist es?',
+    show: '🦌 🔴👃 🌫️ 🛷 🌟',
+    answers: ['rudolph', 'rudolf', 'rudolph the red nosed reindeer', 'rudolf the red nosed reindeer', 'rudolph das kleine rentier', 'rudolf das kleine rentier',
+      'rudolph das rentier', 'rudolf das rentier', 'rudolph mit der roten nase', 'rudolf mit der roten nase', 'rudolf das rentier mit der roten nase', 'rudolph das rentier mit der roten nase'],
+    hints: ['Es geht um ein Rentier. Nicht um Kasimir. Darüber ist Kasimir nicht froh.', 'Seine Nase leuchtet so hell, dass es bei Nebel den Schlitten anführen darf.', 'R u d o l …'],
+    solution: 'Rudolph, the Red-Nosed Reindeer (Rudolph, das kleine Rentier)',
+  },
+
+  // ── Vorlagen (noch nicht in der Story) ──
   beispiel_anagramm: {
     title: 'Beispiel: Buchstabensalat', type: 'answer', who: 'pixel',
     intro: 'Ein Elf hat das Etikett vertauscht. Welches Gebäck steht hier?',

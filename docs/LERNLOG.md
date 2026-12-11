@@ -25,6 +25,8 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Syntaxfehler fiel erst im Browser auf** → `node --check datei.js` vor dem Playwright-Test laufen lassen.
 - **Weg zum Rathaus öffnete sich erst beim zweiten Gespräch mit Funke** → Freischaltung direkt in `funke_first`. Merke: Jeder Story-Schritt braucht ein sichtbares „!“ oder eine Freischaltung im selben Dialog.
 - **Schneemann verdeckte das Teich-Schild** → Platz in beiden Auflösungen per Screenshot prüfen, bevor etwas in der Nähe von Schildern steht.
+- **Stationen ohne Geschenk führten zu „Geschenk undefined“** → `completeStation` setzte immer `gift:` → Belohnung nur, wenn `st.gift` gesetzt ist; Selbsttest prüft `gift` nur, wenn vorhanden.
+- **Logikrätsel hatte zwei Lösungen** (erster Entwurf „Welcher Elf lügt?“) → jede Variante per Hand/Skript durchzählen, bis genau eine Lösung bleibt.
 - **Playwright hing bei Figuren-Klick** → `page.evaluate(() => interact(id))` wartet auf das Dialogende → im Test nicht awaiten (`import(...).then(m => m.interact(id))`).
 
 ## Prüfroutine vor jedem Push

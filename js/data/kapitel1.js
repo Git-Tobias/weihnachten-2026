@@ -1,8 +1,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  KAPITEL 1: MARKUS – Rathaus-Server, MyWusch-Rollenrennen, Kastenwagen-Zahlenschloss.
+//  KAPITEL 1: MARKUS – Rathaus-Server, MyWusch-Rollenrennen, Kastenwagen-Zahlenschloss
+//  + 3 Zwischen-Rätsel (Tür-Passwort, Eis-Prüftrupp, Kasimirs Lied).
 //  Aufbau wie story.js (notes, hotspots, dialogs, stations); story.js führt alles zusammen.
-//  Ablauf: Funke → Rathaus (m1 Kabelsalat) → Werkstatt (m2 Rollenrennen)
-//          → Campingplatz + 4 Zettel (Markt, Werkstatt, Teich, Kasimir) → Kastenwagen (m3 Zahlenschloss)
+//  Ablauf: Funke → Rathaus (Tür-Passwort → m1 Kabelsalat) → Werkstatt (m2 Rollenrennen)
+//          → Teich (Welcher Elf lügt? → Campingplatz) → Henk + 4 Zettel (Markt, Werkstatt, Teich,
+//          Kasimirs Lied-Rätsel) → Kastenwagen (m3 Zahlenschloss)
+//  Stationen ohne gift sind Zwischen-Rätsel: Sie schalten nur etwas frei (done).
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const ticker = [
@@ -26,7 +29,7 @@ export const notes = {
   },
   camping: {
     title: 'Etwas Blaues im Kastenwagen',
-    text: 'Laut Tilda hat Henk vom Campingplatz Tannenblick ein blaues Päckchen in seinen Kastenwagen geladen. Der Weg über den Eislaufteich ist frei.',
+    text: 'Laut Tilda hat Henk vom Campingplatz Tannenblick ein blaues Päckchen in seinen Kastenwagen geladen. Der Weg führt über den Eislaufteich – der Eis-Prüftrupp weiß, wo das Eis hält.',
   },
   henk: {
     title: 'Henks Zahlenschloss',
@@ -94,6 +97,11 @@ export const hotspots = {
       { dialog: 'wohnmobil_first' },
     ],
   },
+  eistrupp: {
+    label: 'Eis-Prüftrupp',
+    attention: '!flag:eisOk',
+    talk: [{ if: 'flag:eisOk', dialog: 'eis_idle' }, { dialog: 'eis_first' }],
+  },
   zettel1: { label: 'Zettel', show: '!note:zettel1', attention: 'flag:metHenk', talk: [{ dialog: 'zettel1' }] },
   zettel2: { label: 'Zettel', show: '!note:zettel2', attention: 'flag:metHenk', talk: [{ dialog: 'zettel2' }] },
   zettel3: { label: 'Zettel im Eis', show: '!note:zettel3', attention: 'flag:metHenk', talk: [{ dialog: 'zettel3' }] },
@@ -113,7 +121,11 @@ export const stations = {
       solution: 'Alle Teile werden richtig gedreht.',
     },
   },
-  m2: { gift: 'm2', game: 'rollenrennen', after: 'm2_after', done: ['unlock:teich', 'unlock:camping', 'unlock:wald', 'note:camping'], opts: {} },
+  m2: { gift: 'm2', game: 'rollenrennen', after: 'm2_after', done: ['unlock:teich', 'note:camping'], opts: {} },
+  // Zwischen-Rätsel (kein Geschenk)
+  k1_tuer: { puzzle: 'server_passwort', after: 'tuer_after', done: ['flag:serverTuer'] },
+  k1_eis: { puzzle: 'eis_weg', after: 'eis_after', done: ['flag:eisOk', 'unlock:camping', 'unlock:wald'] },
+  k1_lied: { puzzle: 'kasimir_lied', after: 'lied_after', done: ['flag:liedOk'] },
   m3: { gift: 'm3', puzzle: 'kastenwagen_schloss', after: 'm3_after', done: ['chapter:2'] },
 };
 
@@ -144,8 +156,13 @@ export const dialogs = {
     { who: 'buergermeister', text: 'Und hinter dem Server liegt ein Päckchen mit einer Schneeflocke drauf. Da komme ich nicht ran, solange der Kasten so brummt.', do: ['flag:metBM', 'note:server'] },
     { who: 'buergermeister', text: 'Ist hier zufällig jemand aus der IT? Aus einem Krankenhaus vielleicht? Die sind ja Kummer gewohnt.',
       choices: [
-        { text: 'Markus, das ist dein Einsatz!', do: ['station:m1'] },
+        { text: 'Markus, das ist dein Einsatz!', goto: 'tuer' },
         { text: 'Gleich, wir schauen uns erst um.', goto: 'spaeter' },
+      ] },
+    { label: 'tuer', who: 'buergermeister', text: 'Wunderbar! Nur: Die Serverraum-Tür hat ein Passwort. Ich habe es mir notiert. Irgendwie durcheinander.',
+      choices: [
+        { text: 'Zeigen Sie mal her.', do: ['station:k1_tuer'] },
+        { text: 'Später.', goto: 'spaeter' },
       ] },
     { end: true },
     { label: 'spaeter', who: 'buergermeister', text: 'Ich warte hier. Und piepe innerlich mit.' },
@@ -153,9 +170,13 @@ export const dialogs = {
   bm_retry: [
     { who: 'buergermeister', text: 'Der Server piept immer noch. Ich auch, innerlich. Wollen Sie es nochmal versuchen?',
       choices: [
-        { text: 'Ab in den Serverraum!', do: ['station:m1'] },
+        { text: 'Ab in den Serverraum!', if: 'flag:serverTuer', do: ['station:m1'] },
+        { text: 'Das Tür-Passwort knacken!', if: '!flag:serverTuer', do: ['station:k1_tuer'] },
         { text: 'Noch nicht.' },
       ] },
+  ],
+  tuer_after: [
+    { who: 'buergermeister', text: 'Plätzchen! Natürlich. Mit Ä. Das hat bisher noch kein Hacker erraten. Bitte, der Serverraum gehört Ihnen.', do: ['station:m1'] },
   ],
   m1_after: [
     { who: 'buergermeister', text: 'Er läuft wieder! Und er piept nicht mehr! Ich könnte Sie umarmen. Mache ich aber nicht. Datenschutz.' },
@@ -200,7 +221,8 @@ export const dialogs = {
   ],
   m2_after: [
     { who: 'tilda', text: 'Ihr wart schneller als mein Geist! Und der Generator hat dabei Strom für den halben Schlitten gemacht. Rückenwind deluxe.' },
-    { who: 'tilda', text: 'Kleiner Tipp: Henk vom Campingplatz hat gestern etwas Blaues in seinen Kastenwagen geschleppt. Der Weg über den Teich ist frei. Das Eis hält. Meistens.' },
+    { who: 'tilda', text: 'Kleiner Tipp: Henk vom Campingplatz hat gestern etwas Blaues in seinen Kastenwagen geschleppt. Der Weg führt über den Eislaufteich.' },
+    { who: 'tilda', text: 'Fragt aber vorher den Eis-Prüftrupp, wo das Eis hält. Die drei wissen es. Meistens.' },
   ],
   tilda_idle: [
     { who: 'tilda', text: 'Die Rolle läuft, der Generator summt. Grüßt Henk von mir. Und sagt ihm, sein alter Wohnwagen steht immer noch schief.' },
@@ -249,9 +271,32 @@ export const dialogs = {
         { text: 'Zettel gegen ein Plätzchen tauschen', goto: 'keks' },
         { text: 'Ihm gut zureden', goto: 'reden' },
       ] },
-    { label: 'keks', who: 'info', text: 'Kasimir überlegt sehr lange. Dann siegt der Hunger. Der Zettel ist etwas feucht, aber lesbar.', goto: 'lesen' },
-    { label: 'reden', who: 'info', text: 'Kasimir schaut euch an, als hättet ihr ihn gebeten, an Heiligabend zu arbeiten. Dann spuckt er den Zettel aus. Danke, Kasimir.' },
-    { label: 'lesen', who: 'info', text: '„2 9 4 – Eine Ziffer stimmt und steht richtig. Eine weitere stimmt, steht aber falsch.“ Eingesteckt!', do: ['note:zettel4'] },
+    { label: 'keks', who: 'info', text: 'Kasimir schnuppert am Plätzchen. Dann schaut er weg. Beleidigt? Hungrig? Beides?', goto: 'ute' },
+    { label: 'reden', who: 'info', text: 'Kasimir schaut euch an, als hättet ihr ihn gebeten, an Heiligabend zu arbeiten.' },
+    { label: 'ute', who: 'ute', text: 'Huhu. Ich übersetze: Kasimir gibt den Zettel nur her, wenn ihr errät, welches Lied er gerade summt. Er summt es seit Stunden. Ich kann nicht mehr.',
+      choices: [
+        { text: 'Wir raten mit!', do: ['station:k1_lied'] },
+        { text: 'Später.' },
+      ] },
+  ],
+  lied_after: [
+    { who: 'ute', text: 'Richtig. Ein Lied über ein berühmteres Rentier. Kasimir ist gerührt und ein bisschen neidisch.' },
+    { who: 'info', text: 'Kasimir spuckt den Zettel aus. Er ist etwas feucht, aber lesbar: „2 9 4 – Eine Ziffer stimmt und steht richtig. Eine weitere stimmt, steht aber falsch.“ Eingesteckt!', do: ['note:zettel4'] },
+  ],
+  eis_first: [
+    { who: 'info', text: 'Drei Elfen mit Messlatten und Warnwesten stehen am Teich. „Eis-Prüftrupp“ steht auf ihren Mützen.' },
+    { who: 'funke', text: '(über Megafon, vom Ufer gegenüber) Achtung! Der Prüftrupp hat drei Wege gemessen. Nur einer ist sicher. Und einer der drei flunkert gern!',
+      choices: [
+        { text: 'Wir hören uns die drei an.', do: ['station:k1_eis'] },
+        { text: 'Lieber später.' },
+      ] },
+  ],
+  eis_after: [
+    { who: 'info', text: 'Ihr nehmt den mittleren Weg. Das Eis knackt einmal, aber nur aus Höflichkeit. Der Weg zum Campingplatz ist frei!' },
+    { who: 'funke', text: 'Grün, wir sprechen uns noch! Flunkern im Dienst kostet ein Plätzchen.' },
+  ],
+  eis_idle: [
+    { who: 'info', text: 'Der Eis-Prüftrupp misst weiter. Elf Grün hat inzwischen ein Schild um: „Ich lüge nie.“ Ob das stimmt?' },
   ],
   wohnmobil_wait: [
     { who: 'info', text: 'Das Staufach hat ein Zahlenschloss mit drei Rädern. Ohne alle vier Zettel wird das nichts. Im Notizbuch steht, welche ihr schon habt.' },

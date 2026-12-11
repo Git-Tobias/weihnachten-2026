@@ -75,6 +75,9 @@ export function teich(x) {
   <g transform="translate(${x + 80} ${G + 10})"><rect x="-50" y="-34" width="100" height="10" rx="4" fill="#a0663f"/><rect x="-50" y="-56" width="100" height="10" rx="4" fill="#a0663f"/><rect x="-44" y="-56" width="8" height="56" fill="#6b4a36"/><rect x="36" y="-56" width="8" height="56" fill="#6b4a36"/>${snowCap(-52, 52, -56, 4)}</g>
   ${sign(x + 470, G - 40, 'Betreten? Ja!', { size: 18, color: '#3d4f8f' })}
   ${zettel('zettel3', cx + 150, G + 84, 70)}
+  ${hs('eistrupp', [['#e5484d', -46], ['#36a36a', 0], ['#2f7de1', 46]].map(([c, dx]) =>
+    `<g transform="translate(${dx} 0)"><use href="#elf" x="-30" y="-110" width="60" height="110" style="--hat:${c};--band:#f7d23c;--pom:#fff"/>
+      <rect x="18" y="-96" width="5" height="96" rx="2" fill="#f4f1ff"/><path d="M18 -86 h5 M18 -66 h5 M18 -46 h5 M18 -26 h5" stroke="${c}" stroke-width="6"/></g>`).join(''), cx + 10, G - 4)}
   ${hs('gustav', '<use href="#snowman" x="-50" y="-165" width="100" height="165"/>', x + 182, G - 2)}
   ${sign(cx, G + 160, 'Eislaufteich')}`;
 }

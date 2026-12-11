@@ -18,6 +18,12 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Rollenrennen: Bestzeit speichern und im Finale zeigen
 - ☐ Kabelsalat: Brummgeräusch, das leiser wird, je mehr Geräte am Netz sind
 
+## Regel ab Kapitel 1 (Tobi, 11.12.)
+- Pro Kapitel 2–3 Zwischen-Rätsel ohne Geschenk, die Orte oder Hinweise freischalten (siehe ERWEITERN.md → Kapitel).
+- ☑ Kapitel 1: Serverraum-Passwort (Buchstabensalat), Eis-Prüftrupp (Welcher Elf lügt?), Kasimirs Lieblingslied (Emoji)
+- ☐ Kapitel 2 (Bettina): z. B. Rezept-Anagramm, Wechselgeld am Marktstand, Noten-Rätsel im Glockenturm
+- ☐ Kapitel 3 (Steffen): z. B. Kino-Kassen-Code, D&D-Zauberspruch-Anagramm, Vorlage „Lied-Rätsel“ als Film-Emoji
+
 ## Minispiel-Ideen von Tobi (11.12.)
 - ☑ Dual-N-Back mit nur 1-Back → Kapitel 1, MyWusch-Rollenrennen (m2)
 - ☐ Reaktionsspiele wie bei Lumosity (z. B. „Gleich oder anders?“, schnelles Antippen) → passt zu Steffens Badminton-Reaktion (s3)
@@ -25,6 +31,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Wechselgeld rechnen wie „Learn to give change“: Kundschaft zahlt am Weihnachtsmarkt- oder Bäckereistand, man legt Münzen/Scheine aufs Tablett → Kapitel 2 (Bettina, Bäckerei)
 
 ## Erledigt
+- ☑ Zwischen-Rätsel in Kapitel 1 (Tür-Passwort, Eis-Prüftrupp, Kasimirs Lied) – 11.12.
 - ☑ Etappe 2: Kapitel 1 (Markus) – Kabelsalat im Rathaus-Server, MyWusch-Rollenrennen (Dual-1-Back), Kastenwagen-Zahlenschloss mit 4 Zetteln – 11.12.
 - ☑ 6 Nebenfiguren mit wechselnden Quatsch-Sprüchen (Elfen Schraube, Krümel, Bolzen, Lötzinn, Schneemann Gustav, Eule Ute) – 11.12.
 - ☑ Figuren überarbeitet (Bart, Ohren, Arme, Rentier) – 11.12.

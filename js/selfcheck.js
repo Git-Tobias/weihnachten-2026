@@ -54,7 +54,7 @@ export function selfcheck() {
   });
 
   Object.entries(stations).forEach(([id, s]) => {
-    if (!gifts.some((g) => g.id === s.gift)) err(`Station ${id}: Geschenk „${s.gift}“ unbekannt`);
+    if (s.gift && !gifts.some((g) => g.id === s.gift)) err(`Station ${id}: Geschenk „${s.gift}“ unbekannt`);
     if (s.puzzle && !puzzles[s.puzzle]) err(`Station ${id}: Rätsel „${s.puzzle}“ fehlt in puzzles.js`);
     if (!s.puzzle && !minigames[s.game]) err(`Station ${id}: Minispiel „${s.game}“ fehlt in minigames/index.js`);
     if (s.game === 'test') warn(`Station ${id}: noch Platzhalter (test)`);

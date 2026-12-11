@@ -67,8 +67,11 @@ export async function runStation(id) {
 export async function completeStation(id) {
   const st = stations[id];
   if (!st) return;
-  apply(`gift:${st.gift}`);
-  await reward.show(st.gift);
+  // Zwischen-Rätsel haben kein Geschenk, sie schalten nur etwas frei (done)
+  if (st.gift) {
+    apply(`gift:${st.gift}`);
+    await reward.show(st.gift);
+  }
   (st.done || []).forEach(apply);
   if (st.after) await dialog.play(st.after);
 }
