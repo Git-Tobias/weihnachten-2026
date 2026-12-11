@@ -81,12 +81,29 @@ export function werkstatt(x) {
   ${hs('rolle', `<g transform="translate(${x + 470} ${G})">
     <path d="M-80 -150 h170 v12 h-170z" fill="#4a4a5a"/><rect x="-78" y="-150" width="8" height="150" fill="#6b4a36"/><rect x="82" y="-150" width="8" height="150" fill="#6b4a36"/>
     ${snowCap(-86, 96, -150, 8)}
-    <rect x="-30" y="-14" width="70" height="14" rx="4" fill="#2b2b3a"/><circle cx="26" cy="-34" r="20" fill="#3d3550"/>
-    <g fill="none" stroke="#2b2b3a" stroke-width="5"><circle cx="-26" cy="-34" r="28"/><circle cx="34" cy="-34" r="28"/></g>
-    <path d="M-26 -34 l22 -38 h36 l-2 38 M-4 -72 l-6 -12 M28 -76 h16 q4 0 4 6" fill="none" stroke="#2f7de1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-26 -34 h60" stroke="#2f7de1" stroke-width="6" stroke-linecap="round"/>
-    <g transform="translate(-48 -14)"><rect x="-22" y="-44" width="44" height="30" rx="5" fill="#2b2b3a"/><rect x="-18" y="-40" width="36" height="22" rx="3" fill="#5ad1ff"/>
-      <path d="M-14 -24 l8 -6 l6 3 l10 -9" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="-3" y="-14" width="6" height="14" fill="#4a4a5a"/></g>
+    <g transform="translate(-14 0) scale(.88)">
+      <!-- Rollentrainer: Hinterrad im Ständer mit Bremsrolle, Vorderrad auf dem Klotz -->
+      <path d="M-34 -32 L-58 0 M-34 -32 L-12 0" stroke="#4a4a5a" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-66" y="-4" width="62" height="6" rx="3" fill="#2b2b3a"/>
+      <rect x="-72" y="-22" width="18" height="16" rx="5" fill="#3d3550"/><circle cx="-56" cy="-8" r="6" fill="#9a9aa8"/>
+      <rect x="28" y="-4" width="36" height="8" rx="3" fill="#2b2b3a"/>
+      <g fill="none" stroke="#2b2b3a" stroke-width="5"><circle cx="-34" cy="-32" r="27"/><circle cx="46" cy="-32" r="27"/></g>
+      <g stroke="#9a9aa8" stroke-width="1.5" opacity=".7"><path d="M-34 -57 V-7 M-59 -32 H-9 M46 -57 V-7 M21 -32 H71"/></g>
+      <circle cx="-34" cy="-32" r="3.5" fill="#4a4a5a"/><circle cx="46" cy="-32" r="3.5" fill="#4a4a5a"/>
+      <g fill="none" stroke="#2f7de1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-34 -32 L0 -26 L-10 -72 Z"/><path d="M-10 -72 L34 -70 L37 -60 L0 -26"/><path d="M37 -60 L46 -32"/>
+      </g>
+      <path d="M-10 -72 l-3 -11" stroke="#4a4a5a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-24 -85 q10 -3 20 0" stroke="#2b2b3a" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M34 -70 l2 -6 h10 q8 0 8 8 q0 6 -6 6" stroke="#4a4a5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="0" cy="-26" r="7" fill="#4a4a5a"/><path d="M0 -26 l6 12" stroke="#2b2b3a" stroke-width="4" stroke-linecap="round"/><rect x="1" y="-15" width="11" height="4" rx="2" fill="#2b2b3a"/>
+    </g>
+    <!-- Bildschirm mit MyWusch unter dem Dach, Ventilator davor -->
+    <path d="M60 -138 v8" stroke="#4a4a5a" stroke-width="4"/>
+    <g transform="translate(60 -114)"><rect x="-24" y="-17" width="48" height="32" rx="5" fill="#2b2b3a"/><rect x="-20" y="-13" width="40" height="24" rx="3" fill="#5ad1ff"/>
+      <path d="M-16 6 l9 -8 l7 4 l12 -12" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(68 -26)"><rect x="-3" y="0" width="6" height="24" fill="#4a4a5a"/><rect x="-10" y="22" width="20" height="4" rx="2" fill="#4a4a5a"/><circle r="13" fill="#e8e8f0" stroke="#4a4a5a" stroke-width="3"/>
+      <path d="M0 0 l-4 -9 a9 9 0 0 1 8 0z M0 0 l9 3 a9 9 0 0 1 -4 7z M0 0 l-5 7 a9 9 0 0 1 -4 -7z" fill="#9a9aa8"/></g>
   </g>`)}
   ${hs('tilda', '<use href="#tilda" x="-40" y="-175" width="80" height="175"/>', x + 360, G + 10)}
   ${sign(bx + bw / 2, G + 70, 'Tüftlerwerkstatt')}`;

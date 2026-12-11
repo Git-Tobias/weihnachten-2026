@@ -65,6 +65,10 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Ortsgeräusche ohne Dateien** → Das Netz hier erlaubt keine Downloads von Geräusch-Archiven, und das Spiel soll ohne große Dateien auskommen → alles per WebAudio aus Rausch-Puffern, Filtern und LFOs (`js/ambient.js`, Daten in `js/data/ambient.js`). Jeder Ort hat eine eigene Lautstärke, die der Scroll-Position folgt (weiche Überblendung). Pegel per AnalyserNode im Browser-Test gemessen (RMS je Ort 0,02–0,04, Spitzen unter 0,2), damit kein Ort heraussticht.
 - **Musik leise unter den Geräuschen** → `setMusicLevel()` in `audio.js`; `musicLevel.world` (0,45) bis Kapitel 3, ab dem Finale `musicLevel.finale` (1).
 
+## Feedback Tobi: Rollenrennen (11.12.)
+- **Raster im Dual-1-Back sprang: Zeile mit Symbol wurde höher** → `1fr` heißt `minmax(auto, 1fr)`, das SVG mit `height: 70%` gab der Zeile eine Mindesthöhe → `grid-template-rows/columns: repeat(3, minmax(0, 1fr))` und das Symbol `position: absolute; inset: 15%`. Merke: Inhalte, die auftauchen und verschwinden, dürfen die Rastergröße nicht bestimmen.
+- **Rolle in der Werkstatt sah unstimmig aus** (Rahmen ohne Unterrohr, Gabel senkrecht, Bildschirm über dem Hinterrad) → Rennrad neu gezeichnet: Rahmen-Dreiecke, Gabel mit Vorlauf, Rennlenker, Hinterrad im Rollentrainer mit Bremsrolle, Vorderrad auf dem Klotz, Bildschirm unter dem Dach, Ventilator davor. Die Fahrer im Rennen haben jetzt Rumpf, Arm und Bein auf dem Pedal.
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

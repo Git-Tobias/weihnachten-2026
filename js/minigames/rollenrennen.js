@@ -28,15 +28,23 @@ function trackSvg() {
     <g transform="translate(866 32)"><path d="M0 0 v-46" stroke="#3d3550" stroke-width="4"/><path d="M0 -46 h30 v20 h-30z" fill="#fff"/>
       <path d="M0 -46 h10 v10 h-10z M20 -46 h10 v10 h-10z M10 -36 h10 v10 h-10z" fill="#2b2b3a"/></g>
     <text x="24" y="34" font-size="20" font-weight="700" fill="#5a4b82">Frostwinkler Alpe · 12 % Steigung</text>
-    <g class="rr-rider rr-rival">${bike('#f08a4b', 'Tilda', -84)}</g>
+    <g class="rr-rider rr-rival">${bike('#f08a4b', 'Tilda', -86)}</g>
     <g class="rr-rider rr-you">${bike('#2f7de1', 'Ihr')}</g>
   </svg>`;
 }
-function bike(c, label, ly = -62) {
-  return `<g transform="translate(0 -4)"><circle cx="-14" cy="-10" r="10" fill="none" stroke="#2b2b3a" stroke-width="3.5"/><circle cx="14" cy="-10" r="10" fill="none" stroke="#2b2b3a" stroke-width="3.5"/>
-    <path d="M-14 -10 l9 -16 h16 l3 16 M-5 -26 h18" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-2 -26 l2 -14 l10 -2" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>
-    <circle cx="2" cy="-48" r="7" fill="#f6c9a8"/><path d="M-6 -50 a8 7 0 0 1 16 0z" fill="${c}"/>
+function bike(c, label, ly = -66) {
+  // Rennrad mit Fahrer im Sattel (nach rechts, bergauf): Rahmen-Dreieck, Gabel, Lenker; Bein bis zum Pedal, Arm zum Lenker
+  return `<g transform="translate(0 -4)">
+    <g fill="none" stroke="#2b2b3a" stroke-width="3.5"><circle cx="-17" cy="-11" r="11"/><circle cx="17" cy="-11" r="11"/></g>
+    <g fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-17 -11 L0 -8 L-6 -30 Z"/><path d="M-6 -30 L13 -29 L0 -8"/><path d="M13 -29 L17 -11"/></g>
+    <path d="M13 -29 l1 -4 h5 q4 0 4 4 q0 3 -3 3" fill="none" stroke="#3d3550" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-11 -32 h9" stroke="#2b2b3a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-6 -34 L5 -24 L2 -8" fill="none" stroke="#3d3550" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-6 -35 L9 -45" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M9 -45 L20 -33" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="15" cy="-51" r="6.5" fill="#f6c9a8"/><path d="M8 -52 a7.5 7 0 0 1 15 0z" fill="${c}"/>
+    <circle cx="0" cy="-8" r="2.5" fill="#3d3550"/>
     <text x="0" y="${ly}" text-anchor="middle" font-size="15" font-weight="700" fill="${c}">${label}</text></g>`;
 }
 

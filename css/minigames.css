@@ -43,10 +43,10 @@
 .rr-track { display: block; width: 100%; height: auto; background: linear-gradient(#f6f3ff, #ebe5fb); border-radius: 18px; }
 .rr-rival { opacity: .65; }
 .rr-main { display: grid; grid-template-columns: auto 1fr; gap: 1.4em; align-items: center; margin-top: .8em; }
-.rr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; width: min(19em, 34vh); aspect-ratio: 1; padding: .5em; background: #1d2440; border-radius: 20px; }
-.rr-cell { background: #2a3358; border-radius: 14px; display: grid; place-items: center; transition: background .15s; }
+.rr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .5em; width: min(19em, 34vh); aspect-ratio: 1; padding: .5em; background: #1d2440; border-radius: 20px; }
+.rr-cell { position: relative; min-width: 0; min-height: 0; background: #2a3358; border-radius: 14px; transition: background .15s; }
 .rr-cell.lit { background: #f4f1ff; box-shadow: 0 0 18px rgba(247, 210, 60, .8); animation: pop .25s; }
-.rr-cell .gift-symbol { width: 70%; height: 70%; }
+.rr-cell .gift-symbol { position: absolute; inset: 15%; width: 70%; height: 70%; } /* absolut: Symbol darf die Zeilenhöhe nicht verändern */
 .rr-side { display: flex; flex-direction: column; gap: .8em; align-items: flex-start; }
 .rr-msg { margin: 0; font-size: 1.1em; line-height: 1.45; min-height: 3em; }
 .rr-count { font-size: 2.2em; color: var(--violet); }
