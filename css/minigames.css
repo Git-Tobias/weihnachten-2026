@@ -202,7 +202,10 @@
 .mm-cut * { fill: none !important; stroke: #8d93a8; stroke-width: 5px; }
 .mm-icing { transform: scale(.82); transform-origin: center; }
 .mm-icing * { fill: none !important; stroke: #fff; stroke-width: 2.5px; opacity: .9; }
-.mm-card.done .mm-front { box-shadow: inset 0 0 0 4px var(--green); animation: pop .3s; }
+.mm-card.done .mm-front { box-shadow: inset 0 0 0 4px var(--green); }
+/* Paar gefunden: kurz hüpfen, aber an der Karte selbst (die Vorderseite ist per rotateY gedreht, eine transform-Animation dort ließ sie wegblitzen) – erst nach dem Umdrehen (.35s) */
+.mm-card.done { animation: mmok .4s ease-out .3s; }
+@keyframes mmok { 50% { transform: scale(1.08); } }
 .mm-pairs { font-weight: 700; color: var(--violet); margin-right: auto; }
 
 /* ═══ Kapitel 3 ═══ */

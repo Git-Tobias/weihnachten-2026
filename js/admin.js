@@ -27,6 +27,8 @@ export function init() {
 
 function show() { render(); panel.classList.remove('hidden'); openModal('admin'); }
 function hide() { panel.classList.add('hidden'); closeModal('admin'); }
+/** Panel zu und Bühne frei (Titelbild/Intro weg), bevor eine Station, ein Rätsel oder ein Dialog startet */
+function stage() { hide(); emit('admin:stage'); }
 
 function render() {
   panel.innerHTML = `
@@ -80,19 +82,19 @@ async function onClick(e) {
       scrollToLoc(v);
       break;
     case 'unlock-all': locations.forEach((l) => apply(`unlock:${l.id}`)); break;
-    case 'station': hide(); if (stations[v]) await runStation(v); return;
-    case 'reward': hide(); await completeStation(v); return;
-    case 'puzzle': hide(); await runGame(puzzles[v].game || 'quiz', puzzles[v]); return;
+    case 'station': stage(); if (stations[v]) await runStation(v); return;
+    case 'reward': stage(); await completeStation(v); return;
+    case 'puzzle': stage(); await runGame(puzzles[v].game || 'quiz', puzzles[v]); return;
     case 'try': {
-      hide();
+      stage();
       const st = stations[v];
       if (st.puzzle) await runGame(puzzles[st.puzzle].game || 'quiz', puzzles[st.puzzle]);
       else await runGame(st.game, { ...st.opts, station: v });
       return;
     }
     case 'check': checkResult = selfcheck(); break;
-    case 'intro': hide(); await playIntro(); return;
-    case 'intro-dialog': hide(); scrollToLoc('absturz'); await dialog.play('intro'); return;
+    case 'intro': stage(); await playIntro(); return;
+    case 'intro-dialog': stage(); scrollToLoc('absturz'); await dialog.play('intro'); return;
     case 'export':
       try { await navigator.clipboard.writeText(JSON.stringify(state)); toast('Spielstand in die Zwischenablage kopiert.'); }
       catch { prompt('Spielstand:', JSON.stringify(state)); }

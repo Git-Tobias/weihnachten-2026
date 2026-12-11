@@ -24,6 +24,7 @@ export const nebenfiguren = {
       'Probiert unseren neuen Glühwein! Geschmacksrichtung Lebkuchen-Gurke. Ein Experiment. Bisher ohne Freiwillige.',
       'Ich zähle Schneeflocken. Ich bin bei 4.711. Nein, 4.712. Jetzt habt ihr mich rausgebracht. Also wieder von vorn: eins …',
       'Psst. Wenn man dem Dorfbaum leise etwas vorsummt, flackern die Lichter im Takt. Oder es ist ein Wackelkontakt. Eins von beiden.',
+      ['Heute Abend ist Spieleabend im Krisenstab-Zelt. Brettspiel und ein Gläschen Wein.', 'Letztes Jahr hat der Streit um die Regeln bis Ostern gedauert.'],
     ],
   },
   elf_bolzen: {
@@ -42,6 +43,7 @@ export const nebenfiguren = {
       'Ich habe einen Toaster gebaut, der Plätzchen toastet. Niemand wollte das. Ich auch nicht. Aber jetzt ist er da.',
       'Vorsicht, diese Schraube hat Linksgewinde. Wie ich. Ich weiß nicht, was das bei mir bedeutet, aber es fühlt sich richtig an.',
       'Wenn man das Rad schneller dreht, leuchtet die Glühbirne. Wenn man es noch schneller dreht, leuchtet Tilda. Vor Freude oder vor Wut.',
+      'Ich habe Rufbereitschaft für Lötstellen. Wenn nachts etwas nicht leuchtet, ruft man mich. Meistens ist es der Mond.',
     ],
   },
   gustav: {
@@ -89,6 +91,7 @@ export const nebenfiguren = {
       ['Wusstet ihr, dass Popcorn beim Platzen bis zu einem Meter hoch springt?', 'Ich auch. Wegen der Maschine. Ich stand zu nah dran.'],
       'Süß oder salzig? Ich sage: beides. Und dann noch mal süß. Der Krisenstab nennt das „ausgewogen“.',
       'Ich war mal Popcorn-Tester. Dann haben sie gemerkt, dass ich nie etwas zurückgebe.',
+      ['Nach der Premiere machen wir in Saal 2 eine LAN-Party.', 'Ich bringe 40 Meter Kabel und drei Kilo Chips. Den Rechner hat noch keiner gefragt.'],
     ],
   },
   elf_abspann: {

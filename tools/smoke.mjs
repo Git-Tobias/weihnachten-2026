@@ -37,6 +37,17 @@ const browser = await chromium.launch();
 const report = createReport();
 if (SHOTS) await mkdir(join(ROOT, 'tools/out'), { recursive: true });
 
+/** Im Browser: liefert null, wenn das erste Element zu sel in seiner Mitte wirklich obenauf liegt, sonst eine Beschreibung des Verdeckers */
+function coveredBy(sel) {
+  const el = document.querySelector(sel);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  if (!r.width || r.bottom < 0 || r.top > innerHeight) return null;
+  const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  if (!top || el === top || el.contains(top)) return null;
+  return (top.closest('[id]')?.id ? '#' + top.closest('[id]').id + ' ' : '') + '<' + top.tagName.toLowerCase() + (top.className?.baseVal ?? top.className ? ' class="' + (top.className.baseVal ?? top.className) + '"' : '') + '>';
+}
+
 for (const [w, h] of VIEWPORTS) {
   const R = report.section(`Browser ${w}×${h}`);
   const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -71,6 +82,15 @@ for (const [w, h] of VIEWPORTS) {
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.waitForSelector('body.ready', { timeout: 15000 });
+    // Spielleitung startet eine Station direkt vom Titelbild aus: Das Minispiel muss obenauf liegen (Fehler b1: Titelbild deckte es zu)
+    await page.click('#admin-btn');
+    await page.click('#admin [data-act="station"]');
+    if (await page.waitForSelector('.mg-host > *', { timeout: 5000 }).catch(() => null)) {
+      await page.waitForTimeout(700);
+      const cover = await page.evaluate(coveredBy, '.mg-cancel');
+      if (cover) R.err('js/admin.js', `Station aus der Spielleitung vom Titelbild aus: „Später“ ist verdeckt von ${cover}`);
+      await page.evaluate(() => document.querySelector('.minigame')?.remove());
+    } else R.err('js/admin.js', 'Station aus der Spielleitung startet nicht');
     await page.evaluate(() => document.getElementById('title')?.remove());
     const games = await page.evaluate(async () => {
       const { stations } = await import('./js/data/story.js');
@@ -91,6 +111,11 @@ for (const [w, h] of VIEWPORTS) {
       if (!card) { R.err(null, `${gm.id} (${gm.game}): startet nicht`); continue; }
       await page.waitForTimeout(400);
       await shot(gm.id.replace(/\W+/g, '_'));
+      // Klickbar? Etwas anderes (Titelbild, Intro, Dialog) darf nicht über dem Minispiel liegen
+      for (const sel of ['.mg-cancel', '.mg-card button:not(:disabled):not(.mg-cancel)']) {
+        const cover = await page.evaluate(coveredBy, sel);
+        if (cover) R.err(null, `${gm.id} (${gm.game}): ${sel} ist verdeckt von ${cover}`);
+      }
       const cancel = await page.$('.mg-cancel');
       if (!cancel) { R.err(null, `${gm.id} (${gm.game}): kein „Später“-Knopf`); await page.evaluate(() => document.querySelector('.minigame')?.remove()); continue; }
       await cancel.click();

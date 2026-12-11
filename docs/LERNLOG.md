@@ -74,6 +74,14 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Henks Pössl-Rätsel („fängt mit P an, hinten zwei S“) passte nicht** → ersetzt durch einen Satz über das Leben im Kastenwagen (Socken in der Schublade). Merke: Insider anspielen, nicht als Rätsel verstecken.
 - **Raster im Rollenrennen sah nach App aus** → als verschneite Holzfassade mit 9 Fenstern gestaltet, ein Symbol = Fenster geht warm an (Farben aus der Welt: Holz #6b4a36/#a0663f, Fensterlicht #ffd66b).
 
+## Feedback Tobi: Insider und Notizbuch (11.12.)
+- **X zum Schließen scrollte im Notizbuch mit** → das ganze `.panel` war der Scroll-Container, das X saß darin → `.panel` ist jetzt `overflow: hidden` + Flex-Spalte, nur `.nb-list`/`.board-grid` scrollen. Merke: Bedienelemente nie in denselben Container wie langen Inhalt legen, der scrollt.
+- **Neue Insider** (Bereitschaftsdienst, LAN-Partys, „Seid ihr versorgt?“, viele Bücher gleichzeitig, Brettspiele mit Wein) als Nebenfragen, Nebenfiguren-Sprüche und Ticker-Zeilen eingebaut, nicht als Pflicht-Rätsel. Übersicht, wo welcher Insider vorkommt: `docs/INSIDER.md` (bei neuen Insidern dort eintragen).
+- Bei 5 Antworten bricht die Auswahl in zwei Reihen um (Hanne) → geprüft, sieht ordentlich aus; mehr als 5 Antworten pro Auswahl vermeiden.
+
+- **Glocken-Simon (b1): nichts zu hören, nichts klickbar** → über die Spielleitung (▶ b1) vom Titelbild aus gestartet: Das Titelbild (z-index 70) lag über dem Minispiel (55), „Los geht’s“ war nicht erreichbar, also auch kein Ton. Der Smoke-Test hatte das Titelbild vorher per Skript entfernt und konnte es nicht sehen → Spielleitung räumt jetzt die Bühne (`admin:stage`: Titelbild zu, Intro überspringen, Ton an). `tools/smoke.mjs` startet eine Station vom Titelbild aus und prüft bei jedem Minispiel per `elementFromPoint`, ob „Später“ und die Knöpfe obenauf liegen. Merke: Tests sollen den Weg gehen, den ein Mensch klickt, nicht Hindernisse wegskripten.
+- **Memory: Paar blitzte kurz weg** → `.mm-card.done .mm-front` bekam die Animation `pop` (scale), die das feste `transform: rotateY(180deg)` der Vorderseite ersetzte: Vorderseite zeigte kurz ihre Rückseite (unsichtbar) → Hüpfer jetzt an `.mm-card` mit eigenen Keyframes. `tools/lib/css.mjs` meldet diese Falle jetzt auch für reines CSS (festes transform + Animation mit transform am selben Element).
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

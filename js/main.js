@@ -1,5 +1,5 @@
 // Einstiegspunkt: Sprites laden, Welt + UI aufbauen, Titelbildschirm zeigen.
-import { state, hasSave, reset, save, apply } from './state.js';
+import { state, hasSave, reset, save, apply, on } from './state.js';
 import { el, ask, openModal, closeModal } from './ui.js';
 import * as world from './world.js';
 import * as dialog from './dialog.js';
@@ -69,6 +69,18 @@ function titleScreen() {
     }
   });
 }
+
+// Spielleitung startet etwas, während das Titelbild oder das Intro noch offen ist:
+// beides weg, sonst liegt es über dem Minispiel (kein Ton, nichts klickbar; Tobi, b1).
+on('admin:stage', () => {
+  audio.start();
+  const t = document.getElementById('title');
+  if (t && !t.classList.contains('out')) {
+    if (!state.started) { state.started = true; save(); }
+    close(t);
+  }
+  document.querySelector('.intro .intro-skip')?.click();
+});
 
 function close(t) {
   t.classList.add('out');

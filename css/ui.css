@@ -108,7 +108,9 @@ body.title-open #placebar { display: none; }
 .dlg-choice:hover .num { background: #fff; color: var(--violet); }
 
 /* ── Panels: Notizbuch & Tafel ── */
-.panel { position: relative; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6em 2.2em; max-height: 82vh; overflow: auto; }
+/* Panel scrollt nicht selbst, nur sein Inhalt: so bleiben Überschrift und ✕ stehen (Tobi: ✕ scrollte mit) */
+.panel { position: relative; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6em 2.2em; max-height: 82vh; overflow: hidden; display: flex; flex-direction: column; }
+.panel > .nb-list, .panel > .board-grid { flex: 1 1 auto; min-height: 0; overflow: auto; padding: .3em .5em .3em .2em; margin: 0 -.5em 0 -.2em; }
 .panel h2 { margin: 0 0 .3em; color: var(--violet); font-size: 1.7em; }
 .panel .close {
   position: absolute; top: .7em; right: .7em; width: 2.2em; height: 2.2em; border-radius: 50%; border: 0; background: #f0ecfb; color: var(--violet); font-size: 1em;

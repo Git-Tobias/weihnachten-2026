@@ -53,6 +53,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Wandernde Elfen (Popcorn, Abspann) laufen manchmal vor Lotte/Zipfel/Bodo und fangen den Klick ab → ggf. beim Hover kurz anhalten oder hinter die Figuren legen
 - ☐ Lösungsblatt für die Spielleitung (alle Antworten auf einer Seite, druckbar)
 - ☐ Gesamttest in der GitHub Action (dauert ca. 6 Minuten)
+- ☑ Neue Insider (Bereitschaftsdienst, LAN-Partys, „versorgt?“, viele Bücher, Brettspiele + Wein) eingebaut, Übersicht in `docs/INSIDER.md`; Notizbuch-X bleibt fest (Tobi, 11.12.)
+- ☐ Optional: kleines Brettspiel-Minirätsel bei Henk (Markus + Bettina mit Wein), falls noch eine Zwischenstation gewünscht ist
 
 ## Erledigt
 - ☑ Etappe 5: Etiketten-Seite, Titelbild mit Fortschritt, Abschiedssätze, Ticker nach Spielstand, Baum-Stern-Fehler behoben, Gesamttest-Skript – 11.12.
