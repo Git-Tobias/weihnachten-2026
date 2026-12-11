@@ -3,9 +3,10 @@ import { on, emit } from './state.js';
 import { createPlayer } from './music.js';
 
 const KEY = 'frostwinkel.settings';
-// music = Lautstärke der Lieder, sfx = Soundeffekte und Minispiel-Töne (je 0–1). Alte Spielstände hatten nur „volume“.
+// music = Lautstärke der Lieder, sfx = Soundeffekte und Minispiel-Töne, amb = Ortsgeräusche (je 0–1).
+// Alte Spielstände hatten nur „volume“. Ortsgeräusche stehen von Haus aus leise (Tobi).
 const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-export const settings = { music: saved.music ?? saved.volume ?? 0.6, sfx: saved.sfx ?? 0.8, muted: !!saved.muted };
+export const settings = { music: saved.music ?? saved.volume ?? 0.6, sfx: saved.sfx ?? 0.8, amb: saved.amb ?? 0.35, muted: !!saved.muted };
 const persist = () => localStorage.setItem(KEY, JSON.stringify(settings));
 
 let ctx, master, musicGain, sfxGain, ambGain, started = false, player = null;
@@ -23,7 +24,7 @@ export function start() {
   musicGain.gain.value = settings.music * MUSIC * level;
   sfxGain.gain.value = settings.sfx * SFX;
   ambGain = ctx.createGain();
-  ambGain.gain.value = settings.sfx * AMB;
+  ambGain.gain.value = settings.amb * AMB;
   musicGain.connect(master); sfxGain.connect(master); ambGain.connect(master); master.connect(ctx.destination);
   player = createPlayer(ctx, musicGain, {
     onSong: (title) => emit('song', title),
@@ -35,8 +36,8 @@ export function start() {
 }
 
 let ducked = false, level = 1;
-// Musik-Grundpegel; level < 1 = leise unter den Ortsgeräuschen (js/ambient.js), Umgebungsgeräusche hängen am Effekte-Regler
-const MUSIC = 0.32, MUSIC_DUCKED = 0.04, SFX = 0.7, AMB = 0.8;
+// Musik-Grundpegel; level < 1 = etwas leiser unter den Ortsgeräuschen (js/ambient.js), die einen eigenen Regler haben
+const MUSIC = 0.32, MUSIC_DUCKED = 0.04, SFX = 0.7, AMB = 1;
 const fileVolume = () => (settings.muted ? 0 : settings.music * (ducked ? 0.08 : 0.5 * level));
 function applyVolume(slow = false) {
   if (!ctx) return;
@@ -44,12 +45,12 @@ function applyVolume(slow = false) {
   master.gain.setTargetAtTime(settings.muted ? 0 : 1, t, 0.05);
   musicGain.gain.setTargetAtTime(settings.music * (ducked ? MUSIC_DUCKED : MUSIC * level), t, k);
   sfxGain.gain.setTargetAtTime(settings.sfx * SFX, t, 0.05);
-  ambGain.gain.setTargetAtTime(settings.sfx * AMB * (ducked ? 0.3 : 1), t, k);
+  ambGain.gain.setTargetAtTime(settings.amb * AMB * (ducked ? 0.3 : 1), t, k);
   player?.setFileVolume(fileVolume());
 }
 /** Musik-Pegel relativ (1 = voll, z. B. 0.45 = leise unter den Ortsgeräuschen), weich überblendet */
 export function setMusicLevel(v) { if (v === level) return; level = v; applyVolume(true); }
-/** kind: 'music' oder 'sfx', v: 0–1 */
+/** kind: 'music', 'sfx' oder 'amb', v: 0–1 */
 export function setVolume(kind, v) { settings[kind] = v; if (v > 0) settings.muted = false; persist(); applyVolume(); }
 export function toggleMute() { settings.muted = !settings.muted; persist(); applyVolume(); }
 export function nextSong() { player?.next(); }

@@ -116,10 +116,14 @@ Die Begleitung wird automatisch gewählt. Echte Aufnahmen (CC0/gemeinfrei): Date
 `{ title: '…', file: 'assets/audio/datei.mp3' }`.
 
 ## Ortsgeräusche
-`js/data/ambient.js`: pro Ort-id `layers` (Dauergeräusche: wind, murmur, hum, drone, rattle) und `events` (einzelne Geräusche mit
-`every: [min, max]` Sekunden: clink, bell, owl, beep, pop, crackle, ding, scrape, tick, sputter, flap, crunch), jeweils mit `gain`.
-Neuer Geräusch-Typ = neue Funktion in `LAYERS` bzw. `EVENTS` in `js/ambient.js`. `musicLevel` regelt, wie leise die Musik unter
-den Geräuschen läuft (Welt) und wie laut im Finale. Das Prüf-Tool kontrolliert Orte und Typen.
+Echte Aufnahmen (CC0/gemeinfrei) in `assets/audio/orte/`, Quellen in `docs/QUELLEN.md`. In `js/data/ambient.js`:
+- `sounds`: Name → `files` (mehrere = zufällige Varianten), `loop: true` für Dauerschleifen.
+- `base`: der leise Wind-Teppich, der überall läuft.
+- `ambient[ort]`: `layers` (Schleife mit `gain`, optional `lowpass` in Hz für dumpfer) und seltene `events`
+  (`every: [min, max]` Sekunden, mindestens 5; `gain`, `rate`, `repeat: [Anzahl, Abstand]`, `hall: true`).
+Grundsatz (Tobi): wenig ist mehr. Höchstens eine Schicht pro Ort, Einzelgeräusche alle 20–80 s, in Dialogen und Minispielen keine.
+Der Regler „Orte“ steht anfangs auf 35 %. `musicLevel` regelt die Musik in der Welt und im Finale.
+Das Prüf-Tool kontrolliert Orte, Geräusch-Namen, Dateien, Größe und den Eintrag in `docs/QUELLEN.md`.
 
 ## Lage-Ticker und Etiketten
 - Ticker (`ticker` in `story.js` bzw. den Kapitel-Dateien): Eintrag ist ein Text oder `{ text: '…', if: 'gift:m1' }`.

@@ -49,7 +49,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Weitere Nebenfragen in den Folge-Dialogen (retry/idle), falls Tobi mehr möchte
 - ☑ Ticker langsamer, Etiketten ohne Namen, getrennte Regler Musik/Effekte, keine Liedanzeige (Tobi, 11.12.)
 - ☑ Ortsgeräusche je Ort mit Überblendung, Musik leise darunter, im Finale voll (Tobi: Variante 2, 11.12.)
-- ☐ Ortsgeräusche: echte CC0-Aufnahmen als Alternative (z. B. Glocke, Eule), falls die erzeugten zu künstlich klingen
+- ☑ Ortsgeräusche: echte CC0-Aufnahmen, nur Wind-Teppich + seltene Akzente, eigener Regler „Orte“ (Tobi, 11.12.)
+- ☐ Eule im Wald und Kufen auf dem Teich als echte CC0-Aufnahme, falls eine Quelle mit klarer Lizenz erreichbar ist
 - ☐ Wandernde Elfen (Popcorn, Abspann) laufen manchmal vor Lotte/Zipfel/Bodo und fangen den Klick ab → ggf. beim Hover kurz anhalten oder hinter die Figuren legen
 - ☐ Lösungsblatt für die Spielleitung (alle Antworten auf einer Seite, druckbar)
 - ☐ Gesamttest in der GitHub Action (dauert ca. 6 Minuten)

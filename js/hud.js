@@ -22,7 +22,8 @@ export function init({ onMenu }) {
       <div class="vol">
         <button id="btn-mute" class="hud-btn" title="Ton an/aus (M)">${icon('vol', 'on')}${icon('mute', 'off')}</button>
         <label class="vol-row" title="Lautstärke der Musik"><span>Musik</span><input class="vol-range" data-kind="music" type="range" min="0" max="100" aria-label="Lautstärke Musik"></label>
-        <label class="vol-row" title="Lautstärke der Soundeffekte und Ortsgeräusche"><span>Effekte</span><input class="vol-range" data-kind="sfx" type="range" min="0" max="100" aria-label="Lautstärke Soundeffekte"></label>
+        <label class="vol-row" title="Lautstärke der Soundeffekte und Minispiel-Töne"><span>Effekte</span><input class="vol-range" data-kind="sfx" type="range" min="0" max="100" aria-label="Lautstärke Soundeffekte"></label>
+        <label class="vol-row" title="Lautstärke der Ortsgeräusche (Wind, Stimmen, Kaminfeuer …)"><span>Orte</span><input class="vol-range" data-kind="amb" type="range" min="0" max="100" aria-label="Lautstärke Ortsgeräusche"></label>
       </div>
       <button id="btn-menu" class="hud-btn" title="Menü">${icon('menu')}</button>
     </div></header>`);

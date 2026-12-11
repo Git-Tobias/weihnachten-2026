@@ -33,8 +33,8 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 | `js/world.js` | Panorama, Scrollen, Hotspots, Elfen-Animation |
 | `js/dialog.js` | Dialogfeld mit Porträt und Schreibmaschinen-Text |
 | `js/hud.js`, `notebook.js`, `giftboard.js`, `reward.js` | Oberfläche |
-| `js/audio.js` | Musik und Soundeffekte (WebAudio), Regler Musik + Effekte |
-| `js/ambient.js`, `js/data/ambient.js` | Ortsgeräusche je Ort (WebAudio, ohne Dateien), weich überblendet |
+| `js/audio.js` | Musik und Soundeffekte (WebAudio), Regler Musik, Effekte und Orte |
+| `js/ambient.js`, `js/data/ambient.js` | Ortsgeräusche je Ort (Aufnahmen in `assets/audio/orte/`), weich überblendet |
 | `js/admin.js` | Spielleiter-Seite (`?admin`) |
 | `print.html`, `js/print.js`, `css/print.css` | Etiketten-Seite: 9 Geschenk-Etiketten auf A4 (gleiche Daten wie die Belohnungskarten) |
 | `tools/` | Prüf-Tool `check.mjs`, Browser-Test `smoke.mjs`, Gesamttest `gesamttest.mjs` |
@@ -47,4 +47,5 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 ## Lizenzen
 - Schrift „Fredoka“: SIL Open Font License 1.1
 - Musik: gemeinfreie Weihnachtslieder (u. a. O Tannenbaum, Stille Nacht, Jingle Bells), live per WebAudio erzeugt
+- Ortsgeräusche: Aufnahmen unter CC0 bzw. gemeinfrei (Wind, Kaminfeuer, Stimmengewirr, Kenney „Impact Sounds“), Details in `docs/QUELLEN.md`
 - Alle Grafiken sind eigens für dieses Spiel gezeichnet.

@@ -49,7 +49,7 @@
 #btn-mute.muted .on { display: none; }
 #btn-mute.muted .off { display: block; color: var(--red); }
 #hud .vol-range {
-  -webkit-appearance: none; appearance: none; width: 5.5em; height: 8px; border-radius: 99px; outline: none;
+  -webkit-appearance: none; appearance: none; width: 4.6em; height: 8px; border-radius: 99px; outline: none;
   background: linear-gradient(90deg, #fff var(--v, 60%), rgba(255, 255, 255, .3) var(--v, 60%));
 }
 #hud .vol-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); border: 3px solid #fff; cursor: pointer; }

@@ -82,6 +82,12 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Glocken-Simon (b1): nichts zu hören, nichts klickbar** → über die Spielleitung (▶ b1) vom Titelbild aus gestartet: Das Titelbild (z-index 70) lag über dem Minispiel (55), „Los geht’s“ war nicht erreichbar, also auch kein Ton. Der Smoke-Test hatte das Titelbild vorher per Skript entfernt und konnte es nicht sehen → Spielleitung räumt jetzt die Bühne (`admin:stage`: Titelbild zu, Intro überspringen, Ton an). `tools/smoke.mjs` startet eine Station vom Titelbild aus und prüft bei jedem Minispiel per `elementFromPoint`, ob „Später“ und die Knöpfe obenauf liegen. Merke: Tests sollen den Weg gehen, den ein Mensch klickt, nicht Hindernisse wegskripten.
 - **Memory: Paar blitzte kurz weg** → `.mm-card.done .mm-front` bekam die Animation `pop` (scale), die das feste `transform: rotateY(180deg)` der Vorderseite ersetzte: Vorderseite zeigte kurz ihre Rückseite (unsichtbar) → Hüpfer jetzt an `.mm-card` mit eigenen Keyframes. `tools/lib/css.mjs` meldet diese Falle jetzt auch für reines CSS (festes transform + Animation mit transform am selben Element).
 
+## Feedback Tobi: Ortsgeräusche nervig (11.12.)
+- **Erzeugte Geräusche (Rauschen, Piepen, Eule per Oszillator) klangen künstlich und liefen zu dicht** → ersetzt durch echte Aufnahmen (CC0/gemeinfrei, `docs/QUELLEN.md`): Wind, Kaminfeuer, Stimmengewirr aus der App Blanket (Lizenz je Datei in deren `SOUNDS_LICENSING.md`), Einzelgeräusche aus Kenneys „Impact Sounds“ (CC0). freesound.org und kenney.nl sind hier nicht erreichbar, GitHub-Spiegel schon. Moodist verworfen: keine Lizenzangabe je Datei (teils Pixabay-Lizenz).
+- **Weniger ist mehr** → überall nur Wind leise (`base`), je Ort höchstens eine Schicht, Einzelgeräusche alle 20–80 s und nie in Dialogen/Minispielen. Das Prüf-Tool verlangt `every` ≥ 5 s.
+- **Eigener Regler „Orte“** (`settings.amb`, 35 %), Musik in der Welt von 45 % auf 75 % angehoben. Gemessen: RMS je Ort 0,004–0,009 bei Standard (vorher 0,016–0,04).
+- **Nahtlose Schleifen aus MP3** → MP3 hat am Anfang/Ende Stille-Polster, das knackt beim Loopen → `seamless()` in `js/ambient.js` schneidet die Stille ab und blendet die letzte Sekunde in den Anfang über. MP3 statt Ogg, weil Safari Ogg nicht überall dekodiert.
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

@@ -1,51 +1,65 @@
-// Umgebungsgeräusche je Ort (Tobi, Variante 2: Ortsgeräusche + leise Musik darunter, im Finale Musik wieder voll).
-// Alles wird per WebAudio erzeugt (js/ambient.js), es gibt keine Audiodateien.
-//   layers: Dauergeräusche   – wind { freq, gust }, murmur, hum { freq, fan }, drone { notes }, rattle { rate, freq }
-//   events: einzelne Geräusche in zufälligen Abständen (every: [min, max] Sekunden)
-//           clink, bell { note }, owl, beep, pop, crackle, ding, scrape, tick, sputter, flap, crunch
-//   gain:   Lautstärke (1 = normal). Neuer Ort = neuer Eintrag mit der id aus locations.js.
+// Ortsgeräusche (Tobi, 11.12.): echte Aufnahmen (CC0/gemeinfrei, Quellen in docs/QUELLEN.md),
+// überall nur ein sanfter Wind-Teppich, dazu je Ort höchstens eine leise Schicht und seltene Einzelgeräusche.
+// Eigener Regler „Orte“ im HUD (leise voreingestellt). Abspielen: js/ambient.js.
+//
+//   sounds:  Name → Datei(en) in assets/audio/orte/. Mehrere Dateien = Varianten, es wird zufällig gewählt.
+//   base:    der Teppich, der überall läuft (Lautstärke unabhängig vom Ort).
+//   ambient: je Ort (id aus locations.js)
+//     layers: Dauerschleifen { sound, gain, lowpass? (Hz, macht dumpfer) } – blenden beim Scrollen weich über
+//     events: seltene Einzelgeräusche { sound, every: [min, max] Sekunden, gain, rate? (Tonhöhe/Tempo),
+//             repeat?: [Anzahl, Abstand in s] (z. B. Schritte), hall?: true (z. B. Glocke) }
 
-export const musicLevel = { world: 0.45, finale: 1 }; // Musik in der Welt leise, ab Kapitel 4 (Finale) wieder voll
+export const musicLevel = { world: 0.75, finale: 1 }; // Musik in der Welt etwas leiser, ab Kapitel 4 (Finale) voll
+
+const vars = (name, n) => Array.from({ length: n }, (_, i) => `${name}-${i}.mp3`);
+export const sounds = {
+  wind: { files: ['wind.mp3'], loop: true },
+  feuer: { files: ['feuer.mp3'], loop: true },
+  stimmen: { files: ['stimmen.mp3'], loop: true },
+  schnee: { files: vars('schnee', 5) },
+  glocke: { files: vars('glocke', 2) },
+  glas: { files: vars('glas', 3) },
+  metall: { files: vars('metall', 3) },
+  holz: { files: vars('holz', 3) },
+};
+
+export const base = { sound: 'wind', gain: 0.45, lowpass: 1600 };
+
+const schritte = (every, gain = 0.35) => ({ sound: 'schnee', every, gain, repeat: [4, 0.55] });
 
 export const ambient = {
   absturz: {
-    layers: [{ type: 'wind', gain: 0.75, freq: 450, gust: 0.5 }],
-    events: [{ type: 'sputter', every: [7, 15] }, { type: 'crackle', every: [0.4, 1.6], gain: 0.5 }],
+    layers: [{ sound: 'feuer', gain: 0.25, lowpass: 1800 }], // das Wrack glimmt noch
+    events: [{ sound: 'metall', every: [35, 70], gain: 0.25, rate: 0.6 }],
   },
   markt: {
-    layers: [{ type: 'murmur', gain: 0.8 }, { type: 'wind', gain: 0.15, freq: 700 }],
-    events: [{ type: 'clink', every: [3, 8] }, { type: 'bell', every: [25, 45], note: 'E5', gain: 0.4 }],
+    layers: [{ sound: 'stimmen', gain: 0.3, lowpass: 2500 }],
+    events: [{ sound: 'glas', every: [18, 40], gain: 0.3 }, schritte([25, 50])],
   },
   baeckerei: {
-    layers: [{ type: 'hum', gain: 0.25, freq: 55, fan: 0.3 }],
-    events: [{ type: 'crackle', every: [0.08, 0.45] }, { type: 'ding', every: [25, 50] }, { type: 'clink', every: [8, 16], gain: 0.6 }],
+    layers: [{ sound: 'feuer', gain: 0.3, lowpass: 1400 }], // der Ofen, gedämpft durch die Tür
+    events: [{ sound: 'glas', every: [25, 50], gain: 0.25 }],
   },
   kirche: {
-    layers: [{ type: 'drone', gain: 0.5, notes: ['C3', 'G3', 'C4', 'E4'] }, { type: 'wind', gain: 0.15, freq: 300 }],
-    events: [{ type: 'bell', every: [14, 28], note: 'G3' }],
+    events: [{ sound: 'glocke', every: [40, 80], gain: 0.35, rate: 0.55, hall: true }],
   },
   rathaus: {
-    layers: [{ type: 'hum', gain: 0.3, freq: 100, fan: 0.5 }],
-    events: [{ type: 'beep', every: [4, 11] }],
+    events: [schritte([30, 60], 0.3)],
   },
   kino: {
-    layers: [{ type: 'rattle', gain: 0.45, rate: 18, freq: 2200 }, { type: 'murmur', gain: 0.2 }],
-    events: [{ type: 'pop', every: [0.6, 3.5] }],
+    layers: [{ sound: 'stimmen', gain: 0.18, lowpass: 1200 }], // Publikum hinter der Tür
   },
   werkstatt: {
-    layers: [{ type: 'hum', gain: 0.3, freq: 73, fan: 0.25 }],
-    events: [{ type: 'tick', every: [6, 13] }, { type: 'clink', every: [9, 18], gain: 0.5 }],
+    events: [{ sound: 'metall', every: [20, 45], gain: 0.3, repeat: [2, 0.4] }],
   },
   teich: {
-    layers: [{ type: 'wind', gain: 0.4, freq: 900, gust: 0.4 }],
-    events: [{ type: 'scrape', every: [2.5, 6] }],
+    events: [schritte([30, 60], 0.3)],
   },
   camping: {
-    layers: [{ type: 'wind', gain: 0.6, freq: 380, gust: 0.7 }],
-    events: [{ type: 'flap', every: [2, 6] }],
+    events: [{ sound: 'holz', every: [30, 60], gain: 0.3, repeat: [2, 0.6] }],
   },
   wald: {
-    layers: [{ type: 'wind', gain: 0.45, freq: 600, gust: 0.5 }],
-    events: [{ type: 'owl', every: [12, 26] }, { type: 'crunch', every: [6, 14] }],
+    layers: [{ sound: 'wind', gain: 0.25, lowpass: 900 }], // tiefes Rauschen in den Tannen
+    events: [schritte([20, 45])],
   },
 };
