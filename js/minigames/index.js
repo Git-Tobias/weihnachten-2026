@@ -7,6 +7,9 @@
 
 export const minigames = {
   quiz: { name: 'Rätsel (Freitext oder Auswahl, mit 3 Tipps + Lösung)', file: 'quiz.js' },
+  kabelsalat: { name: 'Kabelsalat: Kabel drehen, bis alles leuchtet (m1)', file: 'kabelsalat.js' },
+  rollenrennen: { name: 'MyWusch-Rollenrennen: Dual-1-Back als Radrennen (m2)', file: 'rollenrennen.js' },
+  zahlenschloss: { name: 'Zahlenschloss mit Hinweis-Zetteln (Rätsel mit game: \'zahlenschloss\')', file: 'zahlenschloss.js' },
   test: { name: 'Test-Station (nur Spielleitung)', file: 'test.js' },
 };
 

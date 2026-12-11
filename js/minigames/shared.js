@@ -28,8 +28,9 @@ export function frame(host, { title, who, onCancel }) {
   return { card, body: card.querySelector('.mg-body'), foot: card.querySelector('.mg-foot') };
 }
 
-/** Tipp-Leiste: 3 Tipps nacheinander, danach „Lösung zeigen“. onSolution wird beim Notausgang gerufen. */
-export function hints(container, list, solution, onSolution) {
+/** Tipp-Leiste: 3 Tipps nacheinander, danach „Lösung zeigen“. onSolution wird beim Notausgang gerufen,
+ *  onHint(n) bei jedem Tipp (n = 1, 2, 3) – damit kann ein Minispiel z. B. Teile festschrauben. */
+export function hints(container, list, solution, onSolution, onHint) {
   const box = el('<div class="mg-hints"><div class="mg-hint-list"></div><button class="btn btn-ghost mg-hint-btn"></button></div>');
   const listEl = box.querySelector('.mg-hint-list');
   const btn = box.querySelector('.mg-hint-btn');
@@ -44,6 +45,7 @@ export function hints(container, list, solution, onSolution) {
       h.textContent = `💡 ${list[shown++]}`;
       listEl.append(h);
       label();
+      onHint?.(shown);
     } else {
       const h = el('<p class="mg-hint mg-solution"></p>');
       h.textContent = `🎁 Lösung: ${solution}`;

@@ -65,6 +65,7 @@
 .hs:hover { filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 240, 180, .9)); }
 #viewport.dragging .hs { cursor: grabbing; }
 .attn-mark { display: none; pointer-events: none; }
+.hs.gone { display: none; }
 .hs.attention .attn-mark { display: inline; }
 .attn-bounce { animation: attn 1s ease-in-out infinite; }
 @keyframes attn { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }

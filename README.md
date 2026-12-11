@@ -17,7 +17,9 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 ## Aufbau
 | Pfad | Inhalt |
 |---|---|
-| `js/data/story.js` | **Texte**: Kapitel, Notizbuch, Hotspots, Dialoge, Stationen, Lage-Ticker |
+| `js/data/story.js` | **Texte**: Kapitel, Notizbuch, Hotspots, Dialoge, Stationen, Lage-Ticker (führt die Kapitel-Dateien zusammen) |
+| `js/data/kapitel1.js` | Kapitel 1 (Markus): Rathaus-Server, MyWusch-Rennen, Kastenwagen-Schloss |
+| `js/data/nebenfiguren.js` | Dorfbewohner und Elfen, die nur Quatsch erzählen |
 | `js/data/characters.js`, `locations.js`, `puzzles.js`, `music.js` | Verzeichnisse für Figuren, Orte, Rätsel, Playlist |
 | `docs/` | `ERWEITERN.md` (Anleitung), `LERNLOG.md` (Fehler + Lösungen), `BACKLOG.md` (Ideen) |
 | `js/data/gifts.js` | **Geschenke**: Farbe pro Person, Symbol und Titel pro Geschenk |
@@ -30,7 +32,7 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 | `js/audio.js` | Musik und Soundeffekte (WebAudio) |
 | `js/admin.js` | Spielleiter-Seite (`?admin`) |
 | `js/scenes/intro.js` | Absturz-Intro |
-| `js/minigames/` | Verzeichnis `index.js`, gemeinsame Bausteine `shared.js`, Rätsel-Modul `quiz.js` |
+| `js/minigames/` | Verzeichnis `index.js`, gemeinsame Bausteine `shared.js`, Rätsel `quiz.js`, `kabelsalat.js`, `rollenrennen.js`, `zahlenschloss.js` |
 | `js/selfcheck.js` | Selbsttest der Daten (Spielleitung) |
 | `js/art/` | SVG-Grafik der Orte, Hintergrund, Geschenk-Symbole |
 | `assets/svg/sprites.svg` | Figuren, Porträts, Icons |

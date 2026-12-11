@@ -74,7 +74,7 @@ async function onClick(e) {
     case 'unlock-all': locations.forEach((l) => apply(`unlock:${l.id}`)); break;
     case 'station': hide(); if (stations[v]) await runStation(v); return;
     case 'reward': hide(); await completeStation(v); return;
-    case 'puzzle': hide(); await runGame('quiz', puzzles[v]); return;
+    case 'puzzle': hide(); await runGame(puzzles[v].game || 'quiz', puzzles[v]); return;
     case 'check': checkResult = selfcheck(); break;
     case 'intro': hide(); await playIntro(); return;
     case 'intro-dialog': hide(); scrollToLoc('absturz'); await dialog.play('intro'); return;

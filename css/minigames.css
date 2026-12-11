@@ -1,0 +1,102 @@
+/* Minispiele aus Kapitel 1. Gleicher Rahmen (.mg-card) und gleiche Farben wie die Rätsel (ui.css). */
+.mg-card.mg-wide { width: min(1080px, 92vw); max-height: 94vh; }
+.mg-card kbd {
+  display: inline-block; min-width: 1.6em; padding: 0 .35em; border-radius: 7px; text-align: center;
+  background: var(--violet); color: #fff; font: inherit; font-weight: 700; box-shadow: 0 3px 0 #1c1236;
+}
+
+/* ── Kabelsalat ── */
+.kb-board { display: block; width: 100%; max-height: 52vh; margin: .4em auto 0; }
+.kb-bg { fill: #1d2440; }
+.kb-tile { cursor: pointer; }
+.kb-cell { fill: #2a3358; transition: fill .2s; }
+.kb-tile:hover .kb-cell { fill: #34406e; }
+.kb-rot { transform-box: fill-box; transform-origin: center; transition: transform .18s ease-out; }
+.kb-wire { stroke: #6b6585; stroke-width: 12; stroke-linecap: round; fill: none; transition: stroke .2s; }
+.kb-knot { fill: #6b6585; transition: fill .2s; }
+.kb-bulb { fill: #4a4466; transition: fill .2s; }
+.kb-tile.on .kb-wire { stroke: #f7d23c; }
+.kb-tile.on .kb-knot { fill: #f7d23c; }
+.kb-tile.on .kb-bulb { fill: #ff8ae0; filter: drop-shadow(0 0 5px #ff8ae0); }
+.kb-tile.on .kb-bulb:nth-of-type(2n) { fill: #5ad1ff; filter: drop-shadow(0 0 5px #5ad1ff); }
+.kb-dev { pointer-events: none; }
+.kb-dev-box { fill: #9a9aa8; }
+.kb-dev-slot { fill: #3d3550; }
+.kb-led, .kb-screen, .kb-star, .kb-bolt { fill: #4a4466; transition: fill .3s; }
+.kb-paper { fill: #e8e8f0; }
+.kb-antenna { stroke: #9a9aa8; stroke-width: 4; stroke-linecap: round; }
+.kb-tile.on .kb-dev-box { fill: #f4f1ff; }
+.kb-tile.on .kb-led { fill: #7dff8a; }
+.kb-tile.on .kb-screen { fill: #5ad1ff; }
+.kb-tile.on .kb-star, .kb-tile.on .kb-bolt { fill: #f7d23c; }
+.kb-quelle .kb-dev-box { fill: #e5484d !important; }
+.kb-quelle .kb-bolt { fill: #f7d23c; }
+.kb-lock { display: none; }
+.kb-lock circle { fill: var(--green); }
+.kb-lock path { stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; }
+.kb-tile.locked { cursor: default; }
+.kb-tile.locked .kb-lock { display: inline; }
+.kb-done .kb-led { animation: kbblink .5s steps(2) infinite; }
+@keyframes kbblink { 50% { fill: #f7d23c; } }
+
+/* ── MyWusch-Rollenrennen ── */
+.rr-track { display: block; width: 100%; height: auto; background: linear-gradient(#f6f3ff, #ebe5fb); border-radius: 18px; }
+.rr-rival { opacity: .65; }
+.rr-main { display: grid; grid-template-columns: auto 1fr; gap: 1.4em; align-items: center; margin-top: .8em; }
+.rr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; width: min(19em, 34vh); aspect-ratio: 1; padding: .5em; background: #1d2440; border-radius: 20px; }
+.rr-cell { background: #2a3358; border-radius: 14px; display: grid; place-items: center; transition: background .15s; }
+.rr-cell.lit { background: #f4f1ff; box-shadow: 0 0 18px rgba(247, 210, 60, .8); animation: pop .25s; }
+.rr-cell .gift-symbol { width: 70%; height: 70%; }
+.rr-side { display: flex; flex-direction: column; gap: .8em; align-items: flex-start; }
+.rr-msg { margin: 0; font-size: 1.1em; line-height: 1.45; min-height: 3em; }
+.rr-count { font-size: 2.2em; color: var(--violet); }
+.rr-stats { display: flex; gap: 1.2em; font-weight: 700; color: var(--violet-2); }
+.rr-speed { color: #2f7de1; }
+.rr-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; width: 100%; }
+.rr-btn {
+  border: 3px solid var(--violet); background: #f3efff; color: var(--violet); border-radius: 18px;
+  padding: .9em .6em; font-weight: 700; font-size: 1.1em; transition: background .15s, transform .1s;
+}
+.rr-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.rr-btn:disabled { opacity: .45; cursor: default; }
+.rr-btn.off { text-decoration: line-through; }
+.rr-btn.hit { animation: rrhit .45s; }
+.rr-btn.bad { animation: rrbad .45s; }
+.rr-btn.miss { animation: rrmiss .6s; }
+@keyframes rrhit { 0% { background: var(--green); color: #fff; transform: scale(1.06); } }
+@keyframes rrbad { 0% { background: var(--red); color: #fff; } }
+@keyframes rrmiss { 0%, 60% { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold); } }
+.rr-tip { margin: 0; flex: 1; font-size: .95em; }
+.rr-go { align-self: flex-start; }
+
+/* ── Zahlenschloss ── */
+.zs-row { display: grid; grid-template-columns: 1fr auto; gap: 1.6em; align-items: center; }
+.zs-clues { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
+.zs-note {
+  background: #fffbe6; border: 2px solid #e6dcb8; border-radius: 6px; padding: .6em .8em; transform: rotate(var(--tilt));
+  box-shadow: 0 4px 10px rgba(40, 20, 80, .15); position: relative;
+}
+.zs-note::before { content: ''; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--red); }
+.zs-note p { margin: .3em 0 0; line-height: 1.35; }
+.zs-note.missing { opacity: .55; border-style: dashed; }
+.zs-rule { grid-column: span 2; background: #e7f6f2; border-color: #b9e2d7; }
+.zs-guess { display: flex; gap: .3em; }
+.zs-guess span {
+  width: 1.7em; height: 1.9em; display: grid; place-items: center; border-radius: 8px;
+  background: var(--violet); color: #fff; font-weight: 700; font-size: 1.2em;
+}
+.zs-lock { display: flex; flex-direction: column; align-items: center; }
+.zs-shackle { width: 7.5em; height: 5em; border: 1.1em solid #9a9aa8; border-bottom: 0; border-radius: 4em 4em 0 0; margin-bottom: -.3em; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.zs-lock.open .zs-shackle { transform: translateY(-1.4em) rotate(-14deg); transform-origin: right bottom; }
+.zs-body { background: #c9a227; border-radius: 26px; padding: 1em 1.1em; display: flex; flex-direction: column; align-items: center; gap: .8em; box-shadow: inset 0 -8px 0 #a8861c; }
+.zs-wheels { display: flex; gap: .5em; }
+.zs-wheel { display: flex; flex-direction: column; align-items: center; background: #3d3550; border-radius: 14px; padding: .2em; }
+.zs-wheel button { border: 0; background: none; color: #cfc6ea; font-size: 1em; padding: .2em .8em; }
+.zs-wheel button:hover { color: var(--gold); }
+.zs-digit { width: 1.9em; height: 2.1em; display: grid; place-items: center; background: #f4f1ff; border-radius: 10px; font-size: 1.8em; font-weight: 700; color: var(--violet); }
+.zs-digit.roll-up { animation: zsup .18s; }
+.zs-digit.roll-down { animation: zsdown .18s; }
+@keyframes zsup { from { transform: translateY(30%); opacity: .3; } }
+@keyframes zsdown { from { transform: translateY(-30%); opacity: .3; } }
+.zs-lock.shake { animation: mgshake .4s; }
+.zs-lock.open .zs-body { box-shadow: inset 0 -8px 0 #a8861c, 0 0 0 6px var(--green); }

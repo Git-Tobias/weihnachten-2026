@@ -1,0 +1,65 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  NEBENFIGUREN: Leute im Dorf, die nur Quatsch erzählen und nichts zur Story beitragen.
+//  Jeder Klick spielt den nächsten Spruch (der Zähler steht im Spielstand, danach geht es von vorn los).
+//    name/portrait: wie in characters.js · label: Name beim Darüberfahren
+//    sprueche: Liste; ein Spruch ist ein Text oder eine Liste von Texten (mehrere Sprechblasen)
+//  Platziert werden sie in js/art/ mit hs('id', …) oder elfHs('id', …) (laufender Elf).
+//  Neue Nebenfigur = Eintrag hier + Platz in js/art/ (+ Porträt in sprites.svg).
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const nebenfiguren = {
+  elf_schraube: {
+    name: 'Elf Schraube', portrait: 'p-schraube', label: 'Elf Schraube',
+    sprueche: [
+      'Ich trage dieses Paket seit drei Stunden im Kreis. Niemand hat gesagt, wohin. Ich habe auch nicht gefragt.',
+      'Wusstet ihr, dass Rentiere im Winter blaue Augen bekommen? Klingt ausgedacht. Ist aber wahr. Im Gegensatz zu allem anderen, was ich heute erzählt habe.',
+      ['Ich habe mal versucht, mich selbst als Geschenk einzupacken.', 'Es war dunkel. Es war eng. Ich empfehle es nicht.'],
+      'Falls jemand fragt: Ich war das nicht mit dem Kirchturm. Ich war beim Paket.',
+    ],
+  },
+  elf_kruemel: {
+    name: 'Elf Krümel', portrait: 'p-kruemel', label: 'Elf Krümel',
+    sprueche: [
+      'Der Krisenstab hat mich zum Beauftragten für Stimmung ernannt. Ich messe sie mit einem Fieberthermometer. Aktuell: 37,2. Leicht festlich.',
+      'Probiert unseren neuen Glühwein! Geschmacksrichtung Lebkuchen-Gurke. Ein Experiment. Bisher ohne Freiwillige.',
+      'Ich zähle Schneeflocken. Ich bin bei 4.711. Nein, 4.712. Jetzt habt ihr mich rausgebracht. Also wieder von vorn: eins …',
+      'Psst. Wenn man dem Dorfbaum leise etwas vorsummt, flackern die Lichter im Takt. Oder es ist ein Wackelkontakt. Eins von beiden.',
+    ],
+  },
+  elf_bolzen: {
+    name: 'Elf Bolzen', portrait: 'p-bolzen', label: 'Elf Bolzen (Wache)',
+    sprueche: [
+      'Ich bewache diese Warnbake. Warum? Damit sie niemanden warnt, ohne dass ich Bescheid weiß.',
+      ['Halt! Wer da?', '… Ach so, ihr. Weitergehen, hier gibt es nichts zu sehen. Außer der Bake. Die ist sehr sehenswert.'],
+      'Meine Schicht endet am 6. Januar. Oder wenn das Blinklicht ausgeht. Ich hoffe auf das Blinklicht.',
+      'Der Bürgermeister sagt jeden Morgen seinem Drucker Guten Tag. Der Drucker antwortet nie. Ich finde das unhöflich. Vom Drucker.',
+    ],
+  },
+  elf_loetzinn: {
+    name: 'Elf Lötzinn', portrait: 'p-loetzinn', label: 'Elf Lötzinn',
+    sprueche: [
+      'Tilda hat mir erklärt, was ein Kondensator ist. Seitdem nicke ich einfach bei allem.',
+      'Ich habe einen Toaster gebaut, der Plätzchen toastet. Niemand wollte das. Ich auch nicht. Aber jetzt ist er da.',
+      'Vorsicht, diese Schraube hat Linksgewinde. Wie ich. Ich weiß nicht, was das bei mir bedeutet, aber es fühlt sich richtig an.',
+      'Wenn man das Rad schneller dreht, leuchtet die Glühbirne. Wenn man es noch schneller dreht, leuchtet Tilda. Vor Freude oder vor Wut.',
+    ],
+  },
+  gustav: {
+    name: 'Schneemann Gustav', portrait: 'p-gustav', label: 'Schneemann Gustav',
+    sprueche: [
+      'Ich warte auf den Frühling. Ich habe da allerdings ein ungutes Gefühl.',
+      'Meine Nase ist eine Karotte, mein Hut ist ein Topf, meine Knöpfe sind Kohle. Ich bin im Grunde eine Küche.',
+      'Die Eisläufer drehen seit Stunden ihre Runden. Ich drehe nichts. Ich stehe. Darin bin ich Weltklasse.',
+      ['Früher war ich Weihnachtsmann-Double.', 'Dann kam heraus, dass ich nicht „Ho ho ho“ sagen kann. Nur „So so so“.'],
+    ],
+  },
+  ute: {
+    name: 'Eule Ute', portrait: 'p-ute', label: 'Eule Ute',
+    sprueche: [
+      'Huhu. Nein, im Ernst: Wer seid ihr?',
+      'Ich bin nachtaktiv. Tagsüber bin ich passiv-aggressiv.',
+      'Kasimir erzählt, er sei früher Leitrentier gewesen. Kasimir erzählt viel, wenn der Tag lang ist.',
+      'Ich habe den Absturz gesehen. Schlitten von links, Kirchturm von rechts. Das hätte man kommen sehen können. Hab ich auch. Huhu.',
+    ],
+  },
+};

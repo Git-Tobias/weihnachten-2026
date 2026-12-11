@@ -15,6 +15,15 @@
 //  Aktionen:    'flag:x'  'unflag:x'  'note:id'  'unlock:ort'  'chapter:1'  'station:id'
 // ─────────────────────────────────────────────────────────────────────────────
 
+import * as k1 from './kapitel1.js';
+import { nebenfiguren } from './nebenfiguren.js';
+
+// Nebenfiguren → Hotspots mit wechselnden Sprüchen (cycle) + je ein Dialog pro Spruch
+const nf = Object.entries(nebenfiguren);
+const nfHotspots = Object.fromEntries(nf.map(([id, n]) => [id, { label: n.label, cycle: n.sprueche.map((_, i) => `${id}_${i}`) }]));
+const nfDialogs = Object.fromEntries(nf.flatMap(([id, n]) => n.sprueche.map((s, i) =>
+  [`${id}_${i}`, [].concat(s).map((text) => ({ who: id, text }))])));
+
 export const villageName = 'Frostwinkel';
 
 // Figuren und Orte stehen in eigenen Verzeichnissen:
@@ -30,8 +39,9 @@ export const chapters = [
 ];
 
 
-// Einträge fürs Notizbuch
+// Einträge fürs Notizbuch (Kapitel-Dateien hängen ihre unten an)
 export const notes = {
+  ...k1.notes,
   absturz: {
     title: 'Notlandung über Frostwinkel',
     text: 'Der Weihnachtsmann ist mit dem Schlitten abgestürzt. Die Elfen haben fast alle Geschenke eingesammelt – nur die 9 für Markus, Bettina und Steffen fehlen. Dorfbewohner haben sie mitgenommen.',
@@ -42,7 +52,7 @@ export const notes = {
   },
   krisenstab: {
     title: 'Krisenstab am Marktplatz',
-    text: 'Elf Funke koordiniert vom Zelt aus. Gerüchte: Im Rathaus piept seit dem Absturz der Server. Der Weg dorthin wird gerade freigeräumt.',
+    text: 'Elf Funke koordiniert vom Zelt aus. Gerüchte: Im Rathaus piept seit dem Absturz der Server. Der Weg dorthin ist frei.',
   },
 };
 
@@ -56,12 +66,15 @@ export const ticker = [
   'Kirchturm meldet: „War nicht meine Schuld“',
   'Dorfkino zeigt heute: nichts (Projektor verschwunden)',
   'Wetter: Schnee, Schnee, gelegentlich Schnee',
+  ...k1.ticker,
 ];
 
 // Klickbare Figuren und Objekte in der Welt.
 //   label: Name beim Darüberfahren
 //   attention: Bedingung, wann ein „!“ über der Figur erscheint
 //   talk: Liste; der erste Eintrag, dessen Bedingung passt, wird abgespielt
+//   cycle: Liste von Dialogen, jeder Klick spielt den nächsten (Nebenfiguren)
+//   show: Bedingung, wann das Objekt sichtbar ist (z. B. '!note:zettel1' = verschwindet nach dem Einsammeln)
 export const hotspots = {
   santa: {
     label: 'Weihnachtsmann',
@@ -78,11 +91,23 @@ export const hotspots = {
   funke: {
     label: 'Elf Funke',
     attention: '!flag:metFunke',
-    talk: [{ if: '!flag:metFunke', dialog: 'funke_first' }, { dialog: 'funke_idle' }],
+    talk: [
+      { if: '!flag:metFunke', dialog: 'funke_first' },
+      { if: '!gift:m1', dialog: 'funke_k1_rathaus' },
+      { if: '!gift:m2', dialog: 'funke_k1_werkstatt' },
+      { if: '!gift:m3', dialog: 'funke_k1_camping' },
+      { dialog: 'funke_idle' },
+    ],
   },
   baum: { label: 'Dorfbaum', talk: [{ dialog: 'baum' }] },
   zelt: { label: 'Krisenstab-Zelt', talk: [{ dialog: 'zelt' }] },
-  kasimir: { label: 'Rentier Kasimir', talk: [{ dialog: 'kasimir' }] },
+  kasimir: {
+    label: 'Rentier Kasimir',
+    attention: ['flag:metHenk', '!note:zettel4'],
+    talk: [{ if: ['flag:metHenk', '!note:zettel4'], dialog: 'kasimir_zettel' }, { dialog: 'kasimir' }],
+  },
+  ...k1.hotspots,
+  ...nfHotspots,
 };
 
 // Stationen = ein Rätsel/Minispiel pro Geschenk (kommen in Etappe 2–4).
@@ -91,11 +116,14 @@ export const hotspots = {
 // Rätsel:    m1: { gift: 'm1', puzzle: 'server_passwort', before: 'm1_intro', done: ['unlock:werkstatt'], after: 'm1_after' },
 // Minispiel: m2: { gift: 'm2', game: 'schlittenkurs', opts: { speed: 1 }, after: 'm2_after' },
 // Jede Station ist mit dem Test-Modul vorbelegt, damit die Spielleiter-Seite den Ablauf testen kann.
-export const stations = Object.fromEntries(
-  ['m1', 'm2', 'm3', 'b1', 'b2', 'b3', 's1', 's2', 's3'].map((id) => [id, { gift: id, game: 'test', opts: {} }]),
-);
+export const stations = {
+  ...Object.fromEntries(['b1', 'b2', 'b3', 's1', 's2', 's3'].map((id) => [id, { gift: id, game: 'test', opts: {} }])),
+  ...k1.stations,
+};
 
 export const dialogs = {
+  ...k1.dialogs,
+  ...nfDialogs,
   intro: [
     { who: 'santa', text: 'Hohoho … ho … autsch. Wer hat denn da einen Kirchturm mitten in meine Flugroute gestellt?' },
     { who: 'pixel', text: 'Lagebericht, Chef! Schlitten: Totalschaden. Rentiere: geflüchtet. Stimmung: hervorragend. Den Umständen entsprechend.' },
@@ -136,11 +164,11 @@ export const dialogs = {
         { text: 'Was ist ein Krisenstab?', goto: 'krisenstab' },
       ] },
     { label: 'krisenstab', who: 'funke', text: 'Ein Zelt, ein Megafon und sehr viele Klebezettel. Hauptsächlich die Klebezettel.' },
-    { label: 'rathaus', who: 'funke', text: 'Moment! Der Weg zum Rathaus ist noch voller Schneewehen und Warnbaken. Die Kollegen räumen gerade. Schaut euch so lange um.',
-      do: ['flag:metFunke', 'note:krisenstab', 'chapter:1'] },
+    { label: 'rathaus', who: 'funke', text: 'Gute Nachricht: Die Kollegen haben den Weg zum Rathaus gerade freigeräumt. Bis auf 14 Warnbaken. Die bleiben. Aus Tradition.',
+      do: ['flag:metFunke', 'note:krisenstab', 'chapter:1', 'unlock:rathaus'] },
   ],
   funke_idle: [
-    { who: 'funke', text: 'Wir räumen, wir räumen! Sobald der Weg zum Rathaus frei ist, sage ich Bescheid. Über Megafon. Natürlich.' },
+    { who: 'funke', text: 'Lage stabil! Der Krisenstab hat soeben beschlossen: Glühwein ist ab sofort systemrelevant.' },
   ],
   baum: [
     { who: 'info', text: 'Der Dorfbaum. Drei Lichter flackern, eins brummt verdächtig. Jemand hat einen Zettel drangeklebt: „Nicht anfassen. Krisenstab.“' },

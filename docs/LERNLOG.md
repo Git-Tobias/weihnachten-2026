@@ -17,7 +17,19 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **CSS-Variablen in `<use>` wirkten nicht** → Präsentationsattribute (`fill="var(…)"`) unterstützen kein `var()` → `style="fill:var(--hat,#d94b3d)"` verwenden.
 - **Musik zu eintönig** → ein Lied in Dauerschleife → Playlist mit 7 gemeinfreien Liedern, zufällige Reihenfolge, jede Runde mit anderem Klang, automatische Begleitakkorde, Knopf „Nächstes Lied“.
 
+## Etappe 2: Kapitel 1 (11.12.)
+- **Menschen wirkten neben den Elfen zu schlaksig** → Kopf zu klein, Beine zu lang → Köpfe wie `#elf-head` aufgebaut (viewBox -30 -40 60 60), in der Welt aber mit 80 statt 60 skaliert; Körper `#person` mit kurzen Beinen.
+- **Drehende Kabelstücke drehten sich um die falsche Mitte** → `transform-origin` bezieht sich bei SVG standardmäßig auf die viewBox → `transform-box: fill-box` + unsichtbares Rechteck in voller Kachelgröße im gedrehten `<g>`.
+- **Kabelnetz-Generator konnte abstürzen** → leere Kandidatenliste wurde nicht geprüft → Prüfung am Schleifenanfang, Stresstest mit 300 Netzen.
+- **Rennen lief nach dem Sieg im Hintergrund weiter** → alte Schleife wartete noch auf `wait()` → jede Runde bekommt ein eigenes Objekt (`me.over`), die Schleife prüft es nach jedem Warten.
+- **Syntaxfehler fiel erst im Browser auf** → `node --check datei.js` vor dem Playwright-Test laufen lassen.
+- **Weg zum Rathaus öffnete sich erst beim zweiten Gespräch mit Funke** → Freischaltung direkt in `funke_first`. Merke: Jeder Story-Schritt braucht ein sichtbares „!“ oder eine Freischaltung im selben Dialog.
+- **Schneemann verdeckte das Teich-Schild** → Platz in beiden Auflösungen per Screenshot prüfen, bevor etwas in der Nähe von Schildern steht.
+- **Playwright hing bei Figuren-Klick** → `page.evaluate(() => interact(id))` wartet auf das Dialogende → im Test nicht awaiten (`import(...).then(m => m.interact(id))`).
+
 ## Prüfroutine vor jedem Push
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).
 2. `?admin` → Selbsttest muss „Alles in Ordnung“ (Hinweise zu Platzhaltern sind ok) zeigen.
 3. Konsole frei von Fehlern.
+4. Neue Stationen einzeln starten (Spielleitung ▶ oder `runStation('m1')`), Screenshots in 1920×1080 und 1440×900.
+5. Kurzes Review des neuen Codes auf Bugs und doppelten Code. Gefundene Fehler hier eintragen.

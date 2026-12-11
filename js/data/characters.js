@@ -7,6 +7,8 @@
 //  Neue Figur: Eintrag hier + Porträt-Symbol in sprites.svg (siehe docs/ERWEITERN.md).
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { nebenfiguren } from './nebenfiguren.js';
+
 export const characters = {
   santa: { name: 'Weihnachtsmann', portrait: 'p-santa', sprite: 'santa-sit',
     about: 'Abgestürzt, leicht lädiert (Pflaster), gutmütig, macht Witze über den Kirchturm.' },
@@ -16,5 +18,14 @@ export const characters = {
     about: 'Megafon und Warnweste, Marktplatz. Übertreibt gern, Durchsagen-Stil.' },
   kasimir: { name: 'Rentier Kasimir', portrait: null, sprite: 'reindeer',
     about: 'Entlaufenes Rentier am Waldrand. Kaut Stroh, hat keine Lust zu fliegen.' },
+  // Kapitel 1 (Markus)
+  buergermeister: { name: 'Bürgermeister Brösel', portrait: 'p-bm', sprite: 'buergermeister',
+    about: 'Rathaus. Amtskette, Schnauzbart, Halbglatze. Technisch hilflos, sehr höflich, piept innerlich.' },
+  tilda: { name: 'Tüftlerin Tilda', portrait: 'p-tilda', sprite: 'tilda',
+    about: 'Tüftlerwerkstatt. Latzhose, Schutzbrille, Schraubenschlüssel. Baut Notstrom-Rolle mit App „MyWusch“, Bestzeit-Halterin.' },
+  henk: { name: 'Camper Henk', portrait: 'p-henk', sprite: 'henk',
+    about: 'Campingplatz. Holländer mit oranjer Mütze, Ex-Windsurfer (Zandvoort). Früher Wohnwagen, jetzt Kastenwagen.' },
   info: { name: '', portrait: null, about: 'Erzähler / Beschreibung von Objekten.' },
+  // Nebenfiguren (nebenfiguren.js) werden automatisch ergänzt
+  ...Object.fromEntries(Object.entries(nebenfiguren).map(([id, n]) => [id, { name: n.name, portrait: n.portrait, about: 'Nebenfigur' }])),
 };

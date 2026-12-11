@@ -16,6 +16,24 @@ Der Selbsttest findet fehlende Dialoge, Figuren, Orte, Sprungziele, Rätsel und 
 | Station (= 1 Geschenk) | `stations` in `js/data/story.js` | verbindet Geschenk mit Rätsel/Minispiel |
 | Lied | `js/data/music.js` | Noten als Text oder echte Datei |
 | Geschenk-Etikett | `js/data/gifts.js` | Symbol, Titel, Farbe je Person |
+| Kapitel | `js/data/kapitel1.js` (Vorlage) | eigene Datei mit `notes`, `hotspots`, `dialogs`, `stations`, `ticker`; in `story.js` einbinden |
+| Nebenfigur (nur Quatsch) | `js/data/nebenfiguren.js` + Platz in `js/art/` | Sprüche wechseln bei jedem Klick |
+| Zahlenschloss | `js/data/puzzles.js` mit `game: 'zahlenschloss'` | Code, Zettel (aus dem Notizbuch), 3 Tipps |
+
+## Kapitel
+Jedes Kapitel hat eine eigene Datei, z. B. `js/data/kapitel2.js`, aufgebaut wie `kapitel1.js`. In `story.js` oben
+`import * as k2 from './kapitel2.js';` ergänzen und bei `notes`, `ticker`, `hotspots`, `stations`, `dialogs` jeweils
+`...k2.notes` usw. einfügen. Stationen aus der Kapitel-Datei überschreiben die Test-Platzhalter.
+
+Nützlich in Hotspots:
+- `show: '!note:zettel1'` – Objekt ist nur sichtbar, solange die Bedingung stimmt (z. B. Zettel verschwindet nach dem Einsammeln)
+- `attention: ['flag:metHenk', '!gift:m3']` – Listen = alle Bedingungen müssen stimmen
+- `cycle: ['d1', 'd2']` – jeder Klick spielt den nächsten Dialog (macht `nebenfiguren.js` automatisch)
+
+## Nebenfigur
+In `nebenfiguren.js`: `wim: { name: 'Elf Wim', portrait: 'p-wim', label: 'Elf Wim', sprueche: ['Satz 1', ['Satz 2a', 'Satz 2b']] }`.
+Dann in `js/art/loc-*.js` platzieren: laufender Elf `${elfHs('wim', x + 100, x + 40, x + 260, 'elf', 28, '--hat:#7b5cd6')}`
+oder fest `${hs('wim', '<use href="#elf" x="-30" y="-110" width="60" height="110"/>', x + 100, G)}`.
 
 ## Figur
 1. In `characters.js`: `wichtel: { name: 'Wichtel Wim', portrait: 'p-wim', sprite: 'elf', about: '…' }`
@@ -58,3 +76,12 @@ Dann in `js/minigames/index.js`: `meinspiel: { name: '…', file: 'meinspiel.js'
 In `music.js` anhängen. Noten in C-Dur als `Ton+Oktave:Dauer` (z. B. `E5:1.5`), `R:2` = Pause, `|` = Taktstrich.
 Die Begleitung wird automatisch gewählt. Echte Aufnahmen (CC0/gemeinfrei): Datei nach `assets/audio/` und
 `{ title: '…', file: 'assets/audio/datei.mp3' }`.
+
+## Prüfablauf vor jedem Push (für jede Etappe)
+1. `node --check` für alle geänderten JS-Dateien.
+2. **Selbsttest**: Spiel mit `?admin` öffnen → Spielleitung → Selbsttest → „Alles in Ordnung“ (Hinweise zu Platzhaltern sind ok).
+3. **Playwright-Durchlauf** aller neuen Stationen mit Screenshots in **1920×1080** und **1440×900**; dabei die Konsole auf Fehler prüfen.
+   Dazu einen Spielstand per `localStorage` setzen und Stationen mit `import('./js/engine.js').then(m => m.runStation('m1'))` starten.
+4. **Story-Durchlauf**: alle neuen Figuren in Story-Reihenfolge ansprechen, prüfen, dass jede Freischaltung kommt.
+5. **Code-Review** des neuen Codes auf Bugs und doppelten Code.
+6. Gefundene Fehler mit Ursache und Lösung in `docs/LERNLOG.md`, neue Ideen in `docs/BACKLOG.md`.

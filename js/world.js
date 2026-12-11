@@ -93,6 +93,7 @@ export function refresh() {
   svg.querySelectorAll('[data-hs]').forEach((g) => {
     const def = hotspots[g.dataset.hs];
     g.classList.toggle('attention', !!def?.attention && check(def.attention));
+    g.classList.toggle('gone', !!def?.show && !check(def.show)); // z. B. eingesammelte Zettel
   });
 }
 

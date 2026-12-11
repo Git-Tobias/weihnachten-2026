@@ -15,6 +15,7 @@ export const defaultState = () => ({
   gifts: {},          // { m1: true, … } = Geschenk freigeschaltet
   unlocked: ['absturz'],
   scroll: 0,          // letzte Position in der Welt (Weltkoordinaten)
+  counters: {},       // wie oft eine Nebenfigur schon geredet hat
 });
 
 function load() {

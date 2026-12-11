@@ -42,7 +42,7 @@ export function selfcheck() {
   });
 
   Object.entries(hotspots).forEach(([id, h]) => {
-    (h.talk || []).forEach((t) => { if (!dialogs[t.dialog]) err(`Hotspot ${id}: Dialog „${t.dialog}“ fehlt`); });
+    [...(h.talk || []).map((t) => t.dialog), ...(h.cycle || [])].forEach((d) => { if (!dialogs[d]) err(`Hotspot ${id}: Dialog „${d}“ fehlt`); });
     if (!document.querySelector(`[data-hs="${id}"]`)) warn(`Hotspot ${id} ist in der Welt nicht platziert (js/art/)`);
   });
   document.querySelectorAll('[data-hs]').forEach((g) => { if (!hotspots[g.dataset.hs]) err(`Welt-Objekt ${g.dataset.hs} hat keinen Eintrag in hotspots`); });
@@ -68,6 +68,11 @@ export function selfcheck() {
     if (p.type === 'answer' && !(p.answers || []).length) err(`Rätsel ${id}: keine erlaubten Antworten`);
     if (p.type === 'choice' && !(p.options || [])[p.correct]) err(`Rätsel ${id}: correct zeigt auf keine Option`);
     if (p.who && !characters[p.who]) err(`Rätsel ${id}: Figur „${p.who}“ unbekannt`);
+    if (p.game && !minigames[p.game]) err(`Rätsel ${id}: Modul „${p.game}“ fehlt in minigames/index.js`);
+    if (p.game === 'zahlenschloss') {
+      (p.clues || []).forEach((c) => { if (c.note && !notes[c.note]) err(`Rätsel ${id}: Zettel-Notiz „${c.note}“ fehlt`); });
+      if (!/^\d+$/.test(p.code || '')) err(`Rätsel ${id}: code muss aus Ziffern bestehen`);
+    }
   });
 
   if (gifts.length !== 9) warn(`Es sind ${gifts.length} statt 9 Geschenke eingetragen`);

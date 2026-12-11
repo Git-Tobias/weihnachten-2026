@@ -1,0 +1,274 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  KAPITEL 1: MARKUS – Rathaus-Server, MyWusch-Rollenrennen, Kastenwagen-Zahlenschloss.
+//  Aufbau wie story.js (notes, hotspots, dialogs, stations); story.js führt alles zusammen.
+//  Ablauf: Funke → Rathaus (m1 Kabelsalat) → Werkstatt (m2 Rollenrennen)
+//          → Campingplatz + 4 Zettel (Markt, Werkstatt, Teich, Kasimir) → Kastenwagen (m3 Zahlenschloss)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const ticker = [
+  'Rathaus-Server piept im Dreivierteltakt',
+  'Tüftlerwerkstatt meldet Rekordverbrauch: 4000 Watt',
+  'Campingplatz Tannenblick: starke Böen, Zettel bitte festhalten',
+];
+
+export const notes = {
+  server: {
+    title: 'Rathaus: Der Server piept',
+    text: 'Bürgermeister Brösel braucht IT-Hilfe. Die Elfen haben beim Aufräumen alle Kabel im Serverraum verdreht. Hinter dem Server liegt ein Geschenk.',
+  },
+  protokoll: {
+    title: 'Server-Protokoll',
+    text: 'Größter Stromverbraucher heute Nacht: die Tüftlerwerkstatt. Tilda baut dort irgendetwas mit Rädern.',
+  },
+  tilda: {
+    title: 'Tildas Bedingung',
+    text: 'Tilda gibt das Stern-Päckchen nur heraus, wenn jemand auf ihrer Rolle ihren Geist im MyWusch-Rennen zur Frostwinkler Alpe schlägt.',
+  },
+  camping: {
+    title: 'Etwas Blaues im Kastenwagen',
+    text: 'Laut Tilda hat Henk vom Campingplatz Tannenblick ein blaues Päckchen in seinen Kastenwagen geladen. Der Weg über den Eislaufteich ist frei.',
+  },
+  henk: {
+    title: 'Henks Zahlenschloss',
+    text: 'Das Geschenk liegt im Staufach von Henks Kastenwagen. Den 3-stelligen Code hat Henk auf 4 Zettel verteilt, eine Böe hat sie durchs Dorf geweht: Marktplatz-Laterne, Werkstatt, Eislaufteich, und einer bei einem Rentier. Keine Ziffer kommt doppelt vor.',
+  },
+  zettel1: { title: 'Zettel von der Laterne', text: '1 2 7 – Eine Ziffer stimmt und steht an der richtigen Stelle. Eine weitere stimmt, steht aber an der falschen Stelle.' },
+  zettel2: { title: 'Zettel aus der Werkstatt', text: '2 9 0 – Eine Ziffer stimmt, steht aber an der falschen Stelle.' },
+  zettel3: { title: 'Zettel vom Eislaufteich', text: '0 3 8 – Keine Ziffer stimmt.' },
+  zettel4: { title: 'Zettel von Kasimir (leicht angeknabbert)', text: '2 9 4 – Eine Ziffer stimmt und steht richtig. Eine weitere stimmt, steht aber falsch.' },
+};
+
+const ALLE_ZETTEL = ['note:zettel1', 'note:zettel2', 'note:zettel3', 'note:zettel4'];
+
+export const hotspots = {
+  buergermeister: {
+    label: 'Bürgermeister Brösel',
+    attention: '!gift:m1',
+    talk: [
+      { if: 'gift:m1', dialog: 'bm_idle' },
+      { if: 'flag:metBM', dialog: 'bm_retry' },
+      { dialog: 'bm_first' },
+    ],
+  },
+  server: {
+    label: 'Serverschrank',
+    talk: [
+      { if: 'gift:m1', dialog: 'server_ok' },
+      { if: 'flag:metBM', dialog: 'bm_retry' },
+      { dialog: 'server_first' },
+    ],
+  },
+  tilda: {
+    label: 'Tüftlerin Tilda',
+    attention: '!gift:m2',
+    talk: [
+      { if: 'gift:m2', dialog: 'tilda_idle' },
+      { if: 'flag:metTilda', dialog: 'tilda_retry' },
+      { dialog: 'tilda_first' },
+    ],
+  },
+  rolle: {
+    label: 'Rennrad auf der Rolle',
+    talk: [
+      { if: 'gift:m2', dialog: 'rolle_done' },
+      { if: 'flag:metTilda', dialog: 'tilda_retry' },
+      { dialog: 'rolle_first' },
+    ],
+  },
+  henk: {
+    label: 'Camper Henk',
+    attention: '!flag:metHenk',
+    talk: [
+      { if: 'gift:m3', dialog: 'henk_done' },
+      { if: 'flag:metHenk', dialog: 'henk_idle' },
+      { dialog: 'henk_first' },
+    ],
+  },
+  wohnmobil: {
+    label: 'Henks Kastenwagen',
+    attention: ['flag:metHenk', '!gift:m3', ...ALLE_ZETTEL],
+    talk: [
+      { if: 'gift:m3', dialog: 'wohnmobil_done' },
+      { if: ['flag:metHenk', ...ALLE_ZETTEL], dialog: 'wohnmobil_open' },
+      { if: 'flag:metHenk', dialog: 'wohnmobil_wait' },
+      { dialog: 'wohnmobil_first' },
+    ],
+  },
+  zettel1: { label: 'Zettel', show: '!note:zettel1', attention: 'flag:metHenk', talk: [{ dialog: 'zettel1' }] },
+  zettel2: { label: 'Zettel', show: '!note:zettel2', attention: 'flag:metHenk', talk: [{ dialog: 'zettel2' }] },
+  zettel3: { label: 'Zettel im Eis', show: '!note:zettel3', attention: 'flag:metHenk', talk: [{ dialog: 'zettel3' }] },
+};
+
+export const stations = {
+  m1: {
+    gift: 'm1', game: 'kabelsalat', after: 'm1_after', done: ['unlock:werkstatt', 'note:protokoll'],
+    opts: {
+      title: 'Kabelsalat im Serverraum', who: 'buergermeister', cols: 6, rows: 4,
+      intro: 'Dreht die Kabelstücke mit einem Klick, bis vom Stromkasten links alle Geräte leuchten. Rechtsklick dreht zurück.',
+      hints: [
+        'Fangt bei den Geräten an: Sie haben nur einen Anschluss, und der zeigt nie aus dem Rand hinaus. Ein Viertel der Teile ist jetzt festgeschraubt (grüner Haken).',
+        'Gerade Stücke am Rand müssen am Rand entlanglaufen. Jetzt ist die Hälfte festgeschraubt.',
+        'Drei Viertel sind festgeschraubt. Den Rest schafft ihr!',
+      ],
+      solution: 'Alle Teile werden richtig gedreht.',
+    },
+  },
+  m2: { gift: 'm2', game: 'rollenrennen', after: 'm2_after', done: ['unlock:teich', 'unlock:camping', 'unlock:wald', 'note:camping'], opts: {} },
+  m3: { gift: 'm3', puzzle: 'kastenwagen_schloss', after: 'm3_after', done: ['chapter:2'] },
+};
+
+export const dialogs = {
+  // ── Funke weist den Weg (Hotspot funke in story.js) ──
+  funke_k1_rathaus: [
+    { who: 'funke', text: 'Durchsage! Der Weg zum Rathaus ist frei! Der Bürgermeister wartet. Und der Server piept. Beide ungeduldig.', do: ['unlock:rathaus'] },
+  ],
+  funke_k1_werkstatt: [
+    { who: 'funke', text: 'Neue Lage: Die Tüftlerwerkstatt hinter dem Kino zieht Strom wie verrückt. Hingehen, nachsehen, Bericht erstatten!' },
+  ],
+  funke_k1_camping: [
+    { who: 'funke', text: 'Achtung, Böenwarnung am Campingplatz Tannenblick! Herumfliegende Zettel bitte einsammeln. Wiederhole: Zettel einsammeln!' },
+  ],
+
+  // ── Station 1: Rathaus ──
+  server_first: [
+    { who: 'info', text: 'Ein Serverschrank. Er piept. Laut. Vielleicht sollte man zuerst mit dem Bürgermeister sprechen.' },
+  ],
+  bm_first: [
+    { who: 'buergermeister', text: 'Endlich! Hilfe! Seit dem Absturz piept mein Server. Ich habe alles versucht. Ich habe ihn sogar höflich gefragt.',
+      choices: [
+        { text: 'Habt ihr es mit Aus- und wieder Einschalten versucht?', goto: 'aus' },
+        { text: 'Was ist denn passiert?', goto: 'was' },
+      ] },
+    { label: 'aus', who: 'buergermeister', text: 'Natürlich! Ausgeschaltet habe ich ihn sofort. Nur das Einschalten klappt seitdem nicht mehr.' },
+    { label: 'was', who: 'buergermeister', text: 'Die Elfen haben beim Geschenke-Einsammeln auch im Serverraum aufgeräumt. Jetzt hängt jedes Kabel irgendwie verdreht.' },
+    { who: 'buergermeister', text: 'Und hinter dem Server liegt ein Päckchen mit einer Schneeflocke drauf. Da komme ich nicht ran, solange der Kasten so brummt.', do: ['flag:metBM', 'note:server'] },
+    { who: 'buergermeister', text: 'Ist hier zufällig jemand aus der IT? Aus einem Krankenhaus vielleicht? Die sind ja Kummer gewohnt.',
+      choices: [
+        { text: 'Markus, das ist dein Einsatz!', do: ['station:m1'] },
+        { text: 'Gleich, wir schauen uns erst um.', goto: 'spaeter' },
+      ] },
+    { end: true },
+    { label: 'spaeter', who: 'buergermeister', text: 'Ich warte hier. Und piepe innerlich mit.' },
+  ],
+  bm_retry: [
+    { who: 'buergermeister', text: 'Der Server piept immer noch. Ich auch, innerlich. Wollen Sie es nochmal versuchen?',
+      choices: [
+        { text: 'Ab in den Serverraum!', do: ['station:m1'] },
+        { text: 'Noch nicht.' },
+      ] },
+  ],
+  m1_after: [
+    { who: 'buergermeister', text: 'Er läuft wieder! Und er piept nicht mehr! Ich könnte Sie umarmen. Mache ich aber nicht. Datenschutz.' },
+    { who: 'buergermeister', text: 'Laut Protokoll hat heute Nacht die Tüftlerwerkstatt am meisten Strom gezogen. Tilda baut da an irgendwas mit Rädern.' },
+    { who: 'buergermeister', text: 'Ich lasse den Weg zur Werkstatt sofort freiräumen. Per E-Mail. Die geht ja jetzt wieder.' },
+  ],
+  bm_idle: [
+    { who: 'buergermeister', text: 'Der Server läuft. Ich habe ihm einen Namen gegeben: Rudolf. Wegen der roten Lampe.' },
+  ],
+  server_ok: [
+    { who: 'info', text: 'Der Server summt zufrieden. Eine grüne Lampe blinkt im Takt von Jingle Bells.' },
+  ],
+
+  // ── Station 2: Tüftlerwerkstatt ──
+  rolle_first: [
+    { who: 'info', text: 'Ein Rennrad auf einer Rolle, daneben ein Bildschirm mit einer Bergstrecke. Auf dem Lenker klebt ein Zettel: „Nur nach Rücksprache mit Tilda!“' },
+  ],
+  tilda_first: [
+    { who: 'tilda', text: 'Vorsicht, Kabel! Ach, ihr seid das. Der Bürgermeister hat gemailt: Ihr habt seinen Server repariert. Respekt.' },
+    { who: 'tilda', text: 'Ich baue Notstrom für den Schlitten: ein Rennrad auf der Rolle mit Generator. Wer strampelt, macht Strom. Und mit der App MyWusch fährt man dabei virtuell die Frostwinkler Alpe hoch.',
+      choices: [
+        { text: 'MyWusch? Nie gehört.', goto: 'app' },
+        { text: 'Hast du zufällig ein Geschenk gefunden?', goto: 'geschenk' },
+      ] },
+    { label: 'app', who: 'tilda', text: 'Wie die Rennrad-Apps, die ihr kennt. Nur mit mehr Schnee. Ich halte die Bestzeit, und mein Geist fährt jedes Rennen mit.' },
+    { label: 'geschenk', who: 'tilda', text: 'Ein Päckchen mit Stern ist mir durchs Dach gefallen. Und in meiner Werkstatt gilt: Wer etwas will, muss meinen Geist schlagen.' },
+    { who: 'tilda', text: 'Aber nur Beine reichen nicht. MyWusch trainiert auch den Kopf: Ihr müsst euch merken, wo und welches Symbol eben aufgeleuchtet hat. Wer fährt?',
+      do: ['flag:metTilda', 'note:tilda'],
+      choices: [
+        { text: 'Markus natürlich! Ab auf die Rolle.', do: ['station:m2'] },
+        { text: 'Erst mal Beine lockern.', goto: 'spaeter' },
+      ] },
+    { end: true },
+    { label: 'spaeter', who: 'tilda', text: 'Ich bin hier. Die Rolle auch. Und mein Geist sowieso.' },
+  ],
+  tilda_retry: [
+    { who: 'tilda', text: 'Bereit für die Alpe? Mein Geist hat schon die Handschuhe an.',
+      choices: [
+        { text: 'Los geht’s!', do: ['station:m2'] },
+        { text: 'Noch nicht.' },
+      ] },
+  ],
+  m2_after: [
+    { who: 'tilda', text: 'Ihr wart schneller als mein Geist! Und der Generator hat dabei Strom für den halben Schlitten gemacht. Rückenwind deluxe.' },
+    { who: 'tilda', text: 'Kleiner Tipp: Henk vom Campingplatz hat gestern etwas Blaues in seinen Kastenwagen geschleppt. Der Weg über den Teich ist frei. Das Eis hält. Meistens.' },
+  ],
+  tilda_idle: [
+    { who: 'tilda', text: 'Die Rolle läuft, der Generator summt. Grüßt Henk von mir. Und sagt ihm, sein alter Wohnwagen steht immer noch schief.' },
+  ],
+  rolle_done: [
+    { who: 'info', text: 'Auf dem Bildschirm steht: „Neue Bestzeit: Team Markus“. Tilda hat ein Foto davon an die Wand gepinnt.' },
+  ],
+
+  // ── Station 3: Campingplatz ──
+  wohnmobil_first: [
+    { who: 'info', text: 'Ein Kastenwagen mit Hochdach, blauem Streifen und Rennrad am Heck. Drinnen brennt Licht. Wem der wohl gehört?' },
+  ],
+  henk_first: [
+    { who: 'henk', text: 'Goedendag! Ihr kommt wegen dem Päckchen, ja? Mit Tanne drauf? Liegt sicher in meinem Kastenwagen. Ganz sicher. Zu sicher.',
+      choices: [
+        { text: 'Zu sicher?', goto: 'sicher' },
+        { text: 'Schöner Kastenwagen!', goto: 'bus' },
+      ] },
+    { label: 'bus', who: 'henk', text: 'Danke! Früher hatten wir einen Wohnwagen, der steht da drüben. Jetzt den Kastenwagen: passt auf jeden Wanderparkplatz, und das Rennrad fährt hinten mit.' },
+    { who: 'henk', text: 'Ausgebaut hat ihn eine Firma, deren Namen ich hier nicht nenne. Nur so viel: Sie fängt mit P an, und hinten hat sie zwei S.' },
+    { label: 'sicher', who: 'henk', text: 'Ich habe das Päckchen ins Staufach gelegt, mit Zahlenschloss. Den Code habe ich mir nicht gemerkt, sondern raffiniert auf vier Zettel verteilt.' },
+    { who: 'henk', text: 'Dann kam eine Böe. So eine schöne Böe! Wie früher beim Windsurfen in Zandvoort. Und weg waren die Zettel. Über das ganze Dorf.',
+      choices: [
+        { text: 'Windsurfen in Holland? Markus auch!', goto: 'surf' },
+        { text: 'Wo sind die Zettel jetzt?', goto: 'suchen' },
+      ] },
+    { label: 'surf', who: 'henk', text: 'Echt? Dann weißt du ja: Der Wind ist nie da, wenn man ihn braucht. Und immer da, wenn man Zettel hat.' },
+    { label: 'suchen', who: 'henk', text: 'Einer klebt an der Laterne am Marktplatz, einer ist in die Werkstatt geflogen, einer ist auf dem Eislaufteich festgefroren. Und den vierten hat, glaube ich, ein Rentier gefressen.' },
+    { who: 'henk', text: 'Eins weiß ich noch: Keine Ziffer kommt doppelt vor. Wenn ihr alle vier Zettel habt, kommt zum Kastenwagen.', do: ['flag:metHenk', 'note:henk'] },
+  ],
+  henk_idle: [
+    { who: 'henk', text: 'Habt ihr alle vier Zettel? Dann ab zum Kastenwagen! Ich halte so lange den Wind fest.' },
+  ],
+  zettel1: [
+    { who: 'info', text: 'An der Laterne klebt ein Zettel: „1 2 7 – Eine Ziffer stimmt und steht richtig. Eine weitere stimmt, steht aber falsch.“ Eingesteckt!', do: ['note:zettel1'] },
+  ],
+  zettel2: [
+    { who: 'info', text: 'An der Werkstattwand hängt ein Zettel zwischen Schraubenschlüsseln: „2 9 0 – Eine Ziffer stimmt, steht aber falsch.“ Eingesteckt!', do: ['note:zettel2'] },
+  ],
+  zettel3: [
+    { who: 'info', text: 'Ein Zettel, im Eis festgefroren. Mit etwas Pusten löst er sich: „0 3 8 – Keine Ziffer stimmt.“ Eingesteckt!', do: ['note:zettel3'] },
+  ],
+  kasimir_zettel: [
+    { who: 'info', text: 'Kasimir kaut gar nicht auf einem Strohhalm. Er kaut auf einem Zettel!',
+      choices: [
+        { text: 'Zettel gegen ein Plätzchen tauschen', goto: 'keks' },
+        { text: 'Ihm gut zureden', goto: 'reden' },
+      ] },
+    { label: 'keks', who: 'info', text: 'Kasimir überlegt sehr lange. Dann siegt der Hunger. Der Zettel ist etwas feucht, aber lesbar.', goto: 'lesen' },
+    { label: 'reden', who: 'info', text: 'Kasimir schaut euch an, als hättet ihr ihn gebeten, an Heiligabend zu arbeiten. Dann spuckt er den Zettel aus. Danke, Kasimir.' },
+    { label: 'lesen', who: 'info', text: '„2 9 4 – Eine Ziffer stimmt und steht richtig. Eine weitere stimmt, steht aber falsch.“ Eingesteckt!', do: ['note:zettel4'] },
+  ],
+  wohnmobil_wait: [
+    { who: 'info', text: 'Das Staufach hat ein Zahlenschloss mit drei Rädern. Ohne alle vier Zettel wird das nichts. Im Notizbuch steht, welche ihr schon habt.' },
+  ],
+  wohnmobil_open: [
+    { who: 'henk', text: 'Alle vier Zettel? Fantastisch! Legt sie nebeneinander. Ich hab’s ja gesagt: raffiniert verschlüsselt.', do: ['station:m3'] },
+  ],
+  m3_after: [
+    { who: 'henk', text: 'Klick! Ha, ich wusste, dass mein System funktioniert. Irgendwann.' },
+    { who: 'henk', text: 'Gipfelsturm steht drauf? Passt. Wer im Kastenwagen reist, will auf jeden Berg. Im Frühling fahren wir wieder los: wandern, radeln, Wind.' },
+    { who: 'pixel', text: 'Lagebericht: Kapitel Markus abgeschlossen. Drei von drei Geschenken gefunden. Der Krisenstab ist beeindruckt. Und ein bisschen neidisch.' },
+    { who: 'pixel', text: 'Der Krisenstab sortiert gerade die Hinweise für Bettina. Gönnt euch so lange einen Glühwein am Marktplatz.' },
+  ],
+  henk_done: [
+    { who: 'henk', text: 'Ich bleibe noch ein paar Tage. Der Platz ist schön, der Wind ist gut, und keiner fragt nach Zetteln.' },
+  ],
+  wohnmobil_done: [
+    { who: 'info', text: 'Henks Kastenwagen. Innen: eine kleine Holzküche, eine Rennrad-Halterung und eine Wanderkarte mit sehr vielen Kreuzchen.' },
+  ],
+};

@@ -99,3 +99,13 @@ export function house(x, w, h, { wall = '#e86f5a', roof = '#5a3f7a', roofH = 90,
     <circle cx="${x + w * 0.62}" cy="${GROUND - h * 0.22}" r="3.5" fill="#f3c95b"/>
   </g>`;
 }
+
+/** Hinweis-Zettel mit Reißzwecke (klickbar). Verschwindet per `show`-Bedingung in story.js. */
+export const zettel = (id, x, y, rot = -6) => hs(id, `<g transform="rotate(${rot})">
+  <rect x="-18" y="-22" width="36" height="42" rx="3" fill="#fffbe6" stroke="#e6dcb8" stroke-width="2"/>
+  <path d="M-10 -9 h20 M-10 -1 h15 M-10 7 h18" stroke="#9a9aa8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="0" cy="-19" r="4.5" fill="#e5484d"/></g>`, x, y);
+
+/** Laufender Elf, den man anklicken kann (Nebenfigur). style z. B. '--hat:#7b5cd6' */
+export const elfHs = (id, x, min, max, kind = 'elf', speed = 30, style = '') =>
+  `<g class="walker" data-x="${x}" data-min="${min}" data-max="${max}" data-speed="${speed}">${hs(id, `<use href="#${kind}" x="-30" y="-110" width="60" height="110" style="${style}"/>`)}</g>`;

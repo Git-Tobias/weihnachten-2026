@@ -1,5 +1,5 @@
 // Orte 1–5: Absturzstelle, Marktplatz, Bäckerei, Glockenturm, Rathaus
-import { GROUND as G, smoke, pine, win, lights, bake, tape, snowCap, sign, elf, hs, house } from './helpers.js';
+import { GROUND as G, smoke, pine, win, lights, bake, tape, snowCap, sign, elf, elfHs, hs, house, zettel } from './helpers.js';
 
 export function absturz(x) {
   return `
@@ -28,7 +28,7 @@ export function absturz(x) {
   ${hs('santa', `<rect x="-46" y="-44" width="92" height="44" rx="6" fill="#a0663f"/><path d="M-46 -30 h92 M-46 -14 h92" stroke="#7a4a2f" stroke-width="3"/>
      <use href="#santa-sit" x="-80" y="-249" width="160" height="255"/>`, x + 135, G + 4)}
   ${hs('pixel', `<use href="#elf-pixel" x="-30" y="-110" width="60" height="110"/>`, x + 440, G + 8)}
-  ${elf(x + 250, x + 180, x + 440, 'elf-box', 46)}
+  ${elfHs('elf_schraube', x + 250, x + 180, x + 400, 'elf-box', 34)}
   ${hs('ortsschild', `
     <g transform="rotate(-8)">
       <rect x="-60" y="-150" width="8" height="150" fill="#9a9aa8"/><rect x="52" y="-150" width="8" height="150" fill="#9a9aa8"/>
@@ -72,8 +72,9 @@ export function markt(x) {
     <rect x="-4" y="-170" width="8" height="170" fill="#3d3550"/><path d="M-4 -170 q0 -20 26 -20" stroke="#3d3550" stroke-width="8" fill="none"/>
     <path d="M14 -186 h22 l-4 22 h-14z" fill="#3d3550"/><circle class="lamp-flicker" cx="25" cy="-160" r="9" fill="#ffd66b"/>
   </g>
+  ${zettel('zettel1', x + 470, G - 96, 5)}
   ${hs('funke', `<use href="#elf-funke" x="-30" y="-110" width="60" height="110"/>`, x + 545, G + 10)}
-  ${elf(x + 120, x + 40, x + 260, 'elf', 36)}
+  ${elfHs('elf_kruemel', x + 120, x + 40, x + 250, 'elf', 28, '--hat:#7b5cd6;--band:#f3c95b;--pom:#f3c95b')}
   ${elf(x + 400, x + 200, x + 560, 'elf-box', 52)}
   ${sign(x + 300, G + 70, 'Marktplatz')}`;
 }
@@ -150,7 +151,7 @@ export function rathaus(x) {
   <g transform="translate(${bx + 60} ${by - 70}) rotate(-30)"><path d="M-30 0 a30 30 0 0 0 60 0z" fill="#e8e8f0"/><path d="M0 0 v-22" stroke="#9a9aa8" stroke-width="4"/><circle cx="0" cy="-24" r="5" fill="#9a9aa8"/></g>
   <path d="M${bx + bw - 50} ${by - 48} v-80" stroke="#9a9aa8" stroke-width="4"/><circle class="led led-red" cx="${bx + bw - 50}" cy="${by - 130}" r="6"/>
   ${win(bx + 30, by + 50, 54, 70)}${win(bx + 110, by + 50, 54, 70, { flicker: true })}
-  <rect x="${bx + 270}" y="${by + 50}" width="54" height="70" rx="6" fill="#1d2440" stroke="#fff" stroke-width="5"/>${servers}
+  ${hs('server', `<rect x="${bx + 270}" y="${by + 50}" width="54" height="70" rx="6" fill="#1d2440" stroke="#fff" stroke-width="5"/>${servers}`)}
   ${win(bx + 340, by + 50, 54, 70)}
   ${win(bx + 30, by + 170, 54, 70)}${win(bx + 340, by + 170, 54, 70)}
   <path d="M${bx + 150} ${G} v-110 a60 60 0 0 1 120 0 v110z" fill="#3d3550"/>
@@ -158,5 +159,7 @@ export function rathaus(x) {
   <path d="M${bx + 150} ${G - 110} h120" stroke="#f3c95b" stroke-width="0"/>
   ${lights(bx, by + 20, bx + bw, by + 20, 6, 14, 41)}
   ${sign(bx + bw / 2, by + 30, 'RATHAUS', { size: 22, color: '#3d3550' })}
-  ${bake(x + 40, G, .7)}`;
+  ${bake(x + 40, G, .7)}
+  ${hs('elf_bolzen', '<use href="#elf" x="-30" y="-110" width="60" height="110" style="--hat:#f7d23c;--band:#e5484d;--pom:#e5484d"/>', x + 92, G + 10)}
+  ${hs('buergermeister', '<use href="#buergermeister" x="-40" y="-175" width="80" height="175"/>', x + 395, G + 8)}`;
 }
