@@ -10,6 +10,9 @@ export const minigames = {
   kabelsalat: { name: 'Kabelsalat: Kabel drehen, bis alles leuchtet (m1)', file: 'kabelsalat.js' },
   rollenrennen: { name: 'MyWusch-Rollenrennen: Dual-1-Back als Radrennen (m2)', file: 'rollenrennen.js' },
   zahlenschloss: { name: 'Zahlenschloss mit Hinweis-Zetteln (Rätsel mit game: \'zahlenschloss\')', file: 'zahlenschloss.js' },
+  gitarre: { name: 'Glocken-Simon: Akkorde auf der Gitarre nachspielen (b1)', file: 'gitarre.js' },
+  wechselgeld: { name: 'Kasse Zuckerguss: Wechselgeld herausgeben (Kapitel 2)', file: 'wechselgeld.js' },
+  memory: { name: 'Plätzchen-Memory: Plätzchen zur Ausstechform (b2)', file: 'memory.js' },
   test: { name: 'Test-Station (nur Spielleitung)', file: 'test.js' },
 };
 

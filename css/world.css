@@ -75,3 +75,11 @@
 .loc.locked .veil { opacity: 1; pointer-events: all; cursor: not-allowed; }
 .loc.locked .hs { pointer-events: none; }
 .loc.locked .hs .attn-mark { display: none; }
+
+/* Kapitel 2: Friedas Schnarchen, flimmernder Fernseher */
+.zzz text { animation: zzz 3s ease-in-out infinite; opacity: 0; }
+.zzz text:nth-child(2) { animation-delay: 1s; }
+.zzz text:nth-child(3) { animation-delay: 2s; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(8px, -10px); } }
+.tv-screen { animation: tv 2.6s steps(1) infinite; }
+@keyframes tv { 0% { fill: #5ad1ff; } 25% { fill: #8fe0ff; } 45% { fill: #f7d23c; } 60% { fill: #7dff8a; } 80% { fill: #5ad1ff; } }

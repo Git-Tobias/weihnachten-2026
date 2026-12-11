@@ -103,8 +103,34 @@ export function baeckerei(x) {
       <path d="M${bx + bw + 40} ${by + 100} c-30 0 -34 -36 -12 -40 c14 -2 16 18 12 30 c-4 -12 -2 -32 12 -30 c22 4 18 40 -12 40z" fill="none" stroke="#c4823f" stroke-width="10" stroke-linejoin="round"/>
     </g>
   </g>
-  ${sign(bx + 105, by + 70, 'Bäckerei Zuckerguss', { size: 20, color: '#8a3f5a' })}
-  ${house(x + 430, 140, 170, { wall: '#5fb3a1', roof: '#3d3550', seed: 4, flickerWin: true })}`;
+  ${sign(bx + 92, by + 70, 'Bäckerei Zuckerguss', { size: 20, color: '#8a3f5a' })}
+  ${house(x + 430, 140, 170, { wall: '#5fb3a1', roof: '#3d3550', seed: 4, flickerWin: true })}
+  ${bake(x + 466, G - 78, .42)}
+  <g transform="translate(${x + 398} ${G})"><path d="M-22 0 L-14 -64 H14 L22 0" fill="none" stroke="#6b4a36" stroke-width="5"/>
+    <rect x="-20" y="-62" width="40" height="44" rx="4" fill="#2b2b3a" stroke="#a0663f" stroke-width="4"/>
+    <text x="0" y="-46" text-anchor="middle" font-size="8" font-weight="700" fill="#f4f1ff">ZIMTSTERNE</text>
+    <text x="0" y="-33" text-anchor="middle" font-size="7" font-weight="700" fill="#f7d23c">SYSTEM-</text>
+    <text x="0" y="-24" text-anchor="middle" font-size="7" font-weight="700" fill="#f7d23c">RELEVANT</text></g>
+  ${hs('schlange', ['#7b5cd6', '#e5484d'].map((c, i) => `<use href="#elf" x="${-30 + i * 52}" y="-110" width="60" height="110" style="--hat:${c};--pom:#fff"/>`).join(''), x + 112, G + 6)}
+  ${hs('elf_streusel', `<use href="#elf" x="-30" y="-110" width="60" height="110" style="--hat:#c4823f;--pom:#f08ab8"/>
+    <g transform="translate(22 -44) rotate(-12)"><rect x="-9" y="-7" width="18" height="12" rx="2" fill="#fffbe6" stroke="#e6dcb8"/><text x="0" y="3" text-anchor="middle" font-size="7" font-weight="700" fill="#e5484d">347</text></g>`, x + 58, G + 8)}
+  ${hs('hanne', '<use href="#hanne" x="-40" y="-175" width="80" height="175"/>', x + 318, G + 10)}
+  ${hs('fernseher', `<g transform="translate(${x + 586} ${G + 18})">
+    <rect x="-26" y="-34" width="52" height="34" rx="4" fill="#a0663f"/><path d="M-26 -18 h52" stroke="#8a5434" stroke-width="3"/>
+    <rect x="-28" y="-80" width="56" height="46" rx="8" fill="#4a4a5a"/><rect class="tv-screen" x="-22" y="-74" width="38" height="34" rx="6" fill="#5ad1ff"/>
+    <circle cx="22" cy="-66" r="2.5" fill="#f7d23c"/><circle cx="22" cy="-56" r="2.5" fill="#9a9aa8"/>
+    <path d="M-8 -80 l-10 -16 M8 -80 l12 -18" stroke="#9a9aa8" stroke-width="2.5" stroke-linecap="round"/></g>
+    <path d="M${x + 560} ${G + 10} q-20 14 -46 8 q-30 -6 -40 -40" stroke="#2b2b3a" stroke-width="2.5" fill="none"/>`)}
+  ${hs('frieda', `<g transform="translate(${x + 488} ${G + 22})">
+    <rect x="-66" y="-78" width="132" height="58" rx="22" fill="#8a3f5a"/>
+    <rect x="-60" y="-34" width="120" height="30" rx="10" fill="#a4506e"/>
+    <rect x="-72" y="-52" width="22" height="52" rx="10" fill="#7a3450"/><rect x="50" y="-52" width="22" height="52" rx="10" fill="#7a3450"/>
+    <path d="M-60 0 v8 M60 0 v8" stroke="#3d3550" stroke-width="6" stroke-linecap="round"/>
+    ${snowCap(-64, 64, -78, 6)}
+    <use href="#frieda" x="-40" y="-158" width="80" height="160" transform="translate(6 -8) scale(.95)"/>
+    <g class="zzz" font-weight="700" fill="#f4f1ff"><text x="30" y="-150" font-size="20">z</text><text x="44" y="-170" font-size="15">z</text><text x="54" y="-186" font-size="11">z</text></g></g>`)}
+  ${hs('mondkissen', `<g transform="translate(${x + 444} ${G - 50}) rotate(-14)"><rect x="-18" y="-16" width="36" height="30" rx="4" fill="#3d4f8f"/>
+    <rect x="-3" y="-16" width="6" height="30" fill="#f3c95b"/><path d="M4 -10 a9 9 0 1 0 8 10 a7 7 0 1 1 -8 -10z" fill="#f7d23c"/></g>`)}`;
 }
 
 export function kirche(x) {
@@ -121,7 +147,8 @@ export function kirche(x) {
   <path d="M${tx + tw / 2} ${ty + 70} v-24 M${tx + tw / 2} ${ty + 70} l16 8" stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"/>
   <path d="M${tx + 22} ${ty + 230} V${ty + 160} a38 38 0 0 1 76 0 V${ty + 230}z" fill="#3d3550"/>
   <g class="bell" style="transform-origin:${tx + tw / 2}px ${ty + 150}px"><path d="M${tx + 60} ${ty + 150} c-20 0 -24 22 -24 40 l-8 14 h64 l-8 -14 c0 -18 -4 -40 -24 -40z" fill="#f3c95b"/><circle cx="${tx + 60}" cy="${ty + 212}" r="7" fill="#c9a227"/></g>
-  <rect x="${tx + 36}" y="${G - 110}" width="48" height="110" rx="20" fill="#7a4a2f"/>
+  ${hs('turmtuer', `<rect x="${tx + 36}" y="${G - 110}" width="48" height="110" rx="20" fill="#7a4a2f"/><circle cx="${tx + 74}" cy="${G - 52}" r="4" fill="#f3c95b"/>
+    <rect x="${tx + 44}" y="${G - 86}" width="32" height="22" rx="3" fill="#fffbe6" transform="rotate(-6 ${tx + 60} ${G - 75})"/>`)}
   <g transform="rotate(7 ${tx + tw / 2} ${ty})">
     <path d="M${tx - 14} ${ty + 6} L${tx + tw / 2} ${ty - 200} L${tx + tw + 14} ${ty + 6}z" fill="#3d4f8f" stroke="#3d4f8f" stroke-width="10" stroke-linejoin="round"/>
     <path d="M${tx + 70} ${ty - 120} l22 30 -30 6z" fill="#2b2b3a"/>
@@ -131,6 +158,8 @@ export function kirche(x) {
   <path d="M${tx + tw - 10} ${ty + 30} l30 10 -10 30 -26 -8z" fill="#5fb3a1" opacity=".9"/>
   <path d="M${tx + tw + 4} ${ty + 34} l6 30" stroke="#2b2b3a" stroke-width="2"/>
   ${pine(x + 530, G - 4, 1.2)}${pine(x + 590, G + 6, .8, '#2a5f50')}
+  ${elfHs('elf_klingel', x + 180, x + 80, x + 300, 'elf-klingel', 24)}
+  ${hs('kloeppel', '<use href="#kloeppel" x="-40" y="-175" width="80" height="175"/>', x + 500, G + 10)}
   ${sign(x + 200, G + 70, 'Glockenturm')}`;
 }
 

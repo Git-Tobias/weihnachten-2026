@@ -308,7 +308,7 @@ export const dialogs = {
     { who: 'henk', text: 'Klick! Ha, ich wusste, dass mein System funktioniert. Irgendwann.' },
     { who: 'henk', text: 'Gipfelsturm steht drauf? Passt. Wer im Kastenwagen reist, will auf jeden Berg. Im Frühling fahren wir wieder los: wandern, radeln, Wind.' },
     { who: 'pixel', text: 'Lagebericht: Kapitel Markus abgeschlossen. Drei von drei Geschenken gefunden. Der Krisenstab ist beeindruckt. Und ein bisschen neidisch.' },
-    { who: 'pixel', text: 'Der Krisenstab sortiert gerade die Hinweise für Bettina. Gönnt euch so lange einen Glühwein am Marktplatz.' },
+    { who: 'pixel', text: 'Der Krisenstab sortiert gerade die Hinweise für Bettina. Elf Funke am Marktplatz hat schon Neuigkeiten. Er platzt fast.', do: ['flag:funkeRuft'] },
   ],
   henk_done: [
     { who: 'henk', text: 'Ich bleibe noch ein paar Tage. Der Platz ist schön, der Wind ist gut, und keiner fragt nach Zetteln.' },

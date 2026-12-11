@@ -62,4 +62,23 @@ export const nebenfiguren = {
       'Ich habe den Absturz gesehen. Schlitten von links, Kirchturm von rechts. Das hätte man kommen sehen können. Hab ich auch. Huhu.',
     ],
   },
+  // Kapitel 2
+  elf_klingel: {
+    name: 'Elf Klingel', portrait: 'p-klingel', label: 'Elf Klingel (Glöckner-Azubi)',
+    sprueche: [
+      ['Hallo!', 'WAS? Ich hab Ohrenschützer auf. Wegen der Glocke. Ich höre seit drei Jahren nichts. Herrlich ruhig.'],
+      'Ihr wollt zum Küster? Zum KÜSSEN? Nein danke, ich bin im Dienst.',
+      'Ich habe gestern die Glocke geputzt. Von innen. Ich weiß jetzt, wie sich eine Erbse in einer Rassel fühlt.',
+      ['Wie spät ist es?', 'Ach, egal. Wenn die Glocke läutet, merke ich es an den Zähnen.'],
+    ],
+  },
+  elf_streusel: {
+    name: 'Elf Streusel', portrait: 'p-streusel', label: 'Elf Streusel (wartet)',
+    sprueche: [
+      'Ich habe Wartemarke 347. Aufgerufen wird gerade die 12. Ich habe Zeit. Ich bin ein Elf, ich werde 400.',
+      'Ich stehe hier gar nicht für Plätzchen an. Ich mag einfach Schlangen. Man lernt Leute kennen.',
+      ['Vor mir stand vorhin ein Schneemann.', 'Er ist dann gegangen. Also, eher geschmolzen. Neben dem Ofen.'],
+      'Der Krisenstab sagt: Plätzchen sind systemrelevant. Ich sage: Krümel auch. Aber auf mich hört ja keiner.',
+    ],
+  },
 };

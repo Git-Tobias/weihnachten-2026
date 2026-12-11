@@ -37,6 +37,13 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Smoke-Test: `waitForFunction(...).jsonValue()` lieferte `true` statt des Spiel-Ergebnisses** → liefert den Wert der Prüf-Funktion → Ergebnis danach mit `page.evaluate(() => window.__mg)` lesen.
 - **Minispiele lagen unter dem Titelbild** → Titel-Overlay liegt höher → im Smoke-Test `#title` vorher entfernen.
 
+## Etappe 3: Kapitel 2 (11.12.)
+- **„!“ über Funke fehlte nach Kapitel 1** → `attention: '!flag:metFunke'` war nach dem ersten Gespräch für immer aus → Flag `funkeRuft`: wird im Intro und am Kapitelende gesetzt, Funkes Dialog nimmt es wieder weg (`unflag:funkeRuft`). Merke: Jede Figur, die mehrfach neue Aufträge hat, braucht so ein Ruf-Flag.
+- **Flag `liedOk` ungenutzt** → Kasimir hat jetzt nach dem Lied-Rätsel einen eigenen Dialog (`kasimir_happy`).
+- **„!“ von Hanne überdeckte das Bäckerei-Schild** → Markierung sitzt 34 px über der Figur → Figur vor die Tür gestellt, Schild etwas nach links. Merke: Figuren nicht direkt unter Schildern platzieren, Screenshot in 1440×900 prüfen.
+- **Minispiel-Töne gingen in der Musik unter** → `duck(true/false)` in `audio.js` stellt die Musik leiser, solange Gitarre oder Summen laufen.
+- **Ganzen Story-Ablauf testen**: Ein Playwright-Skript kann mit einem gespeicherten Spielstand (`localStorage frostwinkel.save.v1`) direkt in ein Kapitel springen, Figuren per `import('./js/engine.js').then(m => m.interact(id))` ansprechen, Antworten per Text wählen und Minispiele lösen. So lief Kapitel 2 komplett durch (beide Auflösungen, keine Konsolenfehler).
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs` und `node tools/smoke.mjs --shots`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

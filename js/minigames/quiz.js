@@ -3,6 +3,8 @@
 import { el, wait } from '../ui.js';
 import { emit } from '../state.js';
 import { frame, hints, normalize, shake } from './shared.js';
+import { staffSvg } from '../art/noten.js';
+import { playNotes, duck } from '../audio.js';
 
 export function start(host, p) {
   return new Promise((resolve) => {
@@ -11,6 +13,21 @@ export function start(host, p) {
     intro.textContent = p.intro || '';
     body.append(intro);
     if (p.show) { const s = el('<div class="mg-show"></div>'); s.textContent = p.show; body.append(s); }
+    // Noten-Rätsel: Notenzeile anzeigen (staff) · Lied-Rätsel: Melodie abspielen (melody: 'C5:1 D5:1 …')
+    if (p.staff) body.append(el(`<div class="mg-staff">${staffSvg(p.staff)}</div>`));
+    const tune = p.melody || (p.staff && p.staffPlay ? p.staff.map((n) => `${n}:1`).join(' ') : null);
+    if (tune) {
+      const b = el(`<button class="btn btn-ghost mg-play">▶ ${p.playLabel || 'Anhören'}</button>`);
+      let busy = false;
+      b.onclick = () => {
+        if (busy) return;
+        busy = true; duck(true);
+        const sec = playNotes(tune, { bpm: p.bpm || 90, kind: p.sound || 'hum' });
+        setTimeout(() => { busy = false; duck(false); }, sec * 1000 + 600);
+      };
+      body.append(b);
+      if (p.melody) setTimeout(() => b.click(), 600);
+    }
     const feedback = el('<p class="mg-feedback"></p>');
 
     const win = async () => {

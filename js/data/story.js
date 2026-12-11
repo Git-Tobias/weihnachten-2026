@@ -16,6 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import * as k1 from './kapitel1.js';
+import * as k2 from './kapitel2.js';
 import { nebenfiguren } from './nebenfiguren.js';
 
 // Nebenfiguren → Hotspots mit wechselnden Sprüchen (cycle) + je ein Dialog pro Spruch
@@ -42,6 +43,7 @@ export const chapters = [
 // Einträge fürs Notizbuch (Kapitel-Dateien hängen ihre unten an)
 export const notes = {
   ...k1.notes,
+  ...k2.notes,
   absturz: {
     title: 'Notlandung über Frostwinkel',
     text: 'Der Weihnachtsmann ist mit dem Schlitten abgestürzt. Die Elfen haben fast alle Geschenke eingesammelt – nur die 9 für Markus, Bettina und Steffen fehlen. Dorfbewohner haben sie mitgenommen.',
@@ -67,6 +69,7 @@ export const ticker = [
   'Dorfkino zeigt heute: nichts (Projektor verschwunden)',
   'Wetter: Schnee, Schnee, gelegentlich Schnee',
   ...k1.ticker,
+  ...k2.ticker,
 ];
 
 // Klickbare Figuren und Objekte in der Welt.
@@ -90,12 +93,16 @@ export const hotspots = {
   ortsschild: { label: 'Ortsschild', talk: [{ dialog: 'ortsschild' }] },
   funke: {
     label: 'Elf Funke',
-    attention: '!flag:metFunke',
+    attention: 'flag:funkeRuft',   // gesetzt, wenn Funke Neuigkeiten hat (Intro, Kapitelende)
     talk: [
       { if: '!flag:metFunke', dialog: 'funke_first' },
       { if: '!gift:m1', dialog: 'funke_k1_rathaus' },
       { if: '!gift:m2', dialog: 'funke_k1_werkstatt' },
       { if: '!gift:m3', dialog: 'funke_k1_camping' },
+      { if: '!unlocked:kirche', dialog: 'funke_k2_start' },
+      { if: '!gift:b1', dialog: 'funke_k2_turm' },
+      { if: '!gift:b2', dialog: 'funke_k2_baeckerei' },
+      { if: '!gift:b3', dialog: 'funke_k2_frieda' },
       { dialog: 'funke_idle' },
     ],
   },
@@ -104,9 +111,10 @@ export const hotspots = {
   kasimir: {
     label: 'Rentier Kasimir',
     attention: ['flag:metHenk', '!note:zettel4'],
-    talk: [{ if: ['flag:metHenk', '!note:zettel4'], dialog: 'kasimir_zettel' }, { dialog: 'kasimir' }],
+    talk: [{ if: ['flag:metHenk', '!note:zettel4'], dialog: 'kasimir_zettel' }, { if: 'flag:liedOk', dialog: 'kasimir_happy' }, { dialog: 'kasimir' }],
   },
   ...k1.hotspots,
+  ...k2.hotspots,
   ...nfHotspots,
 };
 
@@ -117,12 +125,14 @@ export const hotspots = {
 // Minispiel: m2: { gift: 'm2', game: 'schlittenkurs', opts: { speed: 1 }, after: 'm2_after' },
 // Jede Station ist mit dem Test-Modul vorbelegt, damit die Spielleiter-Seite den Ablauf testen kann.
 export const stations = {
-  ...Object.fromEntries(['b1', 'b2', 'b3', 's1', 's2', 's3'].map((id) => [id, { gift: id, game: 'test', opts: {} }])),
+  ...Object.fromEntries(['s1', 's2', 's3'].map((id) => [id, { gift: id, game: 'test', opts: {} }])),
   ...k1.stations,
+  ...k2.stations,
 };
 
 export const dialogs = {
   ...k1.dialogs,
+  ...k2.dialogs,
   ...nfDialogs,
   intro: [
     { who: 'santa', text: 'Hohoho … ho … autsch. Wer hat denn da einen Kirchturm mitten in meine Flugroute gestellt?' },
@@ -141,7 +151,7 @@ export const dialogs = {
     { who: 'pixel', text: 'Steht so in der Dienstvorschrift. Seite 4, direkt unter dem Absatz über Plätzchen.', do: ['note:absturz', 'note:regel'] },
     { who: 'santa', text: 'Und sobald alle neun gefunden sind, flicken wir den Schlitten und ich fliege weiter. Hoffentlich ohne Kirchturm.' },
     { who: 'pixel', text: 'Ich habe euch ein Notizbuch angelegt, oben rechts. Die Geschenke-Tafel daneben zeigt, was noch fehlt. Geht am besten zuerst zum Marktplatz. Dort sitzt unser Krisenstab.',
-      do: ['flag:introDone', 'unlock:markt'] },
+      do: ['flag:introDone', 'unlock:markt', 'flag:funkeRuft'] },
   ],
   santa_idle: [
     { who: 'santa', text: 'Ich ruh mich hier nur kurz aus. Der Schnee ist erstaunlich bequem, wenn man einmal drinliegt.' },
@@ -165,13 +175,16 @@ export const dialogs = {
       ] },
     { label: 'krisenstab', who: 'funke', text: 'Ein Zelt, ein Megafon und sehr viele Klebezettel. Hauptsächlich die Klebezettel.' },
     { label: 'rathaus', who: 'funke', text: 'Gute Nachricht: Die Kollegen haben den Weg zum Rathaus gerade freigeräumt. Bis auf 14 Warnbaken. Die bleiben. Aus Tradition.',
-      do: ['flag:metFunke', 'note:krisenstab', 'chapter:1', 'unlock:rathaus'] },
+      do: ['flag:metFunke', 'unflag:funkeRuft', 'note:krisenstab', 'chapter:1', 'unlock:rathaus'] },
   ],
   funke_idle: [
     { who: 'funke', text: 'Lage stabil! Der Krisenstab hat soeben beschlossen: Glühwein ist ab sofort systemrelevant.' },
   ],
   baum: [
     { who: 'info', text: 'Der Dorfbaum. Drei Lichter flackern, eins brummt verdächtig. Jemand hat einen Zettel drangeklebt: „Nicht anfassen. Krisenstab.“' },
+  ],
+  kasimir_happy: [
+    { who: 'info', text: 'Kasimir summt zufrieden vor sich hin. Seit ihr sein Lied erraten habt, hat er euch ins Herz geschlossen. Er bietet euch einen angekauten Strohhalm an.' },
   ],
   kasimir: [
     { who: 'info', text: 'Rentier Kasimir kaut gelangweilt auf einem Strohhalm. Es sieht nicht so aus, als wolle es heute noch irgendwohin fliegen.' },

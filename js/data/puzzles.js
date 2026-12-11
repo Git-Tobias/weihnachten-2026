@@ -67,6 +67,43 @@ export const puzzles = {
     solution: 'Rudolph, the Red-Nosed Reindeer (Rudolph, das kleine Rentier)',
   },
 
+  // ── Kapitel 2 (Bettina) ──
+  turm_losung: {
+    title: 'Klöppels Losungswort', type: 'answer', who: 'kloeppel', staff: ['G4', 'A4', 'Bb4', 'E5'], staffPlay: true, sound: 'bell', bpm: 70,
+    intro: 'Das Losungswort für die Turmtür, in Noten aufgeschrieben. Jede Note ist ein Buchstabe. Achtung: Klöppel schreibt die Noten so, wie man sie in Deutschland nennt.',
+    answers: ['gabe'],
+    hints: ['Im Violinschlüssel liegt auf der zweiten Linie von unten das G. Von dort zählt ihr weiter: Zwischenraum, Linie, Zwischenraum …',
+      'Die erste Note ist G, die zweite A. Vor der dritten steht ein ♭: Aus dem H wird in Deutschland dann ein B.',
+      'G, A, B, … Das Wort bedeutet so viel wie Geschenk.'],
+    solution: 'GABE (G – A – B – E)',
+  },
+  frieda_lied: {
+    title: 'Friedas Schlaflied', type: 'choice', who: 'frieda', playLabel: 'Nochmal hinhören', bpm: 84,
+    intro: 'Frieda summt im Schlaf. Welches Lied ist das? Wer es erkennt und mitsummt, weckt sie sanft.',
+    melody: 'C5:2 B4:1.5 A4:.5 G4:3 F4:1 E4:2 D4:2 C4:3 G4:1 A4:3 A4:1 B4:3 B4:1 C5:4',
+    options: ['Freue dich, Welt', 'Tochter Zion, freue dich', 'Freu dich, Erd und Sternenzelt', 'O du fröhliche'],
+    correct: 0,
+    hints: ['Die Melodie läuft am Anfang einfach die Tonleiter hinunter, Ton für Ton.',
+      'Auf Englisch ist es eins der bekanntesten Weihnachtslieder: „Joy to the …“',
+      'Die ganze Welt soll sich freuen. Es läuft auch ab und zu in der Musik von Frostwinkel.'],
+    solution: '„Freue dich, Welt“ (Joy to the World)',
+  },
+  frieda_folge: {
+    title: 'Die Bergwacht von Frostwinkel, Folge 312', type: 'choice', who: 'frieda',
+    intro: 'Auf der Berghütte ist der Christstollen verschwunden. Personen: Hüttenwirt Hubert, Skilehrerin Sabine, Förster Fritz, Bergführerin Bea und Bruno, der Hütten-Bernhardiner. Frieda weiß noch:\n'
+      + '1. Der Stollen verschwand, als die Kuckucksuhr neunmal schlug.\n'
+      + '2. Um neun stand Hubert am Herd und hat Kaiserschmarrn gewendet. Man hörte die Pfanne die ganze Zeit.\n'
+      + '3. Um neun war entweder Sabine oder Fritz auf der Nachtpiste. Die andere Person war in der Hütte.\n'
+      + '4. Wer von den beiden in der Hütte war, saß den ganzen Abend mit Bea am Kamin. Die zwei haben sich keine Sekunde aus den Augen gelassen.\n'
+      + 'Wer hat den Stollen stibitzt?',
+    options: ['Hüttenwirt Hubert', 'Skilehrerin Sabine', 'Förster Fritz', 'Bergführerin Bea', 'Bernhardiner Bruno'],
+    correct: 4,
+    hints: ['Geht jede Figur durch: Wo war sie, als die Uhr neunmal schlug?',
+      'Hubert stand am Herd. Von Sabine und Fritz war einer auf der Piste, der andere saß mit Bea am Kamin. Beide am Kamin passen gegenseitig aufeinander auf.',
+      'Alle vier Menschen haben ein Alibi. Wer bleibt übrig?'],
+    solution: 'Bruno, der Hütten-Bernhardiner. Alle Menschen hatten ein Alibi.',
+  },
+
   // ── Vorlagen (noch nicht in der Story) ──
   beispiel_anagramm: {
     title: 'Beispiel: Buchstabensalat', type: 'answer', who: 'pixel',

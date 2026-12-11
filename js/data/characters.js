@@ -25,6 +25,13 @@ export const characters = {
     about: 'Tüftlerwerkstatt. Latzhose, Schutzbrille, Schraubenschlüssel. Baut Notstrom-Rolle mit App „MyWusch“, Bestzeit-Halterin.' },
   henk: { name: 'Camper Henk', portrait: 'p-henk', sprite: 'henk',
     about: 'Campingplatz. Holländer mit oranjer Mütze, Ex-Windsurfer (Zandvoort). Früher Wohnwagen, jetzt Kastenwagen.' },
+  // Kapitel 2 (Bettina)
+  kloeppel: { name: 'Küster Klöppel', portrait: 'p-kloeppel', sprite: 'kloeppel',
+    about: 'Glockenturm. Schiebermütze, buschige weiße Augenbrauen, roter Schal, Schlüsselbund. Kann nur Blockflöte, die Glocke findet das beleidigend.' },
+  hanne: { name: 'Bäckerin Hanne', portrait: 'p-hanne', sprite: 'hanne',
+    about: 'Bäckerei Zuckerguss. Bäckermütze, Mehl auf der Wange, rosa Schürze. Backt für das ganze Dorf, Geheimzutat: Zeit.' },
+  frieda: { name: 'Frieda Federbett', portrait: 'p-frieda', sprite: 'frieda',
+    about: 'Nachbarin der Bäckerei. Lockenwickler, Wolldecke, Couch im Schnee vor dem Fernseher. Schläft bei jeder Folge ein.' },
   info: { name: '', portrait: null, about: 'Erzähler / Beschreibung von Objekten.' },
   // Nebenfiguren (nebenfiguren.js) werden automatisch ergänzt
   ...Object.fromEntries(Object.entries(nebenfiguren).map(([id, n]) => [id, { name: n.name, portrait: n.portrait, about: 'Nebenfigur' }])),

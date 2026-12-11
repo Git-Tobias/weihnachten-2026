@@ -20,6 +20,11 @@ Nach jeder Änderung: **`node tools/check.mjs`** (Pflicht, ohne Browser, ~2 s). 
 | Kapitel | `js/data/kapitel1.js` (Vorlage) | eigene Datei mit `notes`, `hotspots`, `dialogs`, `stations`, `ticker`; in `story.js` einbinden |
 | Nebenfigur (nur Quatsch) | `js/data/nebenfiguren.js` + Platz in `js/art/` | Sprüche wechseln bei jedem Klick |
 | Zahlenschloss | `js/data/puzzles.js` mit `game: 'zahlenschloss'` | Code, Zettel (aus dem Notizbuch), 3 Tipps |
+| Noten-Rätsel | Rätsel mit `staff: ['G4', 'A4', 'Bb4']` (+ `staffPlay: true`) | zeigt eine Notenzeile, optional zum Anhören |
+| Lied erkennen | Rätsel mit `melody: 'C5:2 B4:1.5 …'` | spielt die Melodie (gesummt) beim Start + Knopf „Nochmal“ |
+| Glocken-Simon | Station mit `game: 'gitarre'`, `opts: { target, first }` | Akkordfolge nachspielen |
+| Wechselgeld | Station mit `game: 'wechselgeld'`, `opts: { items, customers }` | Preise in Cent, Kundschaft mit Porträt |
+| Memory | Station mit `game: 'memory'`, `opts: { shapes }` | Paare aus Symbolen von `js/art/symbols.js` |
 
 ## Kapitel
 **Regel für jedes Kapitel:** neben den 3 Geschenk-Stationen **2–3 Zwischen-Rätsel**, die nur weiterhelfen
@@ -29,14 +34,19 @@ nur die Aktionen in `done` und den Dialog `after`. Beispiel aus Kapitel 1:
 Gestartet wird wie jede Station mit der Aktion `station:k1_eis`. Antwort-Optionen im Dialog können mit
 `if` ein- und ausgeblendet werden (z. B. `{ text: 'Ab in den Serverraum!', if: 'flag:serverTuer', do: ['station:m1'] }`).
 
-Jedes Kapitel hat eine eigene Datei, z. B. `js/data/kapitel2.js`, aufgebaut wie `kapitel1.js`. In `story.js` oben
-`import * as k2 from './kapitel2.js';` ergänzen und bei `notes`, `ticker`, `hotspots`, `stations`, `dialogs` jeweils
-`...k2.notes` usw. einfügen. Stationen aus der Kapitel-Datei überschreiben die Test-Platzhalter.
+Jedes Kapitel hat eine eigene Datei (`kapitel1.js`, `kapitel2.js`, nächste: `kapitel3.js`), alle gleich aufgebaut. In `story.js` oben
+`import * as k3 from './kapitel3.js';` ergänzen und bei `notes`, `ticker`, `hotspots`, `stations`, `dialogs` jeweils
+`...k3.notes` usw. einfügen. Stationen aus der Kapitel-Datei überschreiben die Test-Platzhalter.
 
 Nützlich in Hotspots:
 - `show: '!note:zettel1'` – Objekt ist nur sichtbar, solange die Bedingung stimmt (z. B. Zettel verschwindet nach dem Einsammeln)
 - `attention: ['flag:metHenk', '!gift:m3']` – Listen = alle Bedingungen müssen stimmen
 - `cycle: ['d1', 'd2']` – jeder Klick spielt den nächsten Dialog (macht `nebenfiguren.js` automatisch)
+
+**Kapitelwechsel:** Die letzte Station setzt `chapter:n`, ihr `after`-Dialog setzt `flag:funkeRuft` („!“ über Funke).
+Funkes `talk`-Liste in `story.js` bekommt einen Eintrag für den Kapitelstart, dessen Dialog `unflag:funkeRuft` und `unlock:ort` ausführt.
+
+**Töne in Minispielen:** `import { pluck, strum, bell, playNotes, duck } from '../audio.js'` – `duck(true)` macht die Musik leiser, `duck(false)` am Ende nicht vergessen.
 
 ## Nebenfigur
 In `nebenfiguren.js`: `wim: { name: 'Elf Wim', portrait: 'p-wim', label: 'Elf Wim', sprueche: ['Satz 1', ['Satz 2a', 'Satz 2b']] }`.

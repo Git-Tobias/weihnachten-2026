@@ -82,3 +82,60 @@ export const sfx = {
 };
 
 on('sfx', (name) => sfx[name]?.());
+
+// ── Instrumente für Minispiele (Gitarre, Summen, Glocken) ──
+const mtof = (m) => 440 * 2 ** ((m - 69) / 12);
+const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11, H: 11 };
+/** 'Bb4' / 'F#3' / 'E5' → MIDI-Nummer */
+export function midi(name) {
+  const m = String(name).match(/^([A-H])([#b]?)(-?\d)$/);
+  return m ? 12 * (+m[3] + 1) + NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) : null;
+}
+
+/** Gezupfte Saite (Karplus-Strong). m = MIDI-Nummer, delay in Sekunden. */
+export function pluck(m, { delay = 0, gain = 0.35, len = 1.6 } = {}) {
+  if (!ctx) return;
+  const f = mtof(m), sr = ctx.sampleRate, n = Math.floor(sr * len);
+  const buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+  const p = Math.max(2, Math.round(sr / f));
+  for (let i = 0; i < p; i++) d[i] = Math.random() * 2 - 1;
+  for (let i = p; i < n; i++) d[i] = 0.497 * (d[i - p] + d[i - p + 1]);
+  const s = ctx.createBufferSource(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass'; lp.frequency.value = 3200;
+  s.buffer = buf; g.gain.value = gain;
+  s.connect(lp); lp.connect(g); g.connect(sfxGain); s.start(ctx.currentTime + delay);
+}
+/** Akkord anschlagen: Liste von MIDI-Nummern, tief nach hoch */
+export const strum = (notes, delay = 0) => notes.forEach((m, i) => pluck(m, { delay: delay + i * 0.022, gain: 0.22 }));
+
+/** Kirchenglocke (für Simon) */
+export function bell(m, delay = 0) {
+  const f = mtof(m);
+  [[1, 0.2, 2.4], [2.0, 0.08, 1.6], [2.4, 0.05, 1.2], [3.0, 0.04, 0.9], [0.5, 0.06, 2.8]]
+    .forEach(([k, g, d]) => tone(f * k, d, { gain: g, delay }));
+}
+
+/** Melodie summen oder spielen: 'C5:1 D5:.5 …' (wie js/data/music.js). Liefert die Dauer in Sekunden. */
+export function playNotes(notes, { bpm = 90, kind = 'hum' } = {}) {
+  if (!ctx) return 0;
+  const beat = 60 / bpm;
+  let t = 0;
+  notes.split(/\s+/).filter((x) => x && x !== '|').forEach((tok) => {
+    const [n, dRaw] = tok.split(':');
+    const d = parseFloat(dRaw) * beat;
+    if (n !== 'R') {
+      const f = mtof(midi(n));
+      if (kind === 'hum') { tone(f, d * 1.05, { type: 'triangle', gain: 0.16, delay: t }); tone(f * 2, d, { gain: 0.03, delay: t }); }
+      else bell(midi(n), t);
+    }
+    t += d;
+  });
+  return t;
+}
+
+/** Musik leiser stellen, solange ein Minispiel selbst Töne macht */
+export function duck(on) {
+  if (on) start();
+  if (musicGain) musicGain.gain.setTargetAtTime(on ? 0.04 : 0.32, ctx.currentTime, 0.3);
+  player?.setFileVolume(on ? 0.05 : (settings.muted ? 0 : settings.volume * 0.5));
+}
