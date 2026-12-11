@@ -17,7 +17,9 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 ## Aufbau
 | Pfad | Inhalt |
 |---|---|
-| `js/data/story.js` | **Alle Texte**: Figuren, Kapitel, Orte, Notizbuch, Dialoge, Stationen, Lage-Ticker |
+| `js/data/story.js` | **Texte**: Kapitel, Notizbuch, Hotspots, Dialoge, Stationen, Lage-Ticker |
+| `js/data/characters.js`, `locations.js`, `puzzles.js`, `music.js` | Verzeichnisse für Figuren, Orte, Rätsel, Playlist |
+| `docs/` | `ERWEITERN.md` (Anleitung), `LERNLOG.md` (Fehler + Lösungen), `BACKLOG.md` (Ideen) |
 | `js/data/gifts.js` | **Geschenke**: Farbe pro Person, Symbol und Titel pro Geschenk |
 | `js/main.js` | Start, Titelbildschirm |
 | `js/state.js` | Spielstand (localStorage), Bedingungen und Aktionen |
@@ -28,11 +30,12 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 | `js/audio.js` | Musik und Soundeffekte (WebAudio) |
 | `js/admin.js` | Spielleiter-Seite (`?admin`) |
 | `js/scenes/intro.js` | Absturz-Intro |
-| `js/minigames/` | Ein Modul pro Rätsel/Minispiel (`start(host, opts) → true/false`) |
+| `js/minigames/` | Verzeichnis `index.js`, gemeinsame Bausteine `shared.js`, Rätsel-Modul `quiz.js` |
+| `js/selfcheck.js` | Selbsttest der Daten (Spielleitung) |
 | `js/art/` | SVG-Grafik der Orte, Hintergrund, Geschenk-Symbole |
 | `assets/svg/sprites.svg` | Figuren, Porträts, Icons |
 
 ## Lizenzen
 - Schrift „Fredoka“: SIL Open Font License 1.1
-- Musik: „O Tannenbaum“ (Volkslied, gemeinfrei), live per WebAudio erzeugt
+- Musik: gemeinfreie Weihnachtslieder (u. a. O Tannenbaum, Stille Nacht, Jingle Bells), live per WebAudio erzeugt
 - Alle Grafiken sind eigens für dieses Spiel gezeichnet.

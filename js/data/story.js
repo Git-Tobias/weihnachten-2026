@@ -1,5 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  STORY-DATEN – hier stehen alle Texte, Figuren, Orte, Hinweise und Dialoge.
+//  STORY-DATEN – Kapitel, Notizbuch, klickbare Figuren/Objekte, Dialoge und Stationen.
+//  Figuren: characters.js · Orte: locations.js · Rätsel: puzzles.js · Musik: music.js
 //  Tobi kann hier frei Texte ändern, ohne die Spiellogik anzufassen.
 //
 //  Dialog-Zeilen:
@@ -16,12 +17,9 @@
 
 export const villageName = 'Frostwinkel';
 
-export const characters = {
-  santa: { name: 'Weihnachtsmann', portrait: 'p-santa' },
-  pixel: { name: 'Oberelfin Pixel', portrait: 'p-pixel' },
-  funke: { name: 'Elf Funke', portrait: 'p-funke' },
-  info:  { name: '', portrait: null }, // Erzähler / Beschreibung ohne Porträt
-};
+// Figuren und Orte stehen in eigenen Verzeichnissen:
+export { characters } from './characters.js';
+export { locations } from './locations.js';
 
 export const chapters = [
   { id: 0, title: 'Prolog: Der Absturz',   status: 'Lage: unübersichtlich' },
@@ -31,19 +29,6 @@ export const chapters = [
   { id: 4, title: 'Finale: Abflug',        status: 'Lage: startklar' },
 ];
 
-// Orte von links nach rechts. Die Grafik dazu steht in js/art/locations.js
-export const locations = [
-  { id: 'absturz',   name: 'Absturzstelle' },
-  { id: 'markt',     name: 'Marktplatz' },
-  { id: 'baeckerei', name: 'Bäckerei Zuckerguss' },
-  { id: 'kirche',    name: 'Glockenturm' },
-  { id: 'rathaus',   name: 'Rathaus' },
-  { id: 'kino',      name: 'Lichtspiele' },
-  { id: 'werkstatt', name: 'Tüftlerwerkstatt' },
-  { id: 'teich',     name: 'Eislaufteich' },
-  { id: 'camping',   name: 'Campingplatz Tannenblick' },
-  { id: 'wald',      name: 'Waldrand' },
-];
 
 // Einträge fürs Notizbuch
 export const notes = {
@@ -103,7 +88,8 @@ export const hotspots = {
 // Stationen = ein Rätsel/Minispiel pro Geschenk (kommen in Etappe 2–4).
 //   game: Modulname in js/minigames/, gift: Geschenk-ID aus gifts.js,
 //   opts: Daten fürs Minispiel, done: Aktionen nach der Belohnung, after: Dialog danach
-// Beispiel: m1: { gift: 'm1', game: 'serverraum', opts: {}, done: ['unlock:werkstatt'], after: 'm1_after' },
+// Rätsel:    m1: { gift: 'm1', puzzle: 'server_passwort', before: 'm1_intro', done: ['unlock:werkstatt'], after: 'm1_after' },
+// Minispiel: m2: { gift: 'm2', game: 'schlittenkurs', opts: { speed: 1 }, after: 'm2_after' },
 // Jede Station ist mit dem Test-Modul vorbelegt, damit die Spielleiter-Seite den Ablauf testen kann.
 export const stations = Object.fromEntries(
   ['m1', 'm2', 'm3', 'b1', 'b2', 'b3', 's1', 's2', 's3'].map((id) => [id, { gift: id, game: 'test', opts: {} }]),

@@ -3,12 +3,14 @@ import { chapters, locations, stations } from './data/story.js';
 import { people, gifts } from './data/gifts.js';
 import { state, apply, save, reset, replaceState, emit } from './state.js';
 import { el, toast, ask, openModal, closeModal } from './ui.js';
-import { runStation, completeStation } from './engine.js';
+import { runStation, completeStation, runGame } from './engine.js';
+import { puzzles } from './data/puzzles.js';
+import { selfcheck } from './selfcheck.js';
 import { playIntro } from './scenes/intro.js';
 import { scrollToLoc } from './world.js';
 import * as dialog from './dialog.js';
 
-let panel;
+let panel, checkResult = null;
 
 export function init() {
   const btn = el('<button id="admin-btn" title="Spielleitung">🎅 Spielleitung</button>');
@@ -18,6 +20,8 @@ export function init() {
   document.body.append(panel);
   panel.addEventListener('click', onClick);
   panel.addEventListener('change', onChange);
+  const problems = selfcheck();
+  if (problems.length) console.warn('Frostwinkel-Selbsttest:', problems.map((p) => `${p.level}: ${p.m}`).join('\n'));
 }
 
 function show() { render(); panel.classList.remove('hidden'); openModal('admin'); }
@@ -40,6 +44,13 @@ function render() {
       ${locations.map((l) => `<button class="${state.unlocked.includes(l.id) ? 'on' : ''}" data-act="loc" data-v="${l.id}">${l.name}</button>`).join('')}
       <button data-act="unlock-all">Alle freischalten</button>
     </div></section>
+    <section><h3>Rätsel testen <small>(ohne Belohnung)</small></h3><div class="adm-row">
+      ${Object.entries(puzzles).map(([id, p]) => `<button data-act="puzzle" data-v="${id}">${p.title}</button>`).join('')}
+    </div></section>
+    <section><h3>Selbsttest <small>(prüft Story-Daten, Verzeichnisse, Grafik)</small></h3>
+      <div class="adm-row"><button data-act="check">Jetzt prüfen</button></div>
+      ${checkResult ? `<ul class="adm-check">${checkResult.length ? checkResult.map((r) => `<li class="${r.level === 'Fehler' ? 'bad' : ''}"><b>${r.level}:</b> ${r.m}</li>`).join('') : '<li class="ok">Alles in Ordnung ✓</li>'}</ul>` : ''}
+    </section>
     <section><h3>Sonstiges</h3><div class="adm-row">
       <button data-act="intro">Intro abspielen</button>
       <button data-act="intro-dialog">Intro-Dialog</button>
@@ -63,6 +74,8 @@ async function onClick(e) {
     case 'unlock-all': locations.forEach((l) => apply(`unlock:${l.id}`)); break;
     case 'station': hide(); if (stations[v]) await runStation(v); return;
     case 'reward': hide(); await completeStation(v); return;
+    case 'puzzle': hide(); await runGame('quiz', puzzles[v]); return;
+    case 'check': checkResult = selfcheck(); break;
     case 'intro': hide(); await playIntro(); return;
     case 'intro-dialog': hide(); scrollToLoc('absturz'); await dialog.play('intro'); return;
     case 'export':

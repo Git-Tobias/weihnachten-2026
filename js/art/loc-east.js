@@ -121,6 +121,6 @@ export function wald(x) {
     <path d="M-36 -64 q10 -14 20 0 q10 -16 22 0 q10 -12 22 0" fill="#c9a227"/>
     <rect x="-44" y="-22" width="8" height="22" fill="#6b4a36"/><rect x="36" y="-22" width="8" height="22" fill="#6b4a36"/>
   </g>
-  ${hs('kasimir', `<g class="breathe"><use href="#reindeer" x="-100" y="-200" width="200" height="200"/></g>`, x + 210, G + 14)}
+  ${hs('kasimir', `<g class="breathe"><use href="#reindeer" x="-100" y="-210" width="210" height="210"/></g>`, x + 210, G + 14)}
   ${sign(x + 300, G + 70, 'Waldrand')}`;
 }

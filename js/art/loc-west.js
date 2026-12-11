@@ -26,7 +26,7 @@ export function absturz(x) {
     <g transform="translate(${x + 520} ${G + 10}) rotate(12)"><rect x="-18" y="-22" width="36" height="24" rx="3" fill="#36a36a"/></g>
     <rect x="${x + 500}" y="${G - 40}" width="60" height="40" fill="transparent"/>`)}
   ${hs('santa', `<rect x="-46" y="-44" width="92" height="44" rx="6" fill="#a0663f"/><path d="M-46 -30 h92 M-46 -14 h92" stroke="#7a4a2f" stroke-width="3"/>
-     <use href="#santa-sit" x="-80" y="-234" width="160" height="190"/>`, x + 135, G + 4)}
+     <use href="#santa-sit" x="-80" y="-249" width="160" height="255"/>`, x + 135, G + 4)}
   ${hs('pixel', `<use href="#elf-pixel" x="-30" y="-110" width="60" height="110"/>`, x + 440, G + 8)}
   ${elf(x + 250, x + 180, x + 440, 'elf-box', 46)}
   ${hs('ortsschild', `

@@ -1,13 +1,11 @@
 // Die Dorfwelt: Aufbau, seitliches Scrollen (Ziehen, Pfeiltasten, Mausrad), Hotspots, Animationen.
 import { WORLD_W, WORLD_H, mountainsSvg, hillsSvg, groundBack, groundFront, skySvg } from './art/backdrop.js';
 import { GROUND, bake, tape, sign } from './art/helpers.js';
-import * as west from './art/loc-west.js';
-import * as east from './art/loc-east.js';
+import { locationArt as art } from './art/index.js';
 import { locations, hotspots } from './data/story.js';
 import { state, save, check, on, emit } from './state.js';
 import { $, anyModal, showTip, hideTip, toast } from './ui.js';
 
-const art = { ...west, ...east };
 export const LOC_W = WORLD_W / locations.length;
 
 let scale = 1, x = 0, target = 0, vel = 0, maxX = 0;
@@ -40,7 +38,7 @@ export function build() {
 
   let locs = '';
   locations.forEach((l, i) => {
-    locs += `<g class="loc" data-loc="${l.id}">${art[l.id] ? art[l.id](i * LOC_W) : ''}${veil(i, l)}</g>`;
+    locs += `<g class="loc" data-loc="${l.id}">${art[l.art || l.id] ? art[l.art || l.id](i * LOC_W) : ''}${veil(i, l)}</g>`;
   });
   layers.world.innerHTML = `<svg id="world-svg" viewBox="0 0 ${WORLD_W} ${WORLD_H}" width="${WORLD_W}" height="${WORLD_H}">
     <defs><linearGradient id="veilGrad" x1="0" y1="0" x2="0" y2="1">

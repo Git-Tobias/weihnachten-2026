@@ -1,5 +1,7 @@
 // Spielablauf: Klicks auf Figuren → Dialoge, Stationen (Rätsel/Minispiele) → Belohnung.
 import { hotspots, stations } from './data/story.js';
+import { puzzles } from './data/puzzles.js';
+import { load } from './minigames/index.js';
 import { check, apply, on, emit } from './state.js';
 import * as dialog from './dialog.js';
 import * as reward from './reward.js';
@@ -23,26 +25,34 @@ export async function interact(id) {
   try { await dialog.play(entry.dialog); } finally { busy = false; }
 }
 
-/**
- * Startet eine Station. Minispiel-Module liegen in js/minigames/<game>.js und exportieren:
- *   export async function start(host, opts) → true (geschafft) / false (abgebrochen)
- * host ist ein leeres Vollbild-Element, opts enthält station-spezifische Daten aus story.js.
- */
-export async function runStation(id) {
-  const st = stations[id];
-  if (!st) { console.warn('Station fehlt', id); return; }
+/** Spielt ein Minispiel/Rätsel im Vollbild-Overlay. Liefert true (geschafft) oder false. */
+export async function runGame(game, opts = {}) {
   const host = el('<div class="overlay minigame"><div class="mg-host"></div></div>');
   document.body.append(host);
   openModal('minigame');
   let ok = false;
   try {
-    const mod = await import(`./minigames/${st.game}.js`);
-    ok = await mod.start(host.querySelector('.mg-host'), { ...st.opts, station: id });
+    const mod = await load(game);
+    ok = await mod.start(host.querySelector('.mg-host'), opts);
   } catch (err) {
     console.error(err);
   }
   host.remove();
   closeModal('minigame');
+  return ok;
+}
+
+/**
+ * Startet eine Station aus story.js. Entweder { puzzle: 'id' } (Rätsel aus puzzles.js)
+ * oder { game: 'modul', opts: {...} } (Minispiel aus js/minigames/index.js).
+ */
+export async function runStation(id) {
+  const st = stations[id];
+  if (!st) { console.warn('Station fehlt', id); return; }
+  if (st.before) await dialog.play(st.before);
+  const ok = st.puzzle
+    ? await runGame('quiz', puzzles[st.puzzle])
+    : await runGame(st.game, { ...st.opts, station: id });
   if (ok) await completeStation(id);
 }
 

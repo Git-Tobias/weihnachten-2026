@@ -22,6 +22,7 @@ export function init({ onMenu }) {
       <div class="vol">
         <button id="btn-mute" class="hud-btn" title="Ton an/aus (M)">${icon('vol', 'on')}${icon('mute', 'off')}</button>
         <input id="vol-range" type="range" min="0" max="100" aria-label="Lautstärke">
+        <button id="btn-next" class="next-song" title="Nächstes Lied">♪ <span class="now">Musik</span> ⏭</button>
       </div>
       <button id="btn-menu" class="hud-btn" title="Menü">${icon('menu')}</button>
     </div></header>`);
@@ -45,6 +46,8 @@ export function init({ onMenu }) {
   };
   range.addEventListener('input', () => { audio.setVolume(range.value / 100); syncVol(); });
   muteBtn.onclick = () => { audio.toggleMute(); syncVol(); };
+  hud.querySelector('#btn-next').onclick = () => { audio.start(); audio.nextSong(); };
+  on('song', (title) => { hud.querySelector('.now').textContent = title; });
   syncVol();
 
   window.addEventListener('keydown', (e) => {

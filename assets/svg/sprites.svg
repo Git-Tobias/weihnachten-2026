@@ -1,115 +1,140 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <!-- ═══ Köpfe (werden in Welt-Figuren und Porträts wiederverwendet) ═══ -->
+
+  <!-- Weihnachtsmann-Kopf, Gesichtsmitte bei 0,0 -->
+  <symbol id="santa-head" viewBox="-50 -66 100 130" overflow="visible">
+    <path d="M-31 -20 C-38 6 -34 32 -18 48 Q0 62 18 48 C34 32 38 6 31 -20 Z" fill="#fff"/>
+    <g fill="#fff"><circle cx="-30" cy="14" r="9"/><circle cx="30" cy="14" r="9"/><circle cx="-24" cy="34" r="10"/><circle cx="24" cy="34" r="10"/><circle cx="-10" cy="48" r="10"/><circle cx="10" cy="48" r="10"/><circle cx="0" cy="54" r="9"/></g>
+    <ellipse cx="0" cy="-3" rx="22" ry="23" fill="#f6c9a8"/>
+    <circle cx="-13" cy="4" r="5" fill="#f08a8a" opacity=".5"/><circle cx="13" cy="4" r="5" fill="#f08a8a" opacity=".5"/>
+    <path d="M-23 2 Q-12 12 0 10 Q12 12 23 2 C27 20 20 38 0 44 C-20 38 -27 20 -23 2Z" fill="#fff"/>
+    <ellipse cx="0" cy="18" rx="4.5" ry="3.2" fill="#b23a3a"/>
+    <path d="M0 8 C-5 2 -15 1 -21 10 C-14 7 -8 13 0 12 C8 13 14 7 21 10 C15 1 5 2 0 8Z" fill="#eeeef6"/>
+    <circle cx="0" cy="4" r="6" fill="#ef8a7a"/><circle cx="-2" cy="2" r="2" fill="#fff" opacity=".6"/>
+    <circle cx="-9" cy="-6" r="3.2" fill="#2b2b3a"/><circle cx="9" cy="-6" r="3.2" fill="#2b2b3a"/>
+    <circle cx="-8" cy="-7" r="1.1" fill="#fff"/><circle cx="10" cy="-7" r="1.1" fill="#fff"/>
+    <path d="M-16 -13 q6 -5 12 -1 M4 -14 q6 -4 12 1" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M-28 -26 C-26 -56 0 -66 18 -58 C34 -51 42 -38 45 -24 L28 -26 Z" fill="#d23c3c"/>
+    <rect x="-33" y="-31" width="66" height="15" rx="7.5" fill="#fff"/>
+    <circle cx="46" cy="-22" r="8" fill="#fff"/>
+    <g transform="translate(-17 -12) rotate(30)"><rect x="-7" y="-2.2" width="14" height="4.4" rx="1.5" fill="#f2c79a"/></g>
+    <g transform="translate(-17 -12) rotate(-35)"><rect x="-7" y="-2.2" width="14" height="4.4" rx="1.5" fill="#f2c79a"/></g>
+  </symbol>
+
+  <!-- Elfen-Kopf, Mitte bei 0,0. Farben über CSS-Variablen: --hat, --band, --pom -->
+  <symbol id="elf-head" viewBox="-30 -40 60 60" overflow="visible">
+    <path d="M-10 -5 L-29 -11 Q-22 2 -11 7 Z" fill="#f2b892"/><path d="M-13 -3 L-24 -7 Q-19 0 -13 3Z" fill="#f0a08a"/>
+    <path d="M10 -5 L29 -11 Q22 2 11 7 Z" fill="#f2b892"/><path d="M13 -3 L24 -7 Q19 0 13 3Z" fill="#f0a08a"/>
+    <circle cx="0" cy="0" r="14" fill="#f6c9a8"/>
+    <circle cx="-5" cy="-1" r="2.2" fill="#2b2b3a"/><circle cx="5" cy="-1" r="2.2" fill="#2b2b3a"/>
+    <circle cx="-4.4" cy="-1.7" r=".8" fill="#fff"/><circle cx="5.6" cy="-1.7" r=".8" fill="#fff"/>
+    <circle cx="-9" cy="4" r="3" fill="#f08a8a" opacity=".6"/><circle cx="9" cy="4" r="3" fill="#f08a8a" opacity=".6"/>
+    <circle cx="0" cy="3" r="2" fill="#efa58a"/>
+    <path d="M-4 7 q4 3 8 0" stroke="#2b2b3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M-14 -8 Q-11 -30 6 -34 Q19 -32 23 -19 Q15 -22 11 -16 L14 -8Z" style="fill:var(--hat,#d94b3d)"/>
+    <rect x="-16" y="-13" width="32" height="7" rx="3.5" style="fill:var(--band,#fff)"/>
+    <circle cx="23" cy="-18" r="5" style="fill:var(--pom,#fff)"/>
+  </symbol>
+
   <!-- ═══ Figuren für die Welt (Ursprung = Füße bei 0,0) ═══ -->
 
   <!-- Elf -->
   <symbol id="elf" viewBox="-30 -110 60 110" overflow="visible">
     <ellipse cx="0" cy="-2" rx="20" ry="4" fill="#000" opacity=".15"/>
-    <rect x="-11" y="-28" width="9" height="24" rx="4" fill="#d94b3d"/>
-    <rect x="2" y="-28" width="9" height="24" rx="4" fill="#d94b3d"/>
-    <rect x="-11" y="-20" width="9" height="4" fill="#fff"/><rect x="2" y="-20" width="9" height="4" fill="#fff"/>
-    <path d="M-12 -6 h10 v4 h-14 q-4 0 -4 -4 q0 -4 3 -3z" fill="#6b3f2a"/>
-    <path d="M12 -6 h-10 v4 h14 q4 0 4 -4 q0 -4 -3 -3z" fill="#6b3f2a"/>
-    <path d="M-19 -24 Q-17 -60 0 -62 Q17 -60 19 -24 l-6 5 -6 -5 -7 5 -7 -5 -6 5z" fill="#36a36a"/>
-    <rect x="-18" y="-38" width="36" height="6" rx="2" fill="#2b2b3a"/>
+    <rect x="-10" y="-28" width="8" height="24" rx="4" fill="#d94b3d"/>
+    <rect x="2" y="-28" width="8" height="24" rx="4" fill="#d94b3d"/>
+    <rect x="-10" y="-19" width="8" height="4" fill="#fff"/><rect x="2" y="-19" width="8" height="4" fill="#fff"/>
+    <path d="M-11 -7 h9 v5 h-13 q-5 0 -5 -5 q0 -4 3 -3z" fill="#6b3f2a"/>
+    <path d="M11 -7 h-9 v5 h13 q5 0 5 -5 q0 -4 -3 -3z" fill="#6b3f2a"/>
+    <path d="M-12 -52 Q-21 -46 -21 -36 M12 -52 Q21 -46 21 -36" stroke="#2e9160" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <circle cx="-21" cy="-33" r="5" fill="#f6c9a8"/><circle cx="21" cy="-33" r="5" fill="#f6c9a8"/>
+    <path d="M-17 -24 Q-16 -55 0 -57 Q16 -55 17 -24 l-5 5 -6 -5 -6 5 -6 -5 -6 5z" fill="#36a36a"/>
+    <path d="M-9 -57 q3 5 9 5 q6 0 9 -5 q-9 -3 -18 0z" fill="#f3c95b"/>
+    <rect x="-17" y="-38" width="34" height="6" rx="2" fill="#2b2b3a"/>
     <rect x="-4" y="-39" width="8" height="8" rx="2" fill="#f3c95b"/>
-    <circle cx="-21" cy="-40" r="5" fill="#f6c9a8"/><circle cx="21" cy="-40" r="5" fill="#f6c9a8"/>
-    <path d="M-16 -66 l-12 -6 8 10z M16 -66 l12 -6 -8 10z" fill="#f2b892"/>
-    <circle cx="0" cy="-70" r="14" fill="#f6c9a8"/>
-    <circle cx="-5" cy="-71" r="2" fill="#2b2b3a"/><circle cx="5" cy="-71" r="2" fill="#2b2b3a"/>
-    <circle cx="-9" cy="-65" r="3" fill="#f08a8a" opacity=".6"/><circle cx="9" cy="-65" r="3" fill="#f08a8a" opacity=".6"/>
-    <path d="M-4 -63 q4 3 8 0" stroke="#2b2b3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <path d="M-16 -77 Q-10 -98 6 -104 Q18 -100 22 -90 Q12 -94 10 -88 L16 -77z" fill="#d94b3d"/>
-    <rect x="-17" y="-80" width="34" height="6" rx="3" fill="#fff"/>
-    <circle cx="22" cy="-89" r="5" fill="#fff"/>
+    <use href="#elf-head" x="-30" y="-110" width="60" height="60"/>
   </symbol>
 
   <!-- Elf mit Paket -->
   <symbol id="elf-box" viewBox="-30 -110 60 110" overflow="visible">
     <use href="#elf" x="-30" y="-110" width="60" height="110"/>
-    <rect x="-16" y="-58" width="32" height="26" rx="3" fill="#7b5cd6"/>
-    <rect x="-3" y="-58" width="6" height="26" fill="#f3c95b"/>
-    <path d="M0 -58 q-10 -10 -12 -2 q2 4 12 2 q10 -10 12 -2 q-2 4 -12 2" fill="#f3c95b"/>
+    <rect x="-17" y="-52" width="34" height="26" rx="3" fill="#7b5cd6"/>
+    <rect x="-3" y="-52" width="6" height="26" fill="#f3c95b"/>
+    <path d="M0 -52 q-10 -10 -12 -2 q2 4 12 2 q10 -10 12 -2 q-2 4 -12 2" fill="#f3c95b"/>
+    <circle cx="-19" cy="-38" r="5" fill="#f6c9a8"/><circle cx="19" cy="-38" r="5" fill="#f6c9a8"/>
   </symbol>
 
-  <!-- Elf mit Warnweste und Megafon (Funke) -->
+  <!-- Elf Funke: Warnweste und Megafon -->
   <symbol id="elf-funke" viewBox="-30 -110 60 110" overflow="visible">
     <use href="#elf" x="-30" y="-110" width="60" height="110"/>
-    <path d="M-17 -56 h34 l2 28 h-38z" fill="#f7d23c"/>
-    <rect x="-18" y="-46" width="36" height="3" fill="#e8e8f0"/><rect x="-18" y="-38" width="36" height="3" fill="#e8e8f0"/>
-    <g transform="translate(20 -52) rotate(-25)">
-      <path d="M0 -5 L22 -14 V14 L0 5z" fill="#e5484d"/><rect x="-6" y="-5" width="8" height="10" rx="2" fill="#2b2b3a"/>
-      <ellipse cx="22" cy="0" rx="3" ry="14" fill="#fff"/>
+    <path d="M-15 -53 Q-17 -40 -17 -24 H-4 V-50z M15 -53 Q17 -40 17 -24 H4 V-50z" fill="#f7d23c"/>
+    <path d="M-17 -44 h13 M-17 -34 h13 M4 -44 h13 M4 -34 h13" stroke="#e8e8f0" stroke-width="3"/>
+    <g transform="translate(22 -36) rotate(-30)">
+      <rect x="-3" y="-4" width="9" height="8" rx="2" fill="#2b2b3a"/>
+      <path d="M5 -4 L24 -13 V13 L5 4z" fill="#e5484d"/>
+      <ellipse cx="24" cy="0" rx="3" ry="13" fill="#fff"/>
     </g>
   </symbol>
 
-  <!-- Oberelfin Pixel (mit Klemmbrett, Zöpfen und Brille) -->
+  <!-- Oberelfin Pixel: Zöpfe, Brille, Klemmbrett, grüne Mütze -->
   <symbol id="elf-pixel" viewBox="-30 -110 60 110" overflow="visible">
-    <path d="M-14 -72 q-10 10 -8 26 q4 2 6 -2 q-2 -12 4 -20z M14 -72 q10 10 8 26 q-4 2 -6 -2 q2 -12 -4 -20z" fill="#8a4b2a"/>
-    <use href="#elf" x="-30" y="-110" width="60" height="110"/>
-    <circle cx="-5" cy="-71" r="5" fill="none" stroke="#2b2b3a" stroke-width="1.6"/>
-    <circle cx="5" cy="-71" r="5" fill="none" stroke="#2b2b3a" stroke-width="1.6"/>
-    <path d="M-17 -78 Q-10 -98 6 -104 Q18 -100 22 -90 Q12 -94 10 -88 L16 -78z" fill="#36a36a"/>
-    <rect x="-17" y="-81" width="34" height="6" rx="3" fill="#f3c95b"/>
-    <circle cx="22" cy="-89" r="5" fill="#f3c95b"/>
-    <g transform="translate(-24 -54) rotate(-10)">
-      <rect x="-10" y="0" width="20" height="26" rx="2" fill="#b07a4f"/>
-      <rect x="-7" y="4" width="14" height="19" fill="#fff"/>
-      <rect x="-4" y="-2" width="8" height="5" rx="1" fill="#9a9aa8"/>
-      <path d="M-5 9 h10 M-5 13 h10 M-5 17 h6" stroke="#9a9aa8" stroke-width="1.4"/>
+    <path d="M-12 -74 Q-22 -62 -19 -46" stroke="#8a4b2a" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M12 -74 Q22 -62 19 -46" stroke="#8a4b2a" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="-19" cy="-45" r="3.5" fill="#e5484d"/><circle cx="19" cy="-45" r="3.5" fill="#e5484d"/>
+    <use href="#elf" x="-30" y="-110" width="60" height="110" style="--hat:#36a36a;--band:#f3c95b;--pom:#f3c95b"/>
+    <path d="M-12 -79 q3 6 9 4 q-2 -4 -9 -4z M12 -79 q-3 6 -9 4 q2 -4 9 -4z" fill="#8a4b2a"/>
+    <g fill="#fff" fill-opacity=".35" stroke="#2b2b3a" stroke-width="1.5"><circle cx="-5" cy="-71" r="4.5"/><circle cx="5" cy="-71" r="4.5"/></g>
+    <path d="M-0.5 -71 h1" stroke="#2b2b3a" stroke-width="1.5"/>
+    <g transform="translate(-23 -46) rotate(-10)">
+      <rect x="-9" y="-4" width="18" height="24" rx="2" fill="#b07a4f"/>
+      <rect x="-6.5" y="0" width="13" height="17" fill="#fff"/>
+      <rect x="-4" y="-6" width="8" height="4" rx="1" fill="#9a9aa8"/>
+      <path d="M-4 4 h8 M-4 8 h8 M-4 12 h5" stroke="#9a9aa8" stroke-width="1.3"/>
     </g>
   </symbol>
 
-  <!-- Weihnachtsmann, sitzend (Ursprung = Sitzfläche/Boden) -->
-  <symbol id="santa-sit" viewBox="-80 -190 160 190" overflow="visible">
-    <ellipse cx="0" cy="-2" rx="62" ry="8" fill="#000" opacity=".15"/>
-    <path d="M-30 -40 q-30 0 -46 26 q-2 10 10 10 h20 q8 -20 24 -20z" fill="#d23c3c"/>
-    <path d="M30 -40 q30 0 46 26 q2 10 -10 10 h-20 q-8 -20 -24 -20z" fill="#d23c3c"/>
-    <path d="M-78 -14 q0 -12 18 -12 h12 v22 h-26 q-6 0 -4 -10z" fill="#2b2b3a"/>
-    <path d="M78 -14 q0 -12 -18 -12 h-12 v22 h26 q6 0 4 -10z" fill="#2b2b3a"/>
-    <ellipse cx="0" cy="-70" rx="52" ry="52" fill="#d23c3c"/>
-    <rect x="-52" y="-62" width="104" height="14" fill="#2b2b3a"/>
-    <rect x="-10" y="-64" width="20" height="18" rx="3" fill="#f3c95b"/><rect x="-5" y="-60" width="10" height="10" fill="#2b2b3a"/>
-    <path d="M-48 -96 q-26 16 -20 50 q6 6 14 0 q-2 -24 10 -36z" fill="#d23c3c"/>
-    <circle cx="-58" cy="-44" r="10" fill="#fff"/>
-    <path d="M48 -96 q26 0 34 -30 q-6 -8 -14 -2 q-6 18 -24 16z" fill="#d23c3c"/>
-    <circle cx="78" cy="-132" r="10" fill="#fff"/>
-    <path d="M-34 -118 q-8 40 34 56 q42 -16 34 -56z" fill="#fff"/>
-    <circle cx="0" cy="-134" r="26" fill="#f6c9a8"/>
-    <path d="M-30 -124 q-4 30 30 40 q34 -10 30 -40 q-14 12 -30 8 q-16 4 -30 -8z" fill="#fff"/>
-    <path d="M-16 -122 q8 -8 16 0 q8 -8 16 0 q-8 6 -16 2 q-8 4 -16 -2z" fill="#f1f1f7"/>
-    <circle cx="0" cy="-128" r="6" fill="#ef8a7a"/>
-    <path d="M-12 -140 q4 -4 8 0 M4 -140 q4 -4 8 0" stroke="#2b2b3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <path d="M-30 -150 q4 -40 40 -36 q24 4 34 26 q-2 10 -10 6 q-8 -10 -16 -10z" fill="#d23c3c"/>
-    <rect x="-34" y="-158" width="62" height="14" rx="7" fill="#fff"/>
-    <circle cx="44" cy="-150" r="8" fill="#fff"/>
-    <!-- Pflaster -->
-    <g transform="translate(14 -146) rotate(30)"><rect x="-10" y="-3" width="20" height="7" rx="2" fill="#f2c79a"/></g>
-    <g transform="translate(14 -146) rotate(-40)"><rect x="-10" y="-3" width="20" height="7" rx="2" fill="#f2c79a"/></g>
+  <!-- Weihnachtsmann, sitzend (Ursprung = Sitzfläche) -->
+  <symbol id="santa-sit" viewBox="-80 -205 160 255" overflow="visible">
+    <rect x="-40" y="-16" width="30" height="50" rx="14" fill="#c23434"/>
+    <rect x="10" y="-16" width="30" height="50" rx="14" fill="#c23434"/>
+    <rect x="-42" y="18" width="34" height="8" rx="4" fill="#fff"/><rect x="8" y="18" width="34" height="8" rx="4" fill="#fff"/>
+    <path d="M-40 26 h30 v14 q0 6 -6 6 h-30 q-8 0 -8 -7 q0 -8 14 -8z" fill="#2b2b3a"/>
+    <path d="M40 26 h-30 v14 q0 6 6 6 h30 q8 0 8 -7 q0 -8 -14 -8z" fill="#2b2b3a"/>
+    <path d="M-36 -88 C-58 -76 -62 -48 -52 -30" stroke="#d23c3c" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <circle cx="-52" cy="-26" r="13" fill="#fff"/><circle cx="-52" cy="-14" r="11" fill="#2f6b57"/>
+    <path d="M36 -88 C56 -96 66 -114 64 -132" stroke="#d23c3c" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <circle cx="64" cy="-136" r="13" fill="#fff"/><circle cx="65" cy="-150" r="11" fill="#2f6b57"/><circle cx="54" cy="-148" r="5" fill="#2f6b57"/>
+    <ellipse cx="0" cy="-50" rx="50" ry="52" fill="#d23c3c"/>
+    <rect x="-7" y="-100" width="14" height="92" rx="5" fill="#fff"/>
+    <rect x="-47" y="-14" width="94" height="14" rx="7" fill="#fff"/>
+    <rect x="-49" y="-50" width="98" height="13" fill="#2b2b3a"/>
+    <rect x="-11" y="-53" width="22" height="19" rx="3" fill="#f3c95b"/><rect x="-6" y="-48" width="12" height="9" fill="#2b2b3a"/>
+    <use href="#santa-head" x="-55" y="-204.6" width="110" height="143"/>
   </symbol>
 
-  <!-- Rentier (stehend) -->
-  <symbol id="reindeer" viewBox="-100 -200 200 200" overflow="visible">
-    <ellipse cx="0" cy="-3" rx="70" ry="8" fill="#000" opacity=".15"/>
-    <g fill="#7a4e33">
-      <rect x="-48" y="-62" width="12" height="60" rx="6"/><rect x="-28" y="-62" width="12" height="60" rx="6"/>
-      <rect x="22" y="-62" width="12" height="60" rx="6"/><rect x="40" y="-62" width="12" height="60" rx="6"/>
+  <!-- Rentier (blickt nach rechts) -->
+  <symbol id="reindeer" viewBox="-100 -210 210 210" overflow="visible">
+    <ellipse cx="0" cy="-3" rx="72" ry="8" fill="#000" opacity=".15"/>
+    <g fill="#7a4e33"><rect x="-56" y="-72" width="13" height="70" rx="6"/><rect x="26" y="-72" width="13" height="70" rx="6"/></g>
+    <g fill="#3a2a22"><rect x="-57" y="-11" width="15" height="10" rx="3"/><rect x="25" y="-11" width="15" height="10" rx="3"/></g>
+    <circle cx="-68" cy="-104" r="10" fill="#f1e6d8"/>
+    <rect x="-72" y="-122" width="130" height="62" rx="31" fill="#9a6643"/>
+    <ellipse cx="-6" cy="-74" rx="48" ry="13" fill="#c4936b"/>
+    <g fill="#9a6643"><rect x="-38" y="-80" width="14" height="78" rx="7"/><rect x="42" y="-80" width="14" height="78" rx="7"/></g>
+    <g fill="#3a2a22"><rect x="-39" y="-11" width="16" height="10" rx="3"/><rect x="41" y="-11" width="16" height="10" rx="3"/></g>
+    <path d="M36 -104 L62 -150" stroke="#9a6643" stroke-width="34" stroke-linecap="round"/>
+    <path d="M30 -120 Q48 -112 66 -128 L70 -116 Q50 -98 32 -106Z" fill="#e5484d"/>
+    <path d="M40 -108 l-6 26 l10 2 l4 -24z" fill="#c23434"/>
+    <g stroke="#e9d8b8" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M62 -168 q-6 -22 -24 -34 M50 -190 l-14 -2 M58 -180 q6 -14 -2 -26"/>
+      <path d="M76 -168 q6 -24 26 -34 M94 -194 l6 -12 M88 -186 l14 2"/>
     </g>
-    <g fill="#3a2a22"><rect x="-48" y="-10" width="12" height="9" rx="3"/><rect x="-28" y="-10" width="12" height="9" rx="3"/><rect x="22" y="-10" width="12" height="9" rx="3"/><rect x="40" y="-10" width="12" height="9" rx="3"/></g>
-    <ellipse cx="0" cy="-78" rx="62" ry="32" fill="#9a6643"/>
-    <ellipse cx="0" cy="-68" rx="44" ry="18" fill="#c4936b"/>
-    <path d="M-62 -84 q-14 -6 -12 8 q6 2 12 -2z" fill="#f1e6d8"/>
-    <g class="reindeer-head">
-      <path d="M40 -92 q10 -40 30 -52 l14 10 q-14 18 -24 46z" fill="#9a6643"/>
-      <path d="M40 -100 q14 -10 30 -8 l-4 14 q-14 -2 -26 6z" fill="#e5484d"/>
-      <path d="M64 -152 q30 -6 34 14 q-4 14 -22 12 q-18 0 -18 -14z" fill="#9a6643"/>
-      <circle cx="98" cy="-140" r="6" fill="#2b2b3a"/>
-      <circle cx="80" cy="-148" r="3.4" fill="#2b2b3a"/>
-      <path d="M64 -156 q-14 -8 -18 4 q8 6 18 2z" fill="#7a4e33"/>
-      <g stroke="#e9d8b8" stroke-width="6" stroke-linecap="round" fill="none">
-        <path d="M70 -158 q-6 -24 -26 -36 M56 -178 l-12 -4 M60 -170 q4 -16 -4 -26"/>
-        <path d="M80 -158 q8 -26 30 -34 M98 -184 l8 -12 M92 -176 l14 0"/>
-      </g>
-    </g>
+    <path d="M52 -160 q-20 -10 -24 2 q10 8 24 4z" fill="#7a4e33"/>
+    <ellipse cx="70" cy="-154" rx="22" ry="18" fill="#9a6643"/>
+    <ellipse cx="90" cy="-146" rx="16" ry="12" fill="#c4936b"/>
+    <ellipse cx="102" cy="-148" rx="6" ry="5" fill="#3a2a22"/>
+    <circle cx="72" cy="-160" r="3.6" fill="#2b2b3a"/><circle cx="73" cy="-161" r="1.2" fill="#fff"/>
+    <path d="M88 -138 q5 3 9 0" stroke="#3a2a22" stroke-width="2" fill="none" stroke-linecap="round"/>
   </symbol>
 
   <!-- Warnbake mit Blinklicht -->
@@ -125,65 +150,45 @@
 
   <symbol id="p-santa" viewBox="0 0 200 200">
     <circle cx="100" cy="100" r="100" fill="#f3c95b"/>
-    <path d="M30 200 q0 -60 70 -66 q70 6 70 66z" fill="#d23c3c"/>
-    <path d="M40 104 q-6 80 60 94 q66 -14 60 -94z" fill="#fff"/>
-    <circle cx="100" cy="98" r="46" fill="#f6c9a8"/>
-    <path d="M48 104 q-2 54 52 70 q54 -16 52 -70 q-24 20 -52 14 q-28 6 -52 -14z" fill="#fff"/>
-    <path d="M70 116 q14 -14 30 0 q16 -14 30 0 q-14 12 -30 4 q-16 8 -30 -4z" fill="#eeeef6"/>
-    <circle cx="100" cy="106" r="10" fill="#ef8a7a"/>
-    <circle cx="80" cy="90" r="5" fill="#2b2b3a"/><circle cx="120" cy="90" r="5" fill="#2b2b3a"/>
-    <path d="M70 78 q10 -8 20 -2 M110 76 q10 -6 20 2" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
-    <circle cx="72" cy="104" r="7" fill="#f08a8a" opacity=".5"/><circle cx="128" cy="104" r="7" fill="#f08a8a" opacity=".5"/>
-    <path d="M50 70 q10 -60 70 -54 q40 8 50 46 q-6 12 -16 6 q-12 -24 -30 -24z" fill="#d23c3c"/>
-    <rect x="44" y="56" width="112" height="22" rx="11" fill="#fff"/>
-    <circle cx="160" cy="76" r="14" fill="#fff"/>
-    <g transform="translate(128 52) rotate(25)"><rect x="-14" y="-5" width="28" height="10" rx="3" fill="#f2c79a"/></g>
-    <g transform="translate(128 52) rotate(-35)"><rect x="-14" y="-5" width="28" height="10" rx="3" fill="#f2c79a"/></g>
+    <path d="M22 200 Q26 150 100 140 Q174 150 178 200Z" fill="#d23c3c"/>
+    <rect x="90" y="150" width="20" height="50" fill="#fff"/>
+    <use href="#santa-head" x="25" y="11" width="150" height="195"/>
   </symbol>
 
   <symbol id="p-pixel" viewBox="0 0 200 200">
     <circle cx="100" cy="100" r="100" fill="#5fb3a1"/>
-    <path d="M56 84 q-30 40 -20 100 q14 6 20 -4 q-8 -50 10 -80z M144 84 q30 40 20 100 q-14 6 -20 -4 q8 -50 -10 -80z" fill="#8a4b2a"/>
-    <circle cx="46" cy="182" r="10" fill="#e5484d"/><circle cx="154" cy="182" r="10" fill="#e5484d"/>
-    <path d="M40 200 q4 -50 60 -54 q56 4 60 54z" fill="#36a36a"/>
-    <path d="M44 104 l-30 -26 20 36z M156 104 l30 -26 -20 36z" fill="#f2b892"/>
-    <circle cx="100" cy="104" r="48" fill="#f6c9a8"/>
-    <circle cx="80" cy="100" r="14" fill="#fff" opacity=".4" stroke="#2b2b3a" stroke-width="4"/>
-    <circle cx="120" cy="100" r="14" fill="#fff" opacity=".4" stroke="#2b2b3a" stroke-width="4"/>
-    <path d="M94 100 h12" stroke="#2b2b3a" stroke-width="4"/>
-    <circle cx="80" cy="100" r="5" fill="#2b2b3a"/><circle cx="120" cy="100" r="5" fill="#2b2b3a"/>
-    <path d="M66 82 l22 4 M134 82 l-22 4" stroke="#8a4b2a" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="70" cy="122" r="8" fill="#f08a8a" opacity=".5"/><circle cx="130" cy="122" r="8" fill="#f08a8a" opacity=".5"/>
-    <path d="M88 128 q12 8 24 0" stroke="#2b2b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M54 70 q20 -64 70 -60 q36 6 42 50 q-14 -4 -18 8 l-94 10z" fill="#36a36a"/>
-    <rect x="50" y="62" width="100" height="18" rx="9" fill="#f3c95b"/>
-    <circle cx="162" cy="62" r="12" fill="#f3c95b"/>
-    <g transform="translate(150 150) rotate(12)">
-      <rect x="-22" y="-28" width="44" height="58" rx="4" fill="#b07a4f"/>
-      <rect x="-16" y="-20" width="32" height="44" fill="#fff"/>
-      <rect x="-9" y="-33" width="18" height="10" rx="2" fill="#9a9aa8"/>
-      <path d="M-10 -10 h20 M-10 -2 h20 M-10 6 h12" stroke="#9a9aa8" stroke-width="3"/>
+    <path d="M68 96 Q44 128 52 178" stroke="#8a4b2a" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <path d="M132 96 Q156 128 148 178" stroke="#8a4b2a" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <circle cx="52" cy="180" r="10" fill="#e5484d"/><circle cx="148" cy="180" r="10" fill="#e5484d"/>
+    <path d="M50 200 Q54 156 100 148 Q146 156 150 200Z" fill="#36a36a"/>
+    <path d="M80 150 q8 12 20 12 q12 0 20 -12 q-20 -7 -40 0z" fill="#f3c95b"/>
+    <use href="#elf-head" x="10" y="-12" width="180" height="180" style="--hat:#36a36a;--band:#f3c95b;--pom:#f3c95b"/>
+    <path d="M62 80 q10 18 26 12 q-6 -12 -26 -12z M138 80 q-10 18 -26 12 q6 -12 26 -12z" fill="#8a4b2a"/>
+    <g fill="#fff" fill-opacity=".35" stroke="#2b2b3a" stroke-width="3.5"><circle cx="85" cy="105" r="11"/><circle cx="115" cy="105" r="11"/></g>
+    <path d="M96 105 h8" stroke="#2b2b3a" stroke-width="3.5"/>
+    <g transform="translate(150 160) rotate(12)">
+      <rect x="-20" y="-26" width="40" height="52" rx="4" fill="#b07a4f"/>
+      <rect x="-14" y="-19" width="28" height="40" fill="#fff"/>
+      <rect x="-8" y="-30" width="16" height="9" rx="2" fill="#9a9aa8"/>
+      <path d="M-9 -9 h18 M-9 -2 h18 M-9 5 h11" stroke="#9a9aa8" stroke-width="3"/>
     </g>
   </symbol>
 
   <symbol id="p-funke" viewBox="0 0 200 200">
     <circle cx="100" cy="100" r="100" fill="#f08a4b"/>
-    <path d="M36 200 q4 -52 64 -56 q60 4 64 56z" fill="#f7d23c"/>
-    <path d="M40 176 h120 M44 188 h112" stroke="#eef" stroke-width="6"/>
-    <path d="M46 104 l-30 -22 18 34z M154 104 l30 -22 -18 34z" fill="#f2b892"/>
-    <circle cx="100" cy="106" r="48" fill="#f6c9a8"/>
-    <circle cx="82" cy="100" r="6" fill="#2b2b3a"/><circle cx="118" cy="100" r="6" fill="#2b2b3a"/>
-    <circle cx="70" cy="120" r="8" fill="#f08a8a" opacity=".55"/><circle cx="130" cy="120" r="8" fill="#f08a8a" opacity=".55"/>
-    <ellipse cx="100" cy="128" rx="12" ry="9" fill="#7a2b2b"/>
-    <path d="M56 74 q20 -66 74 -62 q30 6 34 36 q-12 0 -16 10 l-92 16z" fill="#d94b3d"/>
-    <rect x="50" y="66" width="100" height="18" rx="9" fill="#fff"/>
-    <circle cx="160" cy="50" r="12" fill="#fff"/>
-    <g transform="translate(150 132) rotate(-20)">
-      <path d="M0 -10 L44 -28 V28 L0 10z" fill="#e5484d"/>
-      <rect x="-12" y="-10" width="14" height="20" rx="3" fill="#2b2b3a"/>
-      <ellipse cx="44" cy="0" rx="6" ry="28" fill="#fff"/>
+    <path d="M50 200 Q54 156 100 148 Q146 156 150 200Z" fill="#36a36a"/>
+    <path d="M52 200 Q56 160 88 151 V200Z M148 200 Q144 160 112 151 V200Z" fill="#f7d23c"/>
+    <path d="M54 176 h34 M54 190 h34 M112 176 h34 M112 190 h34" stroke="#eef" stroke-width="5"/>
+    <use href="#elf-head" x="10" y="-12" width="180" height="180"/>
+    <ellipse cx="100" cy="128" rx="10" ry="8" fill="#7a2b2b"/><ellipse cx="100" cy="132" rx="5.5" ry="3" fill="#e86a6a"/>
+    <path d="M78 88 l12 4 M122 88 l-12 4" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round"/>
+    <g transform="translate(146 150) rotate(-20)">
+      <rect x="-12" y="-9" width="14" height="18" rx="3" fill="#2b2b3a"/>
+      <path d="M0 -9 L40 -25 V25 L0 9z" fill="#e5484d"/>
+      <ellipse cx="40" cy="0" rx="5" ry="25" fill="#fff"/>
     </g>
   </symbol>
+
   <!-- ═══ Icons (24×24) ═══ -->
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M5 19a2 2 0 0 1 2-2h12" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M9 7h6M9 10h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="currentColor"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="currentColor"/><path d="M12 7v14" stroke="#fff" stroke-width="2"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7c2 0 6 1 6-1.5S14 3 12 7z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
