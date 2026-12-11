@@ -1,8 +1,8 @@
 # Frostwinkel erweitern
 
 Alles Inhaltliche steht in **Verzeichnissen** unter `js/data/`. Spiel-Logik muss man dafür nicht anfassen.
-Nach jeder Änderung: Spiel mit `?admin` öffnen → **Spielleitung → Selbsttest → Jetzt prüfen**.
-Der Selbsttest findet fehlende Dialoge, Figuren, Orte, Sprungziele, Rätsel und Noten.
+Nach jeder Änderung: **`node tools/check.mjs`** (Pflicht, ohne Browser, ~2 s). Im Spiel geht dasselbe mit `?admin` →
+**Spielleitung → Selbsttest → Jetzt prüfen** (findet fehlende Dialoge, Figuren, Orte, Sprungziele, Rätsel und Noten).
 
 | Was | Datei | Kurz |
 |---|---|---|
@@ -85,11 +85,35 @@ In `music.js` anhängen. Noten in C-Dur als `Ton+Oktave:Dauer` (z. B. `E5:1.5`),
 Die Begleitung wird automatisch gewählt. Echte Aufnahmen (CC0/gemeinfrei): Datei nach `assets/audio/` und
 `{ title: '…', file: 'assets/audio/datei.mp3' }`.
 
+## Prüf-Tool (Pflicht vor jedem Push)
+```
+node tools/check.mjs        # Daten, Verweise, Story-Graph, Module – ohne Browser, ohne Abhängigkeiten
+node tools/check.mjs -q     # nur Fehler zeigen (Hinweise zählen nur)
+node tools/smoke.mjs        # Browser (Playwright): Konsole, Selbsttest mit echtem DOM, alle Minispiele, Story-Start
+node tools/smoke.mjs --shots  # zusätzlich Screenshots 1920×1080 + 1440×900 nach tools/out/ (nicht eingecheckt)
+```
+Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS …`; Exit-Code 1 bei Fehlern.
+**Fehler müssen weg, Hinweise sind Info** (z. B. Platzhalter-Stationen, Rätsel-Vorlagen). Die GitHub Action
+`.github/workflows/check.yml` führt beides bei jedem Push und Pull Request aus.
+
+| Bereich | prüft |
+|---|---|
+| Syntax | jede Datei in `js/` und `tools/` als ES-Modul |
+| Imports & Minispiel-Schnittstelle | Pfade (relativ, mit `.js`), importierte Namen werden exportiert, verwaiste Dateien; jedes Minispiel in `minigames/index.js` hat `export function start(host, opts)` → Promise, nutzt `frame()` mit `onCancel` |
+| Dateien & SVG-Verweise | `href/src/url()/fetch()`/Playlist-Dateien existieren; jedes `href="#id"` / `url(#id)` hat ein Ziel |
+| Selbsttest | derselbe Code wie unter `?admin` (`js/selfcheck.js`), Grafik-Infos aus `sprites.svg` und `js/art/` |
+| Verweise, Flags, tote & doppelte Einträge | jede abgefragte Flag/Notiz/Geschenk/Ort wird irgendwo gesetzt; unbekannte Bedingungen (wären immer falsch); unbenutzte Dialoge, Notizen, Figuren, Minispiele; Stationen ohne `station:`-Start; doppelte Schlüssel (auch beim Zusammenführen der Kapitel in `story.js`); Dialog-Fallen (`if` ohne `goto`, unerreichbare Zeilen, doppelte Sprungmarken) |
+| Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu |
+| Story-Durchlauf (Graph) | spielt vom Start alle Klick- und Antwort-Kombinationen durch (mit `check`/`apply` aus `state.js`): Geschenke und Finale erreichbar? **Sackgassen** (mit Klickweg)? Dialoge, die nie drankommen? Zustände ohne „!“? |
+
+Neue Prüfungen: kleine Funktion in `tools/lib/*.mjs`, in `tools/check.mjs` mit `run('Name', …)` einhängen.
+Was auch im Spiel helfen soll, gehört in `js/selfcheck.js` (läuft dann unter `?admin` und im Tool).
+
 ## Prüfablauf vor jedem Push (für jede Etappe)
-1. `node --check` für alle geänderten JS-Dateien.
-2. **Selbsttest**: Spiel mit `?admin` öffnen → Spielleitung → Selbsttest → „Alles in Ordnung“ (Hinweise zu Platzhaltern sind ok).
-3. **Playwright-Durchlauf** aller neuen Stationen mit Screenshots in **1920×1080** und **1440×900**; dabei die Konsole auf Fehler prüfen.
-   Dazu einen Spielstand per `localStorage` setzen und Stationen mit `import('./js/engine.js').then(m => m.runStation('m1'))` starten.
-4. **Story-Durchlauf**: alle neuen Figuren in Story-Reihenfolge ansprechen, prüfen, dass jede Freischaltung kommt.
-5. **Code-Review** des neuen Codes auf Bugs und doppelten Code.
-6. Gefundene Fehler mit Ursache und Lösung in `docs/LERNLOG.md`, neue Ideen in `docs/BACKLOG.md`.
+1. **`node tools/check.mjs`** → `ERGEBNIS: OK` (ersetzt `node --check`, Selbsttest-Klick und Story-Durchlauf von Hand).
+2. **`node tools/smoke.mjs --shots`** → OK; Screenshots in `tools/out/` der neuen Stationen ansehen (1920×1080 + 1440×900).
+3. Nur bei neuer Optik/Interaktion: gezielter Playwright-Durchlauf der neuen Station
+   (`import('./js/engine.js').then(m => m.runStation('m1'))`, nicht awaiten).
+4. **Code-Review** des neuen Codes auf Bugs und doppelten Code.
+5. Gefundene Fehler mit Ursache und Lösung in `docs/LERNLOG.md`, neue Ideen in `docs/BACKLOG.md`.
+6. Nach dem Push: GitHub Action „Prüfung“ grün?
