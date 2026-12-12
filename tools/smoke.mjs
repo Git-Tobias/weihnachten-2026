@@ -78,6 +78,10 @@ for (const [w, h] of VIEWPORTS) {
     await page.waitForTimeout(600);
     await shot('dialog');
 
+    // Leistung: Orte außerhalb des Bildes pausieren ihre Animationen (.loc.idle aus world.js)
+    const idle = await page.evaluate(() => [document.querySelectorAll('.loc').length, document.querySelectorAll('.loc.idle').length]);
+    if (idle[1] < idle[0] / 2) R.err('js/world.js', `Nur ${idle[1]} von ${idle[0]} Orten außerhalb des Bildes pausiert`);
+
     // Neu laden, Titelbild ausblenden, dann jedes Minispiel/Rätsel aus den Stationen + Rätsel-Vorlagen einmal starten und abbrechen
     await page.evaluate(() => localStorage.clear());
     await page.reload();
@@ -111,6 +115,8 @@ for (const [w, h] of VIEWPORTS) {
       if (!card) { R.err(null, `${gm.id} (${gm.game}): startet nicht`); continue; }
       await page.waitForTimeout(400);
       await shot(gm.id.replace(/\W+/g, '_'));
+      // Leistung: Hinter dem Minispiel ruht die Welt (sonst rechnet der Weichzeichner jedes Frame neu)
+      if (!(await page.evaluate(() => document.body.classList.contains('veiled')))) R.err('js/ui.js', `${gm.id}: Welt läuft hinter dem Minispiel weiter (body.veiled fehlt)`);
       // Klickbar? Etwas anderes (Titelbild, Intro, Dialog) darf nicht über dem Minispiel liegen
       for (const sel of ['.mg-cancel', '.mg-card button:not(:disabled):not(.mg-cancel)']) {
         const cover = await page.evaluate(coveredBy, sel);

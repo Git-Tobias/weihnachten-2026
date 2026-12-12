@@ -95,6 +95,7 @@ export function start(host, opts = {}) {
       if (busy) return;
       const c = cur();
       emit('sfx', 'note');
+      msg.className = 'wg-msg';
       tips++;
       if (tips === 1) { showSum(true); msg.textContent = `💡 Die Summe steht jetzt auf dem Bon: ${euro(total(c))}.`; }
       else if (tips === 2) msg.textContent = `💡 ${euro(paid(c))} − ${euro(total(c))} = ${euro(change(c))} Rückgeld.`;

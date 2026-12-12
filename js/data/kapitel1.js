@@ -196,7 +196,7 @@ export const dialogs = {
     { who: 'buergermeister', text: 'Der Server läuft. Ich habe ihm einen Namen gegeben: Rudolf. Wegen der roten Lampe.' },
   ],
   server_ok: [
-    { who: 'info', text: 'Der Server summt zufrieden. Eine grüne Lampe blinkt im Takt von Jingle Bells.' },
+    { who: 'info', text: 'Der Server summt zufrieden. Eine rote Lampe blinkt im Takt von Jingle Bells. Darum heißt er jetzt Rudolf.' },
   ],
 
   // ── Station 2: Tüftlerwerkstatt ──
@@ -244,7 +244,7 @@ export const dialogs = {
 
   // ── Station 3: Campingplatz ──
   wohnmobil_first: [
-    { who: 'info', text: 'Ein Kastenwagen mit Hochdach, blauem Streifen und Rennrad am Heck. Drinnen brennt Licht. Wem der wohl gehört?' },
+    { who: 'info', text: 'Ein Kastenwagen mit Hochdach und blauem Streifen. Am Heck ein leerer Fahrradträger, das rote Rennrad lehnt daneben, Helm am Lenker. Drinnen brennt Licht. Wem der wohl gehört?' },
   ],
   henk_first: [
     { who: 'henk', text: 'Goedendag! Ihr kommt wegen dem Päckchen, ja? Mit Tanne drauf? Liegt sicher in meinem Kastenwagen. Ganz sicher. Zu sicher.',

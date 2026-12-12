@@ -67,3 +67,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☑ Figuren überarbeitet (Bart, Ohren, Arme, Rentier) – 11.12.
 - ☑ Musik-Playlist mit 7 Liedern + „Nächstes Lied“ – 11.12.
 - ☑ Verzeichnisse für Figuren, Orte, Rätsel, Minispiele, Musik + Selbsttest – 11.12.
+
+## Ideen nach der Gesamtprüfung (12.12.)
+- ☑ Rennrad am Kastenwagen neu, Kasimir zieht im Finale sichtbar zum Schlitten, Leistung (Orte außerhalb pausieren, Welt ruht hinter Overlays) – 12.12.
+- ☐ Kasimir mit Geschirr/Leine sichtbar vor den Schlitten spannen (jetzt steht er davor)
+- ☐ Glocken-Simon/Badminton: Leertaste nicht auf fokussierte Knöpfe wirken lassen (bisher nur theoretisch, nicht beobachtet)
+- ☐ Rollenrennen: Namen „Ihr“/„Tilda“ am Start überlappen leicht, beim Start Tilda etwas versetzt zeigen

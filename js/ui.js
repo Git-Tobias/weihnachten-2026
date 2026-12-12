@@ -12,11 +12,16 @@ export const icon = (id, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 
 
 // ── Modals (alles, was die Welt blockiert: Dialog, Panels, Minispiele, Titel) ──
 const open = new Set();
-export function openModal(name) { open.add(name); document.body.classList.add('modal-open'); }
-export function closeModal(name) {
-  open.delete(name);
-  if (!open.size) document.body.classList.remove('modal-open');
-}
+// veiled = ein Vollbild-Overlay (Minispiel, Titel, Panel …) verdeckt die Welt. Dann ruhen Welt-Animationen und Schnee,
+// sonst müsste der Browser den Weichzeichner hinter dem Overlay in jedem Frame neu berechnen.
+const VISIBLE = new Set(['dialog']);
+const sync = () => {
+  document.body.classList.toggle('modal-open', open.size > 0);
+  document.body.classList.toggle('veiled', [...open].some((n) => !VISIBLE.has(n)));
+};
+export function openModal(name) { open.add(name); sync(); }
+export function closeModal(name) { open.delete(name); sync(); }
+export const isVeiled = () => [...open].some((n) => !VISIBLE.has(n));
 export const anyModal = () => open.size > 0;
 export const isOpen = (name) => open.has(name);
 

@@ -11,7 +11,7 @@ Nach jeder Änderung: **`node tools/check.mjs`** (Pflicht, ohne Browser, ~2 s). 
 | Klickbares Objekt | `hotspots` in `js/data/story.js` + `hs('id', …)` in `js/art/` | Label, „!“-Bedingung, Dialog-Liste |
 | Dialog | `dialogs` in `js/data/story.js` | Zeilen mit `who`, `text`, `choices`, `do` |
 | Notizbuch-Eintrag | `notes` in `js/data/story.js` | per Aktion `note:id` |
-| Rätsel | `js/data/puzzles.js` | Freitext oder Auswahl, 3 Tipps + Lösung |
+| Rätsel | `js/data/puzzles.js` | Freitext oder Auswahl, 3 Tipps + Lösung; `contains: ['rudolf']` lässt Varianten gelten |
 | Minispiel | Datei in `js/minigames/` + Eintrag in `js/minigames/index.js` | `start(host, opts) → true/false` |
 | Station (= 1 Geschenk) | `stations` in der Kapitel-Datei | verbindet Geschenk mit Rätsel/Minispiel |
 | Zwischen-Rätsel | Station ohne `gift` in der Kapitel-Datei | schaltet nur frei (Ort, Hinweis) |
@@ -151,8 +151,10 @@ Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS �
 | Selbsttest | derselbe Code wie unter `?admin` (`js/selfcheck.js`), Grafik-Infos aus `sprites.svg` und `js/art/` |
 | Verweise, Flags, tote & doppelte Einträge | jede abgefragte Flag/Notiz/Geschenk/Ort wird irgendwo gesetzt; unbekannte Bedingungen (wären immer falsch); unbenutzte Dialoge, Notizen, Figuren, Minispiele; Stationen ohne `station:`-Start; doppelte Schlüssel (auch beim Zusammenführen der Kapitel in `story.js`); Dialog-Fallen (`if` ohne `goto`, unerreichbare Zeilen, doppelte Sprungmarken) |
 | CSS-Animation vs. SVG-Position | kein SVG-Element hat `transform="…"` **und** eine Klasse, deren CSS-Animation `transform` ändert (die Animation würde die Position überschreiben) |
-| Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu |
+| Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu; W20 eindeutig; Buchstabensalat = Buchstaben der Antwort; Lösungstext enthält eine erlaubte Antwort; `correct` gültig; Wechselgeld geht mit der Kasse auf; Filmriss ohne doppelte Antworten |
 | Story-Durchlauf (Graph) | spielt vom Start alle Klick- und Antwort-Kombinationen durch (mit `check`/`apply` aus `state.js`): Geschenke und Finale erreichbar? **Sackgassen** (mit Klickweg)? Dialoge, die nie drankommen? Zustände ohne „!“? |
+
+**Leistung:** Daueranimationen in der Welt gehören in einen Ort (`<g class="loc">`, also in die Zeichenfunktion in `js/art/`). Orte außerhalb des Bildes bekommen `.idle` und pausieren; hinter Vollbild-Overlays ruht die ganze Welt (`body.veiled`).
 
 Neue Prüfungen: kleine Funktion in `tools/lib/*.mjs`, in `tools/check.mjs` mit `run('Name', …)` einhängen.
 Was auch im Spiel helfen soll, gehört in `js/selfcheck.js` (läuft dann unter `?admin` und im Tool).

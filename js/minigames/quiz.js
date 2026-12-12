@@ -63,7 +63,7 @@ export function start(host, p) {
         e.preventDefault();
         const a = normalize(input.value);
         if (!a) return;
-        if ((p.answers || []).some((x) => normalize(x) === a)) win();
+        if ((p.answers || []).some((x) => normalize(x) === a) || (p.contains || []).some((x) => a.includes(normalize(x)))) win();
         else { wrong(wrongTexts[tries++ % 3]); input.select(); }
       };
       body.append(form);

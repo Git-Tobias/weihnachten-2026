@@ -4,7 +4,7 @@ import { GROUND, bake, tape, sign } from './art/helpers.js';
 import { locationArt as art } from './art/index.js';
 import { locations, hotspots } from './data/story.js';
 import { state, save, check, on, emit } from './state.js';
-import { $, anyModal, showTip, hideTip, toast } from './ui.js';
+import { $, anyModal, isVeiled, showTip, hideTip, toast } from './ui.js';
 
 export const LOC_W = WORLD_W / locations.length;
 
@@ -130,9 +130,19 @@ function apply() {
 
 let lastLoc = '', saveTick = 0;
 let last = performance.now();
+/** Orte weit außerhalb des Bildes bekommen .idle: Ihre CSS-Animationen pausieren (spart Stil- und Zeichenarbeit). */
+let locEls = [];
+function idleOffscreen() {
+  if (!locEls.length) locEls = [...svg.querySelectorAll('.loc')];
+  const from = x / scale - 150, to = (x + window.innerWidth) / scale + 150;
+  locEls.forEach((g, i) => g.classList.toggle('idle', (i + 1) * LOC_W < from || i * LOC_W > to));
+}
+const inView = (wx, pad = 120) => wx > x / scale - pad && wx < (x + window.innerWidth) / scale + pad;
+
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (isVeiled()) { requestAnimationFrame(loop); return; } // Welt ist verdeckt: nichts bewegen
   if (!anyModal()) {
     const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
     if (dir) target = clamp(target + dir * 1100 * dt);
@@ -148,17 +158,20 @@ function loop(now) {
       if (w.x > w.max || w.x < w.min) { w.dir *= -1; w.x = Math.max(w.min, Math.min(w.max, w.x)); w.pause = 0.6 + Math.random() * 1.6; }
       w.ph += dt * 10;
     }
+    if (!inView(w.x)) continue;
     const bob = w.pause > 0 ? 0 : Math.abs(Math.sin(w.ph)) * -5;
     w.g.setAttribute('transform', `translate(${w.x.toFixed(1)} ${(GROUND + 6 + bob).toFixed(1)}) scale(${w.dir} 1)`);
   }
   for (const s of skaters) {
     s.t += s.sp * dt;
+    if (!inView(s.cx, s.rx + 120)) continue;
     const sx = s.cx + Math.cos(s.t) * s.rx, sy = s.cy + Math.sin(s.t) * s.ry;
     const facing = -Math.sin(s.t) * Math.sign(s.sp) >= 0 ? 1 : -1;
     s.g.setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${facing} 1) rotate(${(Math.cos(s.t * 2) * 6).toFixed(1)})`);
   }
 
   if (++saveTick % 10 === 0) {
+    idleOffscreen();
     const cl = currentLoc();
     if (cl !== lastLoc) { lastLoc = cl; emit('locview', cl); }
     const sc = Math.round(viewCenterWorld());

@@ -143,7 +143,7 @@ export const hotspots = {
   zelt: { label: 'Krisenstab-Zelt', talk: [{ dialog: 'zelt' }] },
   kasimir: {
     label: 'Rentier Kasimir',
-    show: '!flag:abgeflogen',   // zieht im Finale den Schlitten
+    show: '!flag:finaleBereit',   // trottet im Finale zum Schlitten (dort: kasimir_start)
     attention: ['flag:metHenk', '!note:zettel4'],
     talk: [{ if: ['flag:metHenk', '!note:zettel4'], dialog: 'kasimir_zettel' }, { if: 'flag:liedOk', dialog: 'kasimir_happy' }, { dialog: 'kasimir' }],
   },

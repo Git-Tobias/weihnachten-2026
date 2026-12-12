@@ -107,6 +107,11 @@ export const hotspots = {
       { dialog: 'halle_zu' },
     ],
   },
+  kasimir_start: {   // Kasimir vor dem Schlitten, sobald er sich im Finale gemeldet hat (am Waldrand ist er dann weg)
+    label: 'Rentier Kasimir',
+    show: ['flag:finaleBereit', '!flag:abgeflogen'],
+    talk: [{ dialog: 'finale_retry' }],
+  },
   krater: {
     label: 'Landeplatz',
     show: 'flag:abgeflogen',

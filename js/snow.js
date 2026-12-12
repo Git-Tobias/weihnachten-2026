@@ -1,10 +1,12 @@
 // Schneefall auf einem Canvas über der Welt (ohne Mausereignisse).
+// Gezeichnet wird in CSS-Pixeln (dpr 1): Flocken dürfen weich sein, und ein 2x-Bildschirm muss nicht die vierfache Fläche löschen.
+// Solange ein Overlay die Welt verdeckt (body.veiled), ruht der Schnee.
 export function startSnow(canvas, count = 220) {
   const ctx = canvas.getContext('2d');
   let w, h, dpr;
   const flakes = [];
   const resize = () => {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = 1;
     w = canvas.width = window.innerWidth * dpr;
     h = canvas.height = window.innerHeight * dpr;
   };
@@ -18,6 +20,7 @@ export function startSnow(canvas, count = 220) {
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    if (document.body.classList.contains('veiled')) { requestAnimationFrame(frame); return; }
     wind = Math.sin(now / 4000) * 14 * dpr;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#fff';

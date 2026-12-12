@@ -43,7 +43,8 @@ export function absturz(x) {
       <text x="0" y="-158" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2b3a">Frostwinkel</text>
       <rect x="-48" y="-146" width="96" height="14" rx="3" fill="#fff" transform="rotate(-4)"/>
       <text x="0" y="-135" text-anchor="middle" font-size="10" font-weight="600" fill="#e5484d" transform="rotate(-4)">KRISENGEBIET</text>
-    </g>`, x + 540, G + 6)}`;
+    </g>`, x + 540, G + 6)}
+  ${hs('kasimir_start', `<g transform="scale(.72)"><g class="breathe"><use href="#reindeer" x="-100" y="-210" width="210" height="210"/></g></g>`, x + 500, G + 58)}`;
 }
 
 export function markt(x) {

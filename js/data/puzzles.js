@@ -4,7 +4,8 @@
 //    type: 'answer'  – Freitext.  answers: [erlaubte Antworten] (Groß/Klein, Umlaute, Leerzeichen egal)
 //    type: 'choice'  – Auswahl.   options: [...], correct: Index der richtigen Option
 //  Immer: title, intro, hints (3 Tipps, immer deutlicher), solution (Text für den Notausgang)
-//  Optional: show (große Anzeige, z. B. Emojis oder Buchstabensalat), who (Figur, die fragt)
+//  Optional: show (große Anzeige, z. B. Emojis oder Buchstabensalat), who (Figur, die fragt),
+//            contains: [Teilwörter] – Freitext zählt auch, wenn eins davon darin vorkommt
 //  Mit ?admin lässt sich jedes Rätsel unter „Rätsel testen“ ausprobieren.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -63,6 +64,7 @@ export const puzzles = {
     show: '🦌 🔴👃 🌫️ 🛷 🌟',
     answers: ['rudolph', 'rudolf', 'rudolph the red nosed reindeer', 'rudolf the red nosed reindeer', 'rudolph das kleine rentier', 'rudolf das kleine rentier',
       'rudolph das rentier', 'rudolf das rentier', 'rudolph mit der roten nase', 'rudolf mit der roten nase', 'rudolf das rentier mit der roten nase', 'rudolph das rentier mit der roten nase'],
+    contains: ['rudolf', 'rudolph'],   // jede Antwort mit „Rudolf“ zählt (z. B. „Rudolph mit der roten Nase“)
     hints: ['Es geht um ein Rentier. Nicht um Kasimir. Darüber ist Kasimir nicht froh.', 'Seine Nase leuchtet so hell, dass es bei Nebel den Schlitten anführen darf.', 'R u d o l …'],
     solution: 'Rudolph, the Red-Nosed Reindeer (Rudolph, das kleine Rentier)',
   },
@@ -153,11 +155,11 @@ export const puzzles = {
   },
   beispiel_auswahl: {
     title: 'Beispiel: Welcher Elf lügt?', type: 'choice', who: 'pixel',
-    intro: 'Einer der drei Elfen lügt, die anderen sagen die Wahrheit. Wer hat die Plätzchen genascht?\nA: „B war’s.“  B: „Ich war’s nicht.“  C: „A lügt.“',
+    intro: 'Genau einer der drei Elfen lügt, die anderen sagen die Wahrheit. Es geht um genaschte Plätzchen. Wer lügt?\nA: „B war’s.“  B: „Ich war’s nicht.“  C: „A lügt.“',
     options: ['Elf A', 'Elf B', 'Elf C'],
     correct: 0,
     hints: ['Probiere nacheinander aus, wer lügt, und prüfe, ob der Rest dann passt.',
       'Wenn A lügt, war B es nicht. Was sagt dann C?', 'Nur wenn A lügt, sagen B und C beide die Wahrheit.'],
-    solution: 'Elf A lügt – und hat die Plätzchen selbst genascht.',
+    solution: 'Elf A lügt. (B war es also nicht.)',
   },
 };

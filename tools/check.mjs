@@ -7,7 +7,7 @@ import { loadGame } from './lib/load.mjs';
 import { checkRefs } from './lib/refs.mjs';
 import { checkGraph } from './lib/graph.mjs';
 import { checkSyntax, checkImports, checkAssets } from './lib/modules.mjs';
-import { checkPuzzles, checkWuerfel } from './lib/puzzles.mjs';
+import { checkPuzzles, checkWuerfel, checkWechselgeld, checkFilmriss } from './lib/puzzles.mjs';
 import { checkCssTransforms } from './lib/css.mjs';
 import { checkAmbient } from './lib/ambient.mjs';
 
@@ -27,7 +27,7 @@ if (g) {
   });
   await run('Verweise, Flags, tote & doppelte Einträge', (R) => checkRefs(g, R));
   await run('Ortsgeräusche', (R) => checkAmbient(g, R));
-  await run('Rätsel-Logik', (R) => { checkPuzzles(g, R); checkWuerfel(g, R); });
+  await run('Rätsel-Logik', (R) => { checkPuzzles(g, R); checkWuerfel(g, R); checkWechselgeld(g, R); checkFilmriss(g, R); });
   await run('Story-Durchlauf (Graph)', (R) => checkGraph(g, R));
 }
 const errors = report.print({ quiet: process.argv.includes('-q') });

@@ -116,6 +116,7 @@ export function start(host, opts = {}) {
       flash(i, 220);
       if (i !== seq[pos]) {
         listening = false;
+        btns.forEach((b) => (b.disabled = true));
         help.fail();
         emit('sfx', 'nope');
         shake(card);

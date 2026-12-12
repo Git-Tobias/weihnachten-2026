@@ -65,7 +65,7 @@ export function start(host, opts = {}) {
         help.fail();
         emit('sfx', 'nope');
         status.className = 'mg-feedback fr-status bad';
-        status.textContent = ['Nein, der läuft woanders.', 'Den hat Lotte letzte Woche gezeigt. Der ist es nicht.', 'Knapp daneben. Schaut noch mal auf die Bilder.'][help.fails % 3];
+        status.textContent = ['Nein, der läuft woanders.', 'Den hat Lotte letzte Woche gezeigt. Der ist es nicht.', 'Knapp daneben. Schaut noch mal auf die Bilder.'][(help.fails - 1) % 3];
         return;
       }
       busy = true;

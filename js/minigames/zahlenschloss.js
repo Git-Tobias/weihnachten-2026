@@ -86,6 +86,7 @@ export function start(host, p) {
     // Tastatur: Ziffern tippen füllt die Räder von links, Enter öffnet
     const onKey = (e) => {
       if (!document.body.contains(card)) { window.removeEventListener('keydown', onKey); return; }
+      if (done) return;
       if (/^\d$/.test(e.key)) { digits[cursor] = +e.key; cursor = (cursor + 1) % n; emit('sfx', 'type'); show(); }
       if (e.key === 'Enter') { e.preventDefault(); tryOpen(); }
     };

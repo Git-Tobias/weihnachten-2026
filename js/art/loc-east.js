@@ -131,6 +131,33 @@ export function teich(x) {
   ${sign(cx, G + 160, 'Eislaufteich')}`;
 }
 
+/** Rennrad in Seitenansicht (Räder auf y = 0 der Gruppe), Rahmen rot, Helm am Lenker */
+const roadBike = (x, y, s = 1) => {
+  const wheel = (cx) => `<circle cx="${cx}" r="21" fill="none" stroke="#2b2b3a" stroke-width="4.5"/>
+    <circle cx="${cx}" r="17.5" fill="none" stroke="#9a9aa8" stroke-width="1.6"/>
+    <path d="M${cx} -17 V17 M${cx - 17} 0 H${cx + 17} M${cx - 12} -12 L${cx + 12} 12 M${cx - 12} 12 L${cx + 12} -12" stroke="#c9cde0" stroke-width=".8"/>
+    <circle cx="${cx}" r="2.6" fill="#4a4a5a"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round">
+    ${wheel(-30)}${wheel(30)}
+    <path d="M-25 -2.2 L-6 1.6 M-25 2.5 L-6 9.5" stroke="#4a4a5a" stroke-width="1.2" fill="none"/>
+    <circle cx="-30" r="4" fill="none" stroke="#4a4a5a" stroke-width="2"/>
+    <g fill="none" stroke="#e5484d" stroke-width="3.6">
+      <path d="M-30 0 L-5 4 L-14 -27 Z"/><path d="M-14 -27 L19 -29 L21.5 -20.5 L-5 4"/>
+    </g>
+    <path d="M21.5 -20.5 Q24 -9 30 0" stroke="#e5484d" stroke-width="3" fill="none"/>
+    <path d="M19 -29 L21.5 -20.5" stroke="#f4f1ff" stroke-width="1.4"/>
+    <rect x="3" y="-14" width="4.5" height="10" rx="2" fill="#5ad1ff" transform="rotate(-42 5 -9)"/>
+    <path d="M-14 -27 L-16.2 -34" stroke="#4a4a5a" stroke-width="2.4"/>
+    <path d="M-24 -35.5 Q-17 -38 -9 -35.5" stroke="#2b2b3a" stroke-width="3.4" fill="none"/>
+    <path d="M19 -29 L19.5 -32.5 L26 -33.5" stroke="#4a4a5a" stroke-width="2.4" fill="none"/>
+    <path d="M26 -33.5 q6 -1 6.5 5 q0.5 6 -5 6.5" stroke="#2b2b3a" stroke-width="2.6" fill="none"/>
+    <circle cx="-5" cy="4" r="6" fill="none" stroke="#4a4a5a" stroke-width="2"/>
+    <path d="M-5 4 L-1 13" stroke="#4a4a5a" stroke-width="2.6"/><path d="M-4.5 13 h7" stroke="#2b2b3a" stroke-width="2.6"/>
+    <path d="M27 -28 q-1 -9 7 -10 q8 1 7 10 z" fill="#f7d23c" stroke="#c9a227" stroke-width="1.2"/>
+    <path d="M30 -36 l2 6 M36 -37 l-1 7" stroke="#c9a227" stroke-width="1.2"/>
+  </g>`;
+};
+
 export function camping(x) {
   return `
   ${pine(x + 30, G - 40, 1.2, '#2a5f50')}
@@ -149,12 +176,11 @@ export function camping(x) {
     <circle cx="294" cy="-78" r="7" fill="#ffd66b"/><rect x="286" y="-56" width="18" height="8" rx="3" fill="#9a9aa8"/>
     <circle cx="62" cy="-30" r="26" fill="#2b2b3a"/><circle cx="62" cy="-30" r="10" fill="#9a9aa8"/>
     <circle cx="246" cy="-30" r="26" fill="#2b2b3a"/><circle cx="246" cy="-30" r="10" fill="#9a9aa8"/>
-    <g transform="translate(-34 -40)" fill="none" stroke-width="4" stroke-linecap="round">
-      <circle cx="-18" cy="0" r="22" stroke="#2b2b3a"/><circle cx="30" cy="0" r="22" stroke="#2b2b3a"/>
-      <path d="M-18 0 l18 -30 h28 l2 30 M0 -30 l-4 -10 M28 -32 h12" stroke="#e5484d"/><path d="M-18 0 h48" stroke="#e5484d"/>
-    </g>
+    <!-- leerer Heckträger: das Rennrad fährt hinten mit, auf dem Platz lehnt es am Wagen -->
+    <path d="M0 -112 h-12 v66 h12 M-12 -80 h12" stroke="#4a4a5a" stroke-width="5" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="158" cy="5" rx="66" ry="5" fill="#3d3550" opacity=".18"/>${roadBike(158, -22, 1.25)}
   </g>`)}
-  <g transform="translate(${x + 410} ${G})">
+  <g transform="translate(${x + 410} ${G}) rotate(-3 90 0)">
     <path d="M0 -40 q-2 -110 90 -120 q90 10 90 120 z" fill="#fbf0d8"/>
     <path d="M0 -70 h180" stroke="#5fb3a1" stroke-width="14"/>
     ${snowCap(10, 170, -150, 12)}

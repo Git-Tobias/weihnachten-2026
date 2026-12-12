@@ -21,10 +21,27 @@ const score = (code, guess) => {
   return { right, wrong };
 };
 
+// wie normalize() in js/minigames/shared.js
+const norm = (t) => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const letters = (t) => [...String(t).toUpperCase().replace(/[^A-ZÄÖÜ]/g, '')].sort().join('');
+
+/** Freitext-Rätsel: Lösungstext passt zu den erlaubten Antworten; Buchstabensalat (show = „L E B …“) enthält genau die Buchstaben der Antwort */
+function checkAnswerText(id, p, f, R) {
+  const okWords = [...(p.answers || []), ...(p.contains || [])].map(norm).filter(Boolean);
+  if (p.solution && !okWords.some((a) => norm(p.solution).includes(a))) R.warn(f, `Rätsel ${id}: Lösungstext „${p.solution}“ enthält keine der erlaubten Antworten`);
+  if (p.show && /^\s*[A-ZÄÖÜ](\s+[A-ZÄÖÜ])+\s*$/.test(p.show)) {
+    const want = letters(p.show);
+    if (!(p.answers || []).some((a) => letters(a) === want)) R.err(f, `Rätsel ${id}: Buchstabensalat „${p.show}“ passt zu keiner erlaubten Antwort (Buchstaben zählen)`);
+  }
+}
+
 export function checkPuzzles(g, R) {
   for (const [id, p] of Object.entries(g.puzzles)) {
     const f = 'js/data/puzzles.js';
     if (p.type === 'answer' && p.answers?.some((a) => !String(a).trim())) R.err(f, `Rätsel ${id}: leere erlaubte Antwort`);
+    if (p.type === 'answer') checkAnswerText(id, p, f, R);
+    if (p.type === 'choice' && !(p.correct >= 0 && p.correct < (p.options || []).length)) R.err(f, `Rätsel ${id}: correct = ${p.correct} zeigt auf keine Option`);
     if (p.game !== 'zahlenschloss') continue;
     const len = p.code.length;
     const clues = (p.clues || []).map((c) => ({ ...c, want: parseClue(c.text) }));
@@ -66,5 +83,37 @@ export function checkWuerfel(g, R) {
     if (sols.length !== 1) R.err(f, `Station ${id}: Aussagen lassen ${sols.length} Verteilungen zu – muss genau eine sein`);
     else if (key(sols[0]) !== key(solution)) R.err(f, `Station ${id}: Aussagen ergeben ${key(sols[0])}, eingetragen ist ${key(solution)}`);
     tests.forEach((c, j) => { if (fits(j).length === 1) R.warn(f, `Station ${id}: Aussage „${c.text.slice(0, 40)}…“ ist überflüssig`); });
+  }
+}
+
+/** Wechselgeld: Kasse hat Münzen ab 10 Cent, Teller fasst 14 Stück. Preise/Zahlungen müssen dazu passen. */
+export function checkWechselgeld(g, R) {
+  const COINS = [1000, 500, 200, 100, 50, 20, 10];
+  for (const [id, st] of Object.entries(g.stations)) {
+    if (st.game !== 'wechselgeld') continue;
+    const f = g.fileOf('stations', id);
+    const { items = {}, customers = [] } = st.opts || {};
+    Object.entries(items).forEach(([k, it]) => { if (it.price % 10) R.err(f, `Station ${id}: Preis von ${k} (${it.price} Cent) ist mit Münzen ab 10 Cent nicht herauszugeben`); });
+    customers.forEach((c, n) => {
+      const unknown = Object.keys(c.order || {}).filter((k) => !items[k]);
+      if (unknown.length) { R.err(f, `Station ${id}: Kunde ${n + 1} bestellt Unbekanntes (${unknown.join(', ')})`); return; }
+      const total = Object.entries(c.order).reduce((s, [k, m]) => s + items[k].price * m, 0);
+      const change = (c.pay || []).reduce((a, b) => a + b, 0) - total;
+      if (change < 0) R.err(f, `Station ${id}: Kunde ${n + 1} zahlt zu wenig (${total} Cent bestellt)`);
+      else if (change % 10) R.err(f, `Station ${id}: Kunde ${n + 1}: Rückgeld ${change} Cent geht mit der Kasse nicht auf`);
+      else { let rest = change, k = 0; COINS.forEach((v) => { while (rest >= v) { rest -= v; k++; } }); if (k > 14) R.err(f, `Station ${id}: Kunde ${n + 1}: Rückgeld braucht ${k} Münzen, der Teller fasst 14`); }
+    });
+  }
+}
+
+/** Filmriss: correct zeigt auf eine Option, Optionen je Runde verschieden */
+export function checkFilmriss(g, R) {
+  for (const [id, st] of Object.entries(g.stations)) {
+    if (st.game !== 'filmriss') continue;
+    const f = g.fileOf('stations', id);
+    (st.opts?.rounds || []).forEach((r, n) => {
+      if (!(r.correct >= 0 && r.correct < r.options.length)) R.err(f, `Station ${id}: Runde ${n + 1} – correct zeigt auf keine Option`);
+      if (new Set(r.options).size !== r.options.length) R.err(f, `Station ${id}: Runde ${n + 1} – doppelte Antwort`);
+    });
   }
 }
