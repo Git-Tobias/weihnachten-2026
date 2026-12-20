@@ -31,6 +31,8 @@ const log = (...a) => console.log(...a);
 const sleep = (ms) => page.waitForTimeout(ms);
 const t0 = Date.now();
 
+// Sperre bis Heiligabend überspringen (js/sperre.js), auch nach localStorage.clear()
+await page.addInitScript(() => localStorage.setItem('frostwinkel.sperre.frei', '1'));
 await page.goto(base);
 await page.evaluate(() => localStorage.clear());
 await page.reload();

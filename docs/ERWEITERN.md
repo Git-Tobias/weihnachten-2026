@@ -131,6 +131,14 @@ Das Prüf-Tool kontrolliert Orte, Geräusch-Namen, Dateien, Größe und den Eint
 - Etiketten: `print.html` liest `js/data/gifts.js`. Titel/Symbol dort ändern, dann stimmen Spiel und Etiketten überein.
   Drucken: A4 hochkant, Skalierung 100 %, Hintergrundgrafiken an. Namen stehen bewusst nicht drauf (die Farbe zeigt die Person), Titel lassen sich oben abwählen.
 
+## Sperre bis Heiligabend
+`js/data/sperre.js`: `aktiv` (an/aus), `ab` (Termin in Ortszeit, ohne „Z“), `passwort` (Hash) und die Texte der Sperrseite.
+Durchlass: `?admin` (nur für diesen Aufruf) oder Passwort über den 🔑 unten links (bleibt auf dem Gerät, Schlüssel
+`frostwinkel.sperre.frei`, „Neu beginnen“ löscht ihn nicht). Spielleitung → „Sperre wieder an“ nimmt den Durchlass zurück.
+Neues Passwort: `node tools/passwort.mjs "neues passwort"` und die Ausgabe eintragen (Groß/Klein egal).
+Tests: `tools/smoke.mjs` stellt die Uhr (Countdown, falsches Passwort, Ablauf, Freigabe, `?admin`, nach dem Termin);
+`tools/gesamttest.mjs` setzt die Freigabe per `addInitScript`. Das Repo ist öffentlich: Der Hash hält nur Neugierige auf, keine Profis.
+
 ## Prüf-Tool (Pflicht vor jedem Push)
 ```
 node tools/check.mjs        # Daten, Verweise, Story-Graph, Module – ohne Browser, ohne Abhängigkeiten

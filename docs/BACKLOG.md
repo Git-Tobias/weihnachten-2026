@@ -73,3 +73,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Kasimir mit Geschirr/Leine sichtbar vor den Schlitten spannen (jetzt steht er davor)
 - ☐ Glocken-Simon/Badminton: Leertaste nicht auf fokussierte Knöpfe wirken lassen (bisher nur theoretisch, nicht beobachtet)
 - ☐ Rollenrennen: Namen „Ihr“/„Tilda“ am Start überlappen leicht, beim Start Tilda etwas versetzt zeigen
+
+## Sperre bis Heiligabend (20.12.)
+- ☑ Countdown-Sperre bis 24.12. 0 Uhr, Durchlass per `?admin` oder Passwort, „Sperre wieder an“ in der Spielleitung (Tobi, 20.12.)
+- ☐ Optional: Uhrzeit der Freigabe auf die Bescherung legen (z. B. 24.12. 17 Uhr), falls Tobi das möchte (`ab` in `js/data/sperre.js`)

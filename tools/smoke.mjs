@@ -145,6 +145,65 @@ for (const [w, h] of VIEWPORTS) {
   await page.close();
 }
 
+// Sperre bis Heiligabend (js/sperre.js): mit gestellter Uhr prüfen, ohne ?admin
+{
+  const R = report.section('Sperre bis Heiligabend');
+  const { sperre } = await import('../js/data/sperre.js');
+  const ab = new Date(sperre.ab).getTime();
+  const visible = (page) => page.evaluate(() => !!document.querySelector('#sperre:not(.out)'));
+  const title = (page) => page.waitForSelector('#title [data-a="new"]', { timeout: 6000 }).then(() => true).catch(() => false);
+  for (const [w, h] of VIEWPORTS) {
+    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    page.on('pageerror', (e) => R.err('js/sperre.js', `Skriptfehler: ${e.message}`));
+    page.on('console', (m) => { if (m.type() === 'error') R.err('js/sperre.js', `Konsole: ${m.text()}`); });
+    try {
+      // 1) vier Tage vorher: Sperre mit Countdown, kein Titelbild, falsches Passwort bleibt draußen
+      await page.clock.install({ time: ab - 4 * 86400e3 + 3723e3 });
+      await page.goto(base);
+      await page.waitForSelector('body.ready', { timeout: 15000 });
+      await page.waitForTimeout(400);
+      if (sperre.aktiv) {
+        if (!(await visible(page))) R.err('js/sperre.js', 'Vor dem Termin keine Sperre zu sehen');
+        if (await page.$('#title')) R.err('js/main.js', 'Titelbild liegt trotz Sperre schon bereit');
+        const count = await page.$$eval('.sp-unit b', (x) => x.map((b) => b.textContent).join(':'));
+        if (!count.startsWith('03:22:57:5')) R.err('js/sperre.js', `Countdown zeigt ${count} statt 03:22:57:57`);
+        const cover = await page.evaluate(coveredBy, '.sp-key');
+        if (cover) R.err('js/sperre.js', `Schlüssel-Knopf verdeckt von ${cover}`);
+        if (SHOTS) await page.screenshot({ path: join(ROOT, `tools/out/${w}x${h}-sperre.png`) });
+        await page.click('.sp-key');
+        await page.fill('.sp-form input', 'falsch geraten');
+        await page.press('.sp-form input', 'Enter');
+        await page.waitForTimeout(200);
+        if (!(await visible(page))) R.err('js/sperre.js', 'Falsches Passwort öffnet das Spiel');
+        if (!(await page.textContent('.sp-msg'))) R.err('js/sperre.js', 'Falsches Passwort ohne Meldung');
+        // 2) Countdown läuft ab: Sperre geht von selbst auf, Titelbild erscheint
+        await page.clock.setSystemTime(ab - 1500);
+        await page.clock.runFor(2500);
+        if (!(await title(page))) R.err('js/sperre.js', 'Nach Ablauf des Countdowns erscheint kein Titelbild');
+        // 3) Durchlass per gespeicherter Freigabe und per ?admin
+        await page.clock.setSystemTime(ab - 86400e3);
+        await page.evaluate(() => localStorage.setItem('frostwinkel.sperre.frei', '1'));
+        await page.reload(); await page.waitForSelector('body.ready');
+        if (!(await title(page))) R.err('js/sperre.js', 'Freigeschaltetes Gerät sieht trotzdem die Sperre');
+        await page.evaluate(() => localStorage.clear());
+        await page.goto(`${base}?admin`); await page.waitForSelector('body.ready');
+        if (!(await title(page))) R.err('js/sperre.js', '?admin kommt nicht an der Sperre vorbei');
+        await page.goto(base); await page.waitForSelector('body.ready'); await page.waitForTimeout(300);
+        if (!(await visible(page))) R.err('js/sperre.js', 'Nach ?admin ist das Gerät dauerhaft offen (soll nur per Passwort)');
+      } else R.info('Sperre ist ausgeschaltet (aktiv: false)');
+      // 4) ab dem Termin: keine Sperre
+      await page.clock.setSystemTime(ab + 60e3);
+      await page.evaluate(() => localStorage.clear());
+      await page.reload(); await page.waitForSelector('body.ready');
+      if (!(await title(page)) || (await visible(page))) R.err('js/sperre.js', 'Ab dem Termin ist das Spiel noch gesperrt');
+    } catch (e) {
+      R.err('js/sperre.js', `Ablauf abgebrochen: ${e.message.split('\n')[0]}`);
+    }
+    await page.close();
+  }
+  R.info('Sperre, Countdown, falsches Passwort, Ablauf, Freigabe, ?admin geprüft');
+}
+
 await browser.close();
 server.close();
 process.exit(report.print() ? 1 : 0);

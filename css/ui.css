@@ -296,3 +296,22 @@ body.title-open #placebar { display: none; }
 .mg-hint { margin: 0; background: #fff9db; border-radius: 12px; padding: .35em .8em; animation: pop .3s; }
 .mg-solution { background: #d9f2df; }
 .mg-hint-btn { font-size: .9em; }
+
+/* ── Sperre bis Heiligabend (js/sperre.js) ── */
+.sperre { z-index: 72; }
+.sp-count { display: flex; gap: 1em; justify-content: center; margin: .2em 0 1.2em; }
+.sp-unit { background: rgba(255, 255, 255, .12); border: 2px solid rgba(255, 255, 255, .18); border-radius: 18px; padding: .5em .7em .4em; min-width: 5.6em; }
+.sp-unit b { display: block; font-size: 2.6em; line-height: 1.05; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 3px 0 var(--red); }
+.sp-unit span { font-size: .85em; opacity: .75; letter-spacing: .08em; text-transform: uppercase; }
+.sp-text { max-width: 34em; margin: 0 auto; opacity: .85; line-height: 1.45; }
+.sp-beacons { display: flex; gap: 1.6em; justify-content: center; margin-top: 1.3em; }
+.sp-beacons i { width: .9em; height: .9em; border-radius: 50%; background: #ffb03b; box-shadow: 0 0 12px #ff9f1c; animation: sp-blink 1.4s steps(1) infinite; }
+.sp-beacons i:nth-child(2) { animation-delay: .7s; }
+@keyframes sp-blink { 50% { background: #7a4a2a; box-shadow: none; } }
+.sp-key { position: fixed; left: 18px; bottom: 14px; border: 0; background: none; font-size: 1.1em; opacity: .22; cursor: pointer; }
+.sp-key:hover { opacity: .7; }
+.sp-form { position: fixed; left: 18px; bottom: 54px; display: flex; gap: .6em; align-items: center; flex-wrap: wrap; max-width: 30em; }
+.sp-form input { font: inherit; padding: .5em .8em; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .92); color: var(--ink); width: 13em; }
+.sp-form .btn { padding: .45em 1.1em; font-size: 1em; }
+.sp-msg { flex-basis: 100%; text-align: left; color: #ffc2c4; min-height: 1.2em; font-size: .9em; }
+.sp-form.wrong input { animation: mgshake .4s; }

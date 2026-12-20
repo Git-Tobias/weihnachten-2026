@@ -13,6 +13,7 @@ import { playIntro } from './scenes/intro.js';
 import * as ambient from './ambient.js';
 import { people, gifts } from './data/gifts.js';
 import { symbolSvg } from './art/symbols.js';
+import { gate } from './sperre.js';
 
 /** Fortschritt für den Titelbildschirm: 9 Symbole, gefundene in Personenfarbe. */
 function progressRow() {
@@ -110,10 +111,11 @@ async function boot() {
   hud.init({ onMenu: openMenu });
   engine.init();
   ambient.init();
-  if (new URLSearchParams(location.search).has('admin')) {
-    (await import('./admin.js')).init();
-  }
+  const isAdmin = new URLSearchParams(location.search).has('admin');
+  if (isAdmin) (await import('./admin.js')).init();
   document.body.classList.add('ready');
+  // Vor Heiligabend nur Countdown (js/data/sperre.js); die Spielleitung (?admin) kommt immer durch
+  await gate({ bypass: isAdmin });
   titleScreen();
 }
 
