@@ -10,6 +10,8 @@ import { selfcheck } from './selfcheck.js';
 import { playIntro } from './scenes/intro.js';
 import { scrollToLoc } from './world.js';
 import * as dialog from './dialog.js';
+import { isFreed, relock, opensAt } from './sperre.js';
+import { sperre } from './data/sperre.js';
 
 let panel, checkResult = null;
 
@@ -59,6 +61,10 @@ function render() {
       <div class="adm-row"><button data-act="check">Jetzt prüfen</button></div>
       ${checkResult ? `<ul class="adm-check">${checkResult.length ? checkResult.map((r) => `<li class="${r.level === 'Fehler' ? 'bad' : ''}"><b>${r.level}:</b> ${r.m}</li>`).join('') : '<li class="ok">Alles in Ordnung ✓</li>'}</ul>` : ''}
     </section>
+    <section><h3>Sperre bis Heiligabend <small>(${sperre.aktiv ? `offen ab ${opensAt().toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}` : 'ausgeschaltet'})</small></h3><div class="adm-row">
+      <span class="adm-state">${isFreed() ? 'Dieses Gerät ist per Passwort freigeschaltet.' : 'Dieses Gerät sieht ohne ?admin die Sperre.'}</span>
+      ${isFreed() ? '<button data-act="relock">Sperre wieder an</button>' : ''}
+    </div></section>
     <section><h3>Sonstiges</h3><div class="adm-row">
       <button data-act="print">Etiketten drucken</button>
       <button data-act="intro">Intro abspielen</button>
@@ -105,6 +111,7 @@ async function onClick(e) {
       try { replaceState(JSON.parse(txt)); toast('Spielstand geladen.'); } catch { toast('Das war kein gültiger Spielstand.', { kind: 'warn' }); }
       break;
     }
+    case 'relock': relock(); toast('Sperre auf diesem Gerät wieder an (ohne ?admin).'); break;
     case 'reset':
       if (await ask('Wirklich den kompletten Spielstand löschen?', 'Ja, löschen')) { reset(); location.href = location.pathname + '?admin'; }
       return;
