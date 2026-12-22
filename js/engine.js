@@ -5,7 +5,7 @@ import { load } from './minigames/index.js';
 import { state, save, check, apply, on, emit } from './state.js';
 import * as dialog from './dialog.js';
 import * as reward from './reward.js';
-import { el, openModal, closeModal } from './ui.js';
+import { el, toast, openModal, closeModal } from './ui.js';
 
 let busy = false;
 
@@ -43,6 +43,7 @@ export async function runGame(game, opts = {}) {
     ok = await mod.start(host.querySelector('.mg-host'), opts);
   } catch (err) {
     console.error(err);
+    toast('Das Rätsel wollte nicht starten. Bitte die Figur noch einmal ansprechen.', { kind: 'warn', ms: 6000 });
   }
   host.remove();
   closeModal('minigame');
@@ -67,11 +68,25 @@ export async function runStation(id) {
 export async function completeStation(id) {
   const st = stations[id];
   if (!st) return;
+  // Merken, bis alles durch ist: Wer beim Auspacken neu lädt (oder der Laptop geht aus), bekommt Karte, Freischaltung und Dialog noch einmal
+  state.pending = id;
+  save();
   // Zwischen-Rätsel haben kein Geschenk, sie schalten nur etwas frei (done)
   if (st.gift) {
     apply(`gift:${st.gift}`);
     await reward.show(st.gift);
   }
   (st.done || []).forEach(apply);
-  if (st.after) await dialog.play(st.after);
+  // Zum Schluss des Dialogs (vor dem Speichern) ist die Station erledigt. Er kann direkt die nächste Station starten.
+  const clear = () => { if (state.pending === id) { state.pending = null; save(); } };
+  if (st.after) await dialog.play(st.after, { onEnd: clear });
+  else clear();
+}
+
+/** Nach dem Neuladen: angefangene Belohnung zu Ende bringen. Liefert false, wenn nichts offen war. */
+export async function resume() {
+  if (!state.pending) return false;
+  if (!stations[state.pending]) { state.pending = null; save(); return false; }
+  await completeStation(state.pending);
+  return true;
 }

@@ -337,3 +337,12 @@
 .ab-gifts .gift-symbol { width: 100%; height: 100%; }
 .ab-thanks { font-size: 1.15em; margin: 1em 0 1.2em; }
 .ab-start:disabled { opacity: .45; cursor: default; animation: none; }
+
+/* Niedrige Fenster (Laptop mit 125–150 % Skalierung und Browser-Leisten): etwas enger, damit nichts gescrollt werden muss */
+@media (max-height: 780px) {
+  .mg-card, .mg-card.mg-wide { max-height: 97vh; padding: .8em 1.5em .9em; }
+  .mg-head { margin-bottom: .3em; }
+  .mg-portrait { width: 3.2em; height: 3.2em; }
+  .mg-intro { margin: .5em 0; line-height: 1.35; }
+  .ab-count { min-height: 0; }
+}

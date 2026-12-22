@@ -23,7 +23,11 @@ export function frame(host, { title, who, onCancel }) {
     <div class="mg-body"></div>
     <footer class="mg-foot"></footer></div>`);
   card.querySelector('h2').textContent = title || '';
-  card.querySelector('.mg-cancel').onclick = () => { emit('sfx', 'click'); onCancel?.(); };
+  card.querySelector('.mg-cancel').onclick = () => {
+    if (card.classList.contains('solved')) return; // schon geschafft: Der Sieg läuft gerade noch aus
+    emit('sfx', 'click');
+    onCancel?.();
+  };
   host.append(card);
   return { card, body: card.querySelector('.mg-body'), foot: card.querySelector('.mg-foot') };
 }

@@ -131,7 +131,7 @@ const HELDEN = [
 // ── Station s2: Filmriss. Jede Runde: Emoji-Schnipsel + 4 Titel, correct = Index
 const FILME = [
   { show: '🌰 🌰 🌰 👸 🐴 ❄️', options: ['Drei Haselnüsse für Aschenbrödel', 'Schneewittchen', 'Die Eiskönigin', 'Der kleine Lord'], correct: 0 },
-  { show: '🏠 👦 🎄 🪤 🦹 🦹', options: ['Schöne Bescherung', 'Kevin – Allein zu Haus', 'Der Polarexpress', 'Ghostbusters'], correct: 1 },
+  { show: '🏠 👦 😱 🎄 🦹 🦹', options: ['Schöne Bescherung', 'Kevin – Allein zu Haus', 'Der Polarexpress', 'Ghostbusters'], correct: 1 },
   { show: '💍 🌋 🧙 🦶 🦶', options: ['Harry Potter', 'Die unendliche Geschichte', 'Der Herr der Ringe', 'Die Chroniken von Narnia'], correct: 2 },
   { show: '💚 😠 🎄 🎁 🏔️ 🐕', options: ['Shrek', 'Der Grinch', 'Die Muppets-Weihnachtsgeschichte', 'Ice Age'], correct: 1 },
   { show: '🏢 👮 🎄 💥 🦶', options: ['Mission: Impossible', 'Kevin – Allein in New York', 'Flammendes Inferno', 'Stirb langsam'], correct: 3 },
@@ -239,7 +239,7 @@ export const dialogs = {
         { text: 'Wo ist der Projektor?', goto: 'projektor' },
         { text: 'Gibt es Rabatt für Leute vom Kino?', goto: 'rabatt' },
       ] },
-    { label: 'runde', who: 'lotte', text: 'Spielleiter Bodo Würfelbart und seine Gruppe. Die spielen jeden Dienstag im Saal, weil es da so schön dunkel ist. Seit dem Absturz spielen sie durch. Heute ist Donnerstag.' },
+    { label: 'runde', who: 'lotte', text: 'Spielleiter Bodo Würfelbart und seine Gruppe. Die spielen jeden Dienstag im Saal, weil es da so schön dunkel ist. Diesmal haben sie einfach nicht mehr aufgehört. Heute ist Donnerstag.' },
     { label: 'rabatt', who: 'lotte', text: 'Du arbeitest auch im Kino? Dann weißt du ja: Rabatt gibt es nicht. Aber Popcorn vom Boden. Frisch gefallen.' },
     { label: 'projektor', who: 'lotte', text: 'Ich habe einen Verdacht. Vorhin rief da drin jemand: „Ich hebe den leuchtenden Kristall auf!“ Mein Projektor leuchtet. Ich ziehe Schlüsse.' },
     { who: 'lotte', text: 'Außerdem liegt in ihrem Abenteuer angeblich ein Päckchen mit Kerze. Als Schatz. Ganz am Ende, hinter dem Drachen.' },

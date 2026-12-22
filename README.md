@@ -37,9 +37,10 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 | `js/audio.js` | Musik und Soundeffekte (WebAudio), Regler Musik, Effekte und Orte |
 | `js/ambient.js`, `js/data/ambient.js` | Ortsgeräusche je Ort (Aufnahmen in `assets/audio/orte/`), weich überblendet |
 | `js/admin.js` | Spielleiter-Seite (`?admin`) |
+| `js/wach.js` | Bildschirm wach halten, Fokus nach Mausklicks abgeben |
 | `js/sperre.js` | Countdown-Sperre bis Heiligabend (Daten: `js/data/sperre.js`) |
 | `print.html`, `js/print.js`, `css/print.css` | Etiketten-Seite: 9 Geschenk-Etiketten auf A4 (gleiche Daten wie die Belohnungskarten) |
-| `tools/` | Prüf-Tool `check.mjs`, Browser-Test `smoke.mjs`, Gesamttest `gesamttest.mjs` |
+| `tools/` | Prüf-Tool `check.mjs`, Browser-Test `smoke.mjs`, Stabilitätstest `stabil.mjs`, Gesamttest `gesamttest.mjs` |
 | `js/scenes/intro.js` | Absturz-Intro (Finale-Animation: `js/minigames/abflug.js`) |
 | `js/minigames/` | Verzeichnis `index.js`, gemeinsame Bausteine `shared.js`, Rätsel `quiz.js` und je ein Modul pro Minispiel |
 | `js/selfcheck.js` | Selbsttest der Daten (Spielleitung) |

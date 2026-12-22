@@ -25,3 +25,6 @@ export async function load(id) {
   if (!def) throw new Error(`Minispiel „${id}“ ist nicht im Verzeichnis js/minigames/index.js`);
   return import(`./${def.file}`);
 }
+
+/** Alle Module im Hintergrund laden, damit ein WLAN-Aussetzer später kein Minispiel verhindert */
+export const preload = () => Promise.allSettled(Object.keys(minigames).map(load));

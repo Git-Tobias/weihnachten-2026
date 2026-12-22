@@ -191,7 +191,7 @@ export function createPlayer(ctx, out, { onSong, getVolume } = {}) {
     const second = { bells: 'musicbox', musicbox: 'bells', flute: 'bells', marimba: 'musicbox', pluck: 'marimba' };
     timer = setInterval(() => {
       if (my !== gen) return;
-      const horizon = ctx.currentTime + 0.5;
+      const horizon = ctx.currentTime + (document.hidden ? 2 : 0.5); // im Hintergrund taktet der Browser langsamer
       while (i < events.length && t0 + events[i].t * beat < horizon) {
         const e = events[i++], at = t0 + e.t * beat;
         if (e.type === 'n') voice(ctx, out, at, mtof(e.n.m), e.n.d * beat, e.r ? second[song.lead] || song.lead : song.lead, e.r ? 0.9 : 1);

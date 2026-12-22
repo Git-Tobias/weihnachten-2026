@@ -145,11 +145,12 @@ node tools/check.mjs        # Daten, Verweise, Story-Graph, Module – ohne Brow
 node tools/check.mjs -q     # nur Fehler zeigen (Hinweise zählen nur)
 node tools/smoke.mjs        # Browser (Playwright): Konsole, Selbsttest mit echtem DOM, alle Minispiele, Story-Start
 node tools/smoke.mjs --shots  # zusätzlich Screenshots 1920×1080 + 1440×900 nach tools/out/ (nicht eingecheckt)
+node tools/stabil.mjs       # was am Abend schiefgehen kann: Neuladen, zweiter Tab, offline, kleine Fenster (ca. 40 s), Option --shots
 node tools/gesamttest.mjs   # ganzes Spiel von vorn bis zum Abflug (ca. 6 Min.), Option 1440x900 und --shots
 ```
 Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS …`; Exit-Code 1 bei Fehlern.
 **Fehler müssen weg, Hinweise sind Info** (z. B. Platzhalter-Stationen, Rätsel-Vorlagen). Die GitHub Action
-`.github/workflows/check.yml` führt beides bei jedem Push und Pull Request aus.
+`.github/workflows/check.yml` führt check, smoke und stabil bei jedem Push und Pull Request aus.
 
 | Bereich | prüft |
 |---|---|
@@ -162,7 +163,7 @@ Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS �
 | Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu; W20 eindeutig; Buchstabensalat = Buchstaben der Antwort; Lösungstext enthält eine erlaubte Antwort; `correct` gültig; Wechselgeld geht mit der Kasse auf; Filmriss ohne doppelte Antworten |
 | Story-Durchlauf (Graph) | spielt vom Start alle Klick- und Antwort-Kombinationen durch (mit `check`/`apply` aus `state.js`): Geschenke und Finale erreichbar? **Sackgassen** (mit Klickweg)? Dialoge, die nie drankommen? Zustände ohne „!“? |
 
-**Leistung:** Daueranimationen in der Welt gehören in einen Ort (`<g class="loc">`, also in die Zeichenfunktion in `js/art/`). Orte außerhalb des Bildes bekommen `.idle` und pausieren; hinter Vollbild-Overlays ruht die ganze Welt (`body.veiled`).
+**Leistung:** Daueranimationen in der Welt gehören in einen Ort (`<g class="loc">`, also in die Zeichenfunktion in `js/art/`). Orte außerhalb des Bildes bekommen `.idle`, sind unsichtbar und pausieren. Zeichnung darum höchstens 150 Einheiten über den Ortsrand ragen lassen; hinter Vollbild-Overlays ruht die ganze Welt (`body.veiled`).
 
 Neue Prüfungen: kleine Funktion in `tools/lib/*.mjs`, in `tools/check.mjs` mit `run('Name', …)` einhängen.
 Was auch im Spiel helfen soll, gehört in `js/selfcheck.js` (läuft dann unter `?admin` und im Tool).
@@ -170,6 +171,7 @@ Was auch im Spiel helfen soll, gehört in `js/selfcheck.js` (läuft dann unter `
 ## Prüfablauf vor jedem Push (für jede Etappe)
 1. **`node tools/check.mjs`** → `ERGEBNIS: OK` (ersetzt `node --check`, Selbsttest-Klick und Story-Durchlauf von Hand).
 2. **`node tools/smoke.mjs --shots`** → OK; Screenshots in `tools/out/` der neuen Stationen ansehen (1920×1080 + 1440×900).
+   Danach **`node tools/stabil.mjs`** → OK.
 3. Nur bei neuer Optik/Interaktion: gezielter Playwright-Durchlauf der neuen Station
    (`import('./js/engine.js').then(m => m.runStation('m1'))`, nicht awaiten).
 4. **Code-Review** des neuen Codes auf Bugs und doppelten Code.

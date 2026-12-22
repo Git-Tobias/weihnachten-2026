@@ -1,10 +1,12 @@
 // Dialogsystem: Porträt, Name, Schreibmaschinen-Text, Antwortoptionen, Aktionen.
 import { characters, dialogs } from './data/story.js';
-import { apply, check, emit } from './state.js';
-import { $, el, openModal, closeModal } from './ui.js';
+import { apply, check, emit, holdSave, releaseSave } from './state.js';
+import { $, el, openModal, closeModal, isVeiled } from './ui.js';
 
 let root, portrait, nameEl, textEl, choicesEl, nextEl;
 let advance = null; // aktueller "weiter"-Callback
+let typer = 0;      // Schreibmaschinen-Takt
+let stop = null;    // bricht den laufenden Dialog ab (siehe cancel)
 
 export function init() {
   root = el(`<div id="dialog" class="hidden" role="dialog" aria-live="polite">
@@ -27,7 +29,8 @@ export function init() {
     advance?.();
   });
   window.addEventListener('keydown', (e) => {
-    if (root.classList.contains('hidden')) return;
+    // Notizbuch, Tafel oder Titelbild liegen über dem Gespräch: Tasten gehören dann nicht dem Dialog
+    if (root.classList.contains('hidden') || e.repeat || isVeiled()) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); advance?.(); }
     const n = parseInt(e.key, 10);
     if (n >= 1) choicesEl.querySelectorAll('.dlg-choice')[n - 1]?.click();
@@ -42,11 +45,12 @@ function typeLine(text) {
     const finish = () => {
       if (done) return;
       done = true;
-      clearInterval(timer);
+      clearInterval(typer);
       textEl.textContent = text;
       resolve();
     };
-    const timer = setInterval(() => {
+    clearInterval(typer);
+    typer = setInterval(() => {
       i++;
       textEl.textContent = text.slice(0, i);
       if (i % 3 === 0 && text[i - 1] !== ' ') emit('sfx', 'type');
@@ -111,12 +115,30 @@ export function questionRound(lines, at) {
 
 const WEITER = { text: 'Alles klar, weiter.' };
 
+/** Laufendes Gespräch sofort beenden (Neubeginn, Spielleitung). Offene Aktionen und Stationen entfallen. */
+export function cancel() { stop?.(); }
+
 /** Spielt einen Dialog (ID aus story.js oder Zeilen-Array). Resolved, wenn er endet.
  *  Nebenfragen (siehe questionRound) bleiben wählbar: Nach der Antwort kommt man zurück zur Auswahl. Wählt man gleich
- *  den Hauptweg, wandern offene Nebenfragen zur nächsten Auswahl im Dialog bzw. ans Ende („Alles klar, weiter.“). */
-export async function play(idOrLines) {
+ *  den Hauptweg, wandern offene Nebenfragen zur nächsten Auswahl im Dialog bzw. ans Ende („Alles klar, weiter.“).
+ *  Gespeichert wird erst am Ende (holdSave). onEnd läuft direkt davor. */
+export async function play(idOrLines, { onEnd } = {}) {
   const lines = typeof idOrLines === 'string' ? dialogs[idOrLines] : idOrLines;
-  if (!lines) { console.warn('Dialog fehlt', idOrLines); return; }
+  if (!lines) { console.warn('Dialog fehlt', idOrLines); onEnd?.(); return; }
+  cancel(); // nie zwei Gespräche gleichzeitig
+  let stopped = false, interrupt;
+  const stopSignal = new Promise((r) => { interrupt = r; });
+  const until = (p) => Promise.race([p, stopSignal]);
+  const close = () => {
+    stop = null;
+    advance = null;
+    root.classList.add('hidden');
+    closeModal('dialog');
+    onEnd?.();
+    releaseSave();
+  };
+  stop = () => { stopped = true; clearInterval(typer); choicesEl.innerHTML = ''; root.classList.remove('in'); close(); interrupt(); };
+  holdSave();
   openModal('dialog');
   root.classList.remove('hidden');
   requestAnimationFrame(() => root.classList.add('in'));
@@ -156,7 +178,8 @@ export async function play(idOrLines) {
     if (!line.text) { act(line.do); i = line.goto ? find(line.goto) : i + 1; continue; }
 
     setSpeaker(line.who);
-    await typeLine(line.text);
+    await until(typeLine(line.text));
+    if (stopped) return;
     act(line.do);
 
     // Welche Auswahl gehört zu dieser Zeile?
@@ -167,14 +190,15 @@ export async function play(idOrLines) {
       if (q) open = [...open, ...q.side.filter((x) => !open.some((o) => o.choice === x.choice))];
     } else if (ret && i === ret.back) menu = ret.menu;                    // Nebenfrage zu Ende: zurück zur Auswahl
     else if (open.length && endsAfter(i)) menu = -1;                       // letzte Zeile: offene Nebenfragen anbieten
-    if (menu === null) { await waitAdvance(); i = line.goto ? find(line.goto) : i + 1; continue; }
+    if (menu === null) { await until(waitAdvance()); if (stopped) return; i = line.goto ? find(line.goto) : i + 1; continue; }
 
     const mine = menu >= 0 ? own(menu) : [WEITER];
     const sideOrder = menu >= 0 && lines[menu].choices ? lines[menu].choices : [];
     // Reihenfolge: Nebenfragen dieser Zeile an ihrer Stelle, mitgebrachte Nebenfragen davor
     const here = sideOrder.filter((c) => open.some((o) => o.choice === c) || mine.includes(c));
     const carried = open.filter((o) => !sideOrder.includes(o.choice)).map((o) => o.choice);
-    const c = await showChoices([...carried, ...here, ...(menu === -1 ? mine : mine.filter((m) => !here.includes(m)))]);
+    const c = await until(showChoices([...carried, ...here, ...(menu === -1 ? mine : mine.filter((m) => !here.includes(m)))]));
+    if (stopped) return;
     act(c.do);
     const side = open.find((o) => o.choice === c);
     if (side) {
@@ -193,9 +217,8 @@ export async function play(idOrLines) {
   }
   root.classList.remove('in');
   await new Promise((r) => setTimeout(r, 200));
-  root.classList.add('hidden');
-  closeModal('dialog');
-  advance = null;
+  if (stopped) return;
+  close();
   after.forEach(apply); // Stationen erst nach dem Dialog starten
 }
 

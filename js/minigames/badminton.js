@@ -203,7 +203,7 @@ export function start(host, opts = {}) {
       const k = KEYS[e.key];
       if (!k) return;
       e.preventDefault();
-      if (!go.isConnected) input(k);
+      if (!go.isConnected && !e.repeat) input(k); // gedrückt halten zählt nicht
     }
     window.addEventListener('keydown', onKey);
     body.querySelectorAll('.bm-btn').forEach((b) => { b.onclick = () => { if (!go.isConnected) input(b.dataset.k); }; });

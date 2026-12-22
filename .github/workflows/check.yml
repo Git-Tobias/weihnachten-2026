@@ -16,6 +16,8 @@ jobs:
         run: npm i --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
       - name: Browser-Test (node tools/smoke.mjs)
         run: node tools/smoke.mjs --shots
+      - name: Stabilitätstest (node tools/stabil.mjs)
+        run: node tools/stabil.mjs --shots
       - name: Screenshots
         if: always()
         uses: actions/upload-artifact@v4

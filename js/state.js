@@ -16,30 +16,71 @@ export const defaultState = () => ({
   unlocked: ['absturz'],
   scroll: 0,          // letzte Position in der Welt (Weltkoordinaten)
   counters: {},       // wie oft eine Nebenfigur schon geredet hat
+  pending: null,      // geschaffte Station, deren Belohnung/Dialog noch läuft (engine.js holt sie nach dem Neuladen nach)
 });
+
+/** Gespeichertes zurechtrücken: fehlende oder falsche Felder bekommen den Startwert (alter/beschädigter Spielstand) */
+function clean(obj) {
+  const def = defaultState();
+  const res = { ...def, ...obj };
+  for (const k of ['flags', 'gifts', 'counters']) if (!res[k] || typeof res[k] !== 'object' || Array.isArray(res[k])) res[k] = def[k];
+  for (const k of ['notes', 'unlocked']) if (!Array.isArray(res[k])) res[k] = def[k];
+  if (!Number.isFinite(res.chapter)) res.chapter = 0;
+  if (!Number.isFinite(res.scroll)) res.scroll = 0;
+  return res;
+}
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
-    return { ...defaultState(), ...JSON.parse(raw) };
+    return clean(JSON.parse(raw));
   } catch { return null; }
 }
 
 export const state = load() || defaultState();
 
-let saveTimer = 0;
-export function save() {
+let saveTimer = 0, holds = 0, dirty = false;
+function write() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* voll/privat */ }
-  }, 50);
+  saveTimer = 0;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* voll/privat */ }
+}
+export function save() {
+  if (holds) { dirty = true; return; }
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(write, 50);
 }
 
-export function hasSave() { return !!localStorage.getItem(KEY) && state.started; }
+/** Speichern anhalten, solange ein Dialog läuft: Wird mittendrin neu geladen, steht der Spielstand wie vor dem Gespräch,
+ *  und man spricht die Figur einfach noch einmal an. Sonst wäre z. B. das „!“ weg, der neue Ort aber noch zu. */
+export function holdSave() { if (saveTimer) write(); holds++; }
+export function releaseSave() {
+  holds = Math.max(0, holds - 1);
+  if (!holds && dirty) { dirty = false; write(); }
+}
+// Tab zu, Laptop zu, Neuladen: Was noch in der Warteschleife steht, sofort schreiben (?. weil tools/check.mjs die Datei ohne Browser lädt)
+globalThis.addEventListener?.('pagehide', () => { if (saveTimer) write(); });
+// Zweiter Tab (z. B. ?admin neben dem Spiel): Änderungen übernehmen, statt sie mit dem alten Stand zu überschreiben
+globalThis.addEventListener?.('storage', (e) => {
+  if (e.key !== KEY || !e.newValue || holds) return;
+  try {
+    const next = clean(JSON.parse(e.newValue));
+    next.scroll = state.scroll;
+    Object.assign(state, next);
+    emit('change', { type: 'sync' });
+  } catch { /* unlesbar: eigenen Stand behalten */ }
+});
+
+export function hasSave() {
+  try { return !!localStorage.getItem(KEY) && state.started; } catch { return false; }
+}
 
 export function reset() {
-  localStorage.removeItem(KEY);
+  dirty = false;
+  clearTimeout(saveTimer);
+  saveTimer = 0;
+  try { localStorage.removeItem(KEY); } catch { /* privat */ }
   Object.keys(state).forEach((k) => delete state[k]);
   Object.assign(state, defaultState());
   emit('change', { type: 'reset' });
@@ -47,7 +88,7 @@ export function reset() {
 
 export function replaceState(obj) {
   Object.keys(state).forEach((k) => delete state[k]);
-  Object.assign(state, defaultState(), obj);
+  Object.assign(state, clean(obj));
   save();
   emit('change', { type: 'replace' });
 }

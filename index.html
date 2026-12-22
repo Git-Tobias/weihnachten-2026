@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/world.css">
   <link rel="stylesheet" href="css/ui.css">
   <link rel="stylesheet" href="css/minigames.css">
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" onerror="window.ladeFehler && ladeFehler()"></script>
 </head>
 <body>
   <div id="sprites" aria-hidden="true"></div>
@@ -20,7 +20,15 @@
     <div id="layer-world" class="layer"></div>
   </main>
   <canvas id="snow"></canvas>
-  <div id="loading">Frostwinkel lädt …</div>
+  <div id="loading"><p>Frostwinkel lädt …</p></div>
+  <script>
+    // Ohne Module: greift auch, wenn eine Spieldatei nicht ankommt
+    window.ladeFehler = function () {
+      if (document.body.classList.contains('ready')) return;
+      document.getElementById('loading').innerHTML = '<div><p>Frostwinkel ist gerade eingeschneit. Bitte Internet prüfen.</p><button class="btn btn-big" onclick="location.reload()">Noch mal laden</button></div>';
+    };
+    setTimeout(window.ladeFehler, 20000);
+  </script>
   <div id="too-small">Bitte das Browserfenster größer machen (mindestens 1200 × 700). Frostwinkel ist für Laptop-Bildschirme gebaut.</div>
   <noscript>Bitte JavaScript aktivieren.</noscript>
 </body>
