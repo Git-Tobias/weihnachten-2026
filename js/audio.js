@@ -5,9 +5,9 @@ import { createPlayer } from './music.js';
 const KEY = 'frostwinkel.settings';
 // music = Lautstärke der Lieder, sfx = Soundeffekte und Minispiel-Töne, amb = Ortsgeräusche (je 0–1).
 // Alte Spielstände hatten nur „volume“. Ortsgeräusche stehen von Haus aus leise (Tobi).
-const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
 export const settings = { music: saved.music ?? saved.volume ?? 0.6, sfx: saved.sfx ?? 0.8, amb: saved.amb ?? 0.35, muted: !!saved.muted };
-const persist = () => localStorage.setItem(KEY, JSON.stringify(settings));
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* voll/privat */ } };
 
 let ctx, master, musicGain, sfxGain, ambGain, started = false, player = null;
 
@@ -34,6 +34,11 @@ export function start() {
   player.start();
   emit('audiostart', { ctx, out: ambGain }); // js/ambient.js hängt hier die Ortsgeräusche an
 }
+
+// Nach Standby oder Wechsel der Lautsprecher (z. B. HDMI) hält der Browser den Ton an: beim Zurückkommen und beim nächsten Klick weiter
+const wake = () => { if (ctx && !document.hidden && ctx.state !== 'running') ctx.resume().catch(() => {}); };
+document.addEventListener('visibilitychange', wake);
+window.addEventListener('pointerdown', wake);
 
 let ducked = false, level = 1;
 // Musik-Grundpegel; level < 1 = etwas leiser unter den Ortsgeräuschen (js/ambient.js), die einen eigenen Regler haben

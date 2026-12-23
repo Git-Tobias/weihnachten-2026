@@ -21,7 +21,7 @@ function schedule(len, share) {
 const otherThan = (n, not) => { let v; do v = Math.floor(Math.random() * n); while (v === not); return v; };
 
 function trackSvg() {
-  return `<svg class="rr-track" viewBox="0 0 900 170">
+  return `<svg class="rr-track" viewBox="0 -24 900 194">
     <path d="M0 170 L0 150 C180 150 260 120 380 100 S620 40 760 34 L900 30 L900 170Z" fill="#cfc6ea"/>
     <path id="rr-road" d="M30 148 C180 146 260 120 380 100 S620 42 760 36 L860 32" fill="none" stroke="#3d3550" stroke-width="10" stroke-linecap="round"/>
     <path d="M30 148 C180 146 260 120 380 100 S620 42 760 36 L860 32" fill="none" stroke="#f4f1ff" stroke-width="2" stroke-dasharray="12 12"/>
@@ -76,9 +76,9 @@ export function start(host, opts = {}) {
     const btnPos = $('.rr-btn-pos'), btnSym = $('.rr-btn-sym');
 
     let pos = { you: 0, rival: 0 }, race = null;
-    const place = (g, t) => {
+    const place = (g, t, dx = 0) => {
       const pt = road.getPointAtLength(Math.min(1, t) * roadLen);
-      g.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+      g.setAttribute('transform', `translate(${(pt.x + dx).toFixed(1)} ${pt.y.toFixed(1)})`);
     };
     // weiche Bewegung der Fahrer
     const view = { you: 0, rival: 0 };
@@ -86,7 +86,8 @@ export function start(host, opts = {}) {
       if (stopped) return;
       view.you += (pos.you - view.you) * 0.12;
       view.rival += (pos.rival - view.rival) * 0.12;
-      place(you, view.you); place(rival, view.rival);
+      place(you, view.you);
+      place(rival, view.rival, 46 * Math.max(0, 1 - view.rival * 6)); // am Start steht Tilda daneben, nicht dahinter
       requestAnimationFrame(anim);
     })();
 

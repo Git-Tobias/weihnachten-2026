@@ -26,11 +26,12 @@ export function start(host, p) {
         setTimeout(() => { busy = false; duck(false); }, sec * 1000 + 600);
       };
       body.append(b);
-      if (p.melody) setTimeout(() => b.click(), 600);
+      if (p.melody) setTimeout(() => b.isConnected && b.click(), 600);
     }
     const feedback = el('<p class="mg-feedback"></p>');
 
     const win = async () => {
+      if (card.classList.contains('solved')) return;
       emit('sfx', 'unlock');
       feedback.textContent = 'Richtig!';
       feedback.className = 'mg-feedback ok';
@@ -39,6 +40,7 @@ export function start(host, p) {
       resolve(true);
     };
     const wrong = (msg) => {
+      if (card.classList.contains('solved')) return;
       emit('sfx', 'nope');
       feedback.textContent = msg;
       feedback.className = 'mg-feedback bad';
@@ -72,7 +74,7 @@ export function start(host, p) {
     body.append(feedback);
     hints(foot, p.hints || [], p.solution || '', () => {
       const go = el('<button class="btn">Mit Lösung weiter</button>');
-      go.onclick = () => resolve(true);
+      go.onclick = () => win();
       foot.append(go);
     });
   });

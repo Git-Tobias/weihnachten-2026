@@ -58,7 +58,7 @@
 /* ── Ortsleiste unten ── */
 #placebar {
   position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
-  display: flex; gap: 4px; padding: 6px; background: rgba(20, 10, 40, .55); border-radius: 999px; backdrop-filter: blur(4px);
+  display: flex; gap: 4px; padding: 6px; background: rgba(20, 10, 40, .66); border-radius: 999px; /* ohne Weichzeichner: Er müsste bei jeder Schneeflocke neu rechnen */
 }
 .place {
   border: 0; background: transparent; color: #fff; border-radius: 999px; padding: .35em .8em; font-size: .78em;
@@ -108,6 +108,7 @@ body.title-open #placebar { display: none; }
 .dlg-choice:hover .num { background: #fff; color: var(--violet); }
 
 /* ── Panels: Notizbuch & Tafel ── */
+#notebook, #giftboard { z-index: 52; } /* über dem Dialog: im Gespräch nachschlagen geht */
 /* Panel scrollt nicht selbst, nur sein Inhalt: so bleiben Überschrift und ✕ stehen (Tobi: ✕ scrollte mit) */
 .panel { position: relative; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6em 2.2em; max-height: 82vh; overflow: hidden; display: flex; flex-direction: column; }
 .panel > .nb-list, .panel > .board-grid { flex: 1 1 auto; min-height: 0; overflow: auto; padding: .3em .5em .3em .2em; margin: 0 -.5em 0 -.2em; }
@@ -260,7 +261,7 @@ body.title-open #placebar { display: none; }
 
 /* ── Rätsel & Minispiele (gemeinsamer Rahmen) ── */
 .mg-card {
-  width: min(760px, 86vw); max-height: 86vh; overflow: auto; background: #fff; border-radius: 26px; box-shadow: var(--shadow);
+  width: min(760px, 86vw); max-height: 94vh; overflow: hidden auto; background: #fff; border-radius: 26px; box-shadow: var(--shadow);
   border: 6px solid var(--violet); padding: 1.2em 1.8em 1.4em; transition: border-color .3s;
 }
 .mg-card.solved { border-color: var(--green); }
@@ -269,6 +270,7 @@ body.title-open #placebar { display: none; }
 .mg-head { display: flex; align-items: center; gap: .8em; margin-bottom: .6em; }
 .mg-head h2 { flex: 1; margin: 0; color: var(--violet); }
 .mg-portrait { width: 4em; height: 4em; border-radius: 50%; border: 4px solid #f0ecfb; flex: none; }
+.mg-card.solved .mg-cancel { visibility: hidden; }
 .mg-cancel { border: 0; background: #f0ecfb; color: var(--violet); border-radius: 999px; padding: .3em 1em; font-weight: 600; }
 .mg-intro { font-size: 1.15em; line-height: 1.45; white-space: pre-line; }
 .mg-show {
@@ -281,6 +283,9 @@ body.title-open #placebar { display: none; }
 }
 .mg-answer input:focus { border-color: var(--violet); }
 .mg-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: .7em; margin: .8em 0; }
+.mg-options:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); } /* 5 Antworten: 3 + 2, keine steht verräterisch allein */
+.mg-options:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+.mg-options:has(> :nth-child(5):last-child) > :nth-child(4) { grid-column: 2 / span 2; }
 .mg-option {
   border: 3px solid var(--violet); background: #f3efff; color: var(--violet); border-radius: 16px; padding: .7em; font-weight: 600; font-size: 1.05em;
   transition: all .15s;

@@ -51,9 +51,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☑ Ortsgeräusche je Ort mit Überblendung, Musik leise darunter, im Finale voll (Tobi: Variante 2, 11.12.)
 - ☑ Ortsgeräusche: echte CC0-Aufnahmen, nur Wind-Teppich + seltene Akzente, eigener Regler „Orte“ (Tobi, 11.12.)
 - ☐ Eule im Wald und Kufen auf dem Teich als echte CC0-Aufnahme, falls eine Quelle mit klarer Lizenz erreichbar ist
-- ☐ Wandernde Elfen (Popcorn, Abspann) laufen manchmal vor Lotte/Zipfel/Bodo und fangen den Klick ab → ggf. beim Hover kurz anhalten oder hinter die Figuren legen
+- ☑ Wandernde Elfen (Popcorn, Abspann) fingen Klicks auf Lotte/Zipfel/Bodo ab → Figur mit „!“ gewinnt – 23.12.
 - ☐ Lösungsblatt für die Spielleitung (alle Antworten auf einer Seite, druckbar)
-- ☐ Gesamttest in der GitHub Action (dauert ca. 6 Minuten)
+- ☐ Gesamttest in der GitHub Action (dauert ca. 6 Minuten; der Stabilitätstest läuft dort seit 23.12.)
 - ☑ Neue Insider (Bereitschaftsdienst, LAN-Partys, „versorgt?“, viele Bücher, Brettspiele + Wein) eingebaut, Übersicht in `docs/INSIDER.md`; Notizbuch-X bleibt fest (Tobi, 11.12.)
 - ☐ Optional: kleines Brettspiel-Minirätsel bei Henk (Markus + Bettina mit Wein), falls noch eine Zwischenstation gewünscht ist
 
@@ -71,9 +71,18 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 ## Ideen nach der Gesamtprüfung (12.12.)
 - ☑ Rennrad am Kastenwagen neu, Kasimir zieht im Finale sichtbar zum Schlitten, Leistung (Orte außerhalb pausieren, Welt ruht hinter Overlays) – 12.12.
 - ☐ Kasimir mit Geschirr/Leine sichtbar vor den Schlitten spannen (jetzt steht er davor)
-- ☐ Glocken-Simon/Badminton: Leertaste nicht auf fokussierte Knöpfe wirken lassen (bisher nur theoretisch, nicht beobachtet)
-- ☐ Rollenrennen: Namen „Ihr“/„Tilda“ am Start überlappen leicht, beim Start Tilda etwas versetzt zeigen
+- ☑ Leertaste wirkt nicht mehr auf zuletzt geklickte Knöpfe (`js/wach.js`) – 23.12.
+- ☑ Rollenrennen: Tilda steht am Start versetzt, Zielflagge nicht mehr abgeschnitten – 23.12.
 
 ## Sperre bis Heiligabend (20.12.)
 - ☑ Countdown-Sperre bis 24.12. 0 Uhr, Durchlass per `?admin` oder Passwort, „Sperre wieder an“ in der Spielleitung (Tobi, 20.12.)
 - ☐ Optional: Uhrzeit der Freigabe auf die Bescherung legen (z. B. 24.12. 17 Uhr), falls Tobi das möchte (`ab` in `js/data/sperre.js`)
+
+## Ideen nach der Komplettprüfung (23.12.)
+- ☑ Stabilität (Neuladen, Dialog-Abbruch, zweiter Tab, Ladefehler, offline), Leistung, flache Fenster, Textfehler; Details im LERNLOG – 23.12.
+- ☐ Offline-Start: Service Worker, damit das Spiel auch ganz ohne WLAN startet (jetzt reicht einmal laden, solange der Tab offen bleibt)
+- ☐ Anpassung an die echte Bescherung: Spielleitung könnte ein Geschenk überspringen oder tauschen, falls eins fehlt
+- ☐ Spielstand als Datei sichern/laden (Spielleitung), falls der Laptop gewechselt wird
+- ☐ Drei Rätsel-Vorlagen in `puzzles.js` sind nicht in der Story verbaut (Hinweis im Prüf-Tool): einbauen oder entfernen
+- ☐ Schwierigkeit an der Story-Mitte nachjustieren, sobald der Probedurchlauf Zeiten liefert (Spielzeit je Kapitel im Spielstand mitschreiben)
+- ☐ Nach Weihnachten: Spiel als Erinnerung behalten (Sperre aus, Fotos vom Auspacken auf der Geschenke-Tafel)

@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; } /* Wischen auf dem Touchpad darf nicht „Zurück“ auslösen */
 body {
   font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
   font-size: var(--fs);
@@ -57,6 +57,7 @@ button { font: inherit; cursor: pointer; }
   background: var(--night); color: var(--snow); font-size: 1.6em; letter-spacing: .05em;
   transition: opacity .6s;
 }
+#loading > * { text-align: center; }
 body.ready #loading { opacity: 0; pointer-events: none; }
 
 #too-small { display: none; }

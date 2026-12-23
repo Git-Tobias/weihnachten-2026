@@ -98,8 +98,8 @@ export const puzzles = {
       + '3. Um neun war entweder Sabine oder Fritz auf der Nachtpiste. Die andere Person war in der Hütte.\n'
       + '4. Wer von den beiden in der Hütte war, saß den ganzen Abend mit Bea am Kamin. Die zwei haben sich keine Sekunde aus den Augen gelassen.\n'
       + 'Wer hat den Stollen stibitzt?',
-    options: ['Hüttenwirt Hubert', 'Skilehrerin Sabine', 'Förster Fritz', 'Bergführerin Bea', 'Bernhardiner Bruno'],
-    correct: 4,
+    options: ['Skilehrerin Sabine', 'Bernhardiner Bruno', 'Hüttenwirt Hubert', 'Bergführerin Bea', 'Förster Fritz'],
+    correct: 1,
     hints: ['Geht jede Figur durch: Wo war sie, als die Uhr neunmal schlug?',
       'Hubert stand am Herd. Von Sabine und Fritz war einer auf der Piste, der andere saß mit Bea am Kamin. Beide am Kamin passen gegenseitig aufeinander auf.',
       'Alle vier Menschen haben ein Alibi. Wer bleibt übrig?'],
@@ -126,8 +126,8 @@ export const puzzles = {
       + '4. Tilda sitzt nicht neben dem Bürgermeister. Sonst erklärt sie ihm wieder den Projektor.\n'
       + '5. Hanne sitzt rechts vom Bürgermeister, also auf einem Platz mit höherer Nummer.\n'
       + 'Wer sitzt ganz rechts auf Platz 5?',
-    options: ['Frieda', 'Bürgermeister Brösel', 'Henk', 'Hanne', 'Tilda'],
-    correct: 4,
+    options: ['Hanne', 'Frieda', 'Tilda', 'Bürgermeister Brösel', 'Henk'],
+    correct: 2,
     hints: ['Der Bürgermeister sitzt auf Platz 3. Damit fallen für Tilda die Plätze 2 und 4 weg.',
       'Tilda und Frieda sitzen also beide am Rand, auf Platz 1 und 5. Henk sitzt direkt neben Frieda.',
       'Säße Frieda auf Platz 5, müsste Henk auf Platz 4. Dann bliebe für Hanne rechts vom Bürgermeister kein Platz mehr.'],

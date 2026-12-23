@@ -1,7 +1,7 @@
 // HUD: Titelzeile mit Kapitel, Lage-Ticker, Knöpfe (Notizbuch, Tafel, Ton, Menü) und Ortsleiste.
 import { chapters, locations, ticker } from './data/story.js';
 import { state, on, emit, check } from './state.js';
-import { el, icon, toast, anyModal } from './ui.js';
+import { el, icon, toast, isVeiled } from './ui.js';
 import * as notebook from './notebook.js';
 import * as board from './giftboard.js';
 import * as audio from './audio.js';
@@ -51,12 +51,12 @@ export function init({ onMenu }) {
   syncVol();
 
   window.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT') return;
+    if ((e.target.tagName === 'INPUT' && e.target.type !== 'range') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === 'm') { audio.toggleMute(); syncVol(); }
     if (document.body.classList.contains('title-open')) return;
-    if (k === 'n' && (!anyModal() || isPanel('notebook'))) notebook.toggle();
-    if (k === 'g' && (!anyModal() || isPanel('giftboard'))) board.toggle();
+    if (k === 'n' && canPanel('notebook')) notebook.toggle();
+    if (k === 'g' && canPanel('giftboard')) board.toggle();
     if (e.key === 'Escape') { notebook.close(); board.close(); }
   });
 
@@ -84,6 +84,8 @@ export function init({ onMenu }) {
   update();
 }
 
+/** Notizbuch und Tafel gehen in der Welt, im Gespräch und wenn sie selbst offen sind (dann schließt die Taste sie) */
+const canPanel = (id) => !isVeiled() || isPanel(id);
 const isPanel = (id) => !document.getElementById(id)?.classList.contains('hidden');
 
 /** Lage-Ticker: nur Meldungen, deren Bedingung gerade stimmt. Text nur bei Änderung setzen (sonst springt das Laufband). */

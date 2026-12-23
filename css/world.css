@@ -1,6 +1,7 @@
 /* ── Dauer-Animationen in der Welt ── */
 
 /* Leistung: Orte außerhalb des Bildes (.idle, setzt world.js) und die ganze Welt hinter Vollbild-Overlays (body.veiled) pausieren */
+.loc.idle { visibility: hidden; }
 .loc.idle *, body.veiled #viewport * { animation-play-state: paused !important; }
 
 /* Rauch aus Schornsteinen und Wrack */

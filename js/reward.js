@@ -30,7 +30,7 @@ export function show(giftId) {
         <div class="rc-symbol">${symbolSvg(g.symbol, p.color)}</div>
         <div class="rc-title">„${g.title}“</div>
         <p class="rc-text"><b>${p.name}</b> darf das Geschenk mit ${g.mit} öffnen!</p>
-        <p class="rc-hint">Sucht unter dem Baum das Geschenk mit diesem Symbol in ${p.name}s Farbe.</p>
+        <p class="rc-hint">Sucht unter dem Baum das Geschenk mit diesem Symbol in ${/[sxzß]$/.test(p.name) ? `${p.name}’` : `${p.name}s`} Farbe.</p>
         <button class="btn btn-big">Ausgepackt – weiter geht’s!</button>
       </div></div>`);
     document.body.append(o);

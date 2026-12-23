@@ -23,7 +23,7 @@ export const notes = {
   },
   protokoll: {
     title: 'Server-Protokoll',
-    text: 'Größter Stromverbraucher heute Nacht: die Tüftlerwerkstatt. Tilda baut dort irgendetwas mit Rädern.',
+    text: 'Größter Stromverbraucher seit dem Absturz: die Tüftlerwerkstatt. Tilda baut dort irgendetwas mit Rädern.',
   },
   tilda: {
     title: 'Tildas Bedingung',
@@ -189,7 +189,7 @@ export const dialogs = {
   ],
   m1_after: [
     { who: 'buergermeister', text: 'Er läuft wieder! Und er piept nicht mehr! Ich könnte Sie umarmen. Mache ich aber nicht. Datenschutz.' },
-    { who: 'buergermeister', text: 'Laut Protokoll hat heute Nacht die Tüftlerwerkstatt am meisten Strom gezogen. Tilda baut da an irgendwas mit Rädern.' },
+    { who: 'buergermeister', text: 'Laut Protokoll zieht seit dem Absturz die Tüftlerwerkstatt am meisten Strom. Tilda baut da an irgendwas mit Rädern.' },
     { who: 'buergermeister', text: 'Ich lasse den Weg zur Werkstatt sofort freiräumen. Per E-Mail. Die geht ja jetzt wieder.' },
   ],
   bm_idle: [
@@ -232,7 +232,7 @@ export const dialogs = {
   ],
   m2_after: [
     { who: 'tilda', text: 'Ihr wart schneller als mein Geist! Und der Generator hat dabei Strom für den halben Schlitten gemacht. Rückenwind deluxe.' },
-    { who: 'tilda', text: 'Kleiner Tipp: Henk vom Campingplatz hat gestern etwas Blaues in seinen Kastenwagen geschleppt. Der Weg führt über den Eislaufteich.' },
+    { who: 'tilda', text: 'Kleiner Tipp: Henk vom Campingplatz hat vorhin etwas Blaues in seinen Kastenwagen geschleppt. Der Weg führt über den Eislaufteich.' },
     { who: 'tilda', text: 'Fragt aber vorher den Eis-Prüftrupp, wo das Eis hält. Die drei wissen es. Meistens.' },
   ],
   tilda_idle: [

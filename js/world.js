@@ -122,20 +122,28 @@ export const scrollToLoc = (id, instant) => scrollToWorldX(locCenter(id), instan
 export const viewCenterWorld = () => (x + window.innerWidth / 2) / scale;
 export const currentLoc = () => locations[Math.min(locations.length - 1, Math.max(0, Math.floor(viewCenterWorld() / LOC_W)))].id;
 
+let drawnX = NaN, drawnScale = 0;
 function apply() {
+  if (x === drawnX && scale === drawnScale) return; // Kamera steht: nichts neu setzen
+  drawnX = x; drawnScale = scale;
   layers.world.style.transform = `translate3d(${-x}px,0,0)`;
   layers.mid.style.transform = `translate3d(${-x * 0.4}px,0,0)`;
   layers.far.style.transform = `translate3d(${-x * 0.15}px,0,0)`;
+  idleOffscreen();
 }
 
 let lastLoc = '', saveTick = 0;
 let last = performance.now();
-/** Orte weit außerhalb des Bildes bekommen .idle: Ihre CSS-Animationen pausieren (spart Stil- und Zeichenarbeit). */
+/** Orte außerhalb des Bildes bekommen .idle: unsichtbar und ohne Animation (spart Stil- und Zeichenarbeit).
+ *  Läuft bei jeder Kamerabewegung im selben Bild mit, darum ploppt beim Scrollen nichts auf. */
 let locEls = [];
 function idleOffscreen() {
-  if (!locEls.length) locEls = [...svg.querySelectorAll('.loc')];
+  if (!locEls.length) locEls = [...svg.querySelectorAll('.loc')].map((g) => ({ g, idle: false }));
   const from = x / scale - 150, to = (x + window.innerWidth) / scale + 150;
-  locEls.forEach((g, i) => g.classList.toggle('idle', (i + 1) * LOC_W < from || i * LOC_W > to));
+  locEls.forEach((l, i) => {
+    const idle = (i + 1) * LOC_W < from || i * LOC_W > to;
+    if (idle !== l.idle) { l.idle = idle; l.g.classList.toggle('idle', idle); }
+  });
 }
 const inView = (wx, pad = 120) => wx > x / scale - pad && wx < (x + window.innerWidth) / scale + pad;
 
@@ -171,7 +179,6 @@ function loop(now) {
   }
 
   if (++saveTick % 10 === 0) {
-    idleOffscreen();
     const cl = currentLoc();
     if (cl !== lastLoc) { lastLoc = cl; emit('locview', cl); }
     const sc = Math.round(viewCenterWorld());
@@ -199,7 +206,7 @@ function bindInput(vp) {
       if (moved > 6) { vp.classList.add('dragging'); hideTip(); }
       return;
     }
-    const hsEl = anyModal() ? null : e.target.closest?.('[data-hs]');
+    const hsEl = anyModal() ? null : hotspotAt(e.target, e.clientX, e.clientY);
     if (hsEl && !hsEl.closest('.locked')) showTip(hotspots[hsEl.dataset.hs]?.label || '', e.clientX, e.clientY);
     else hideTip();
   });
@@ -211,7 +218,7 @@ function bindInput(vp) {
       vel = 0;
       // Pointer-Capture leitet das Ziel um – darum das Element unter dem Zeiger neu bestimmen
       const t = document.elementFromPoint(e.clientX, e.clientY);
-      click(t);
+      click(t, e.clientX, e.clientY);
     }
   };
   vp.addEventListener('pointerup', end);
@@ -233,7 +240,15 @@ function bindInput(vp) {
   window.addEventListener('blur', () => { keys.left = keys.right = false; });
 }
 
-function click(t) {
+/** Figur unter dem Zeiger. Läuft gerade ein Quatsch-Elf davor (oder ragt Deko darüber), gewinnt die Figur dahinter, die ein „!“ hat. */
+function hotspotAt(t, cx, cy) {
+  const top = t?.closest?.('[data-hs]') || null;
+  if (top && !hotspots[top.dataset.hs]?.cycle) return top;
+  const behind = document.elementsFromPoint(cx, cy).map((n) => n.closest('[data-hs]')).filter((g) => g && g !== top && !g.closest('.locked'));
+  return behind.find((g) => g.classList.contains('attention')) || top || behind[0] || null;
+}
+
+function click(t, cx, cy) {
   if (!t || anyModal()) return;
   const locked = t.closest?.('.loc.locked');
   if (locked) {
@@ -242,7 +257,7 @@ function click(t) {
     emit('sfx', 'nope');
     return;
   }
-  const h = t.closest?.('[data-hs]');
+  const h = hotspotAt(t, cx, cy);
   if (h) { hideTip(); emit('interact', h.dataset.hs); }
 }
 
