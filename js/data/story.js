@@ -236,6 +236,6 @@ export const dialogs = {
 
 // Intro-Sequenz (Untertitel während der Absturz-Animation)
 export const introCaptions = [
-  'Heiligabend, 17:42 Uhr.',
+  'Heiligabend, 16:42 Uhr.',   // vor Spielbeginn (17 Uhr), gleiche Zeit wie `ueberflug` in post.js
   'Irgendwo über einem kleinen Dorf namens Frostwinkel …',
 ];

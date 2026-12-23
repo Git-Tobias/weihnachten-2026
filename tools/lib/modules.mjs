@@ -4,6 +4,8 @@ import { existsSync } from 'node:fs';
 import { join, dirname, normalize } from 'node:path';
 import { ROOT, read, files } from './load.mjs';
 
+const PAGES = ['index.html', 'print.html', 'post.html']; // alle Seiten, die der Browser direkt öffnet
+
 const resolve = (from, spec) => normalize(join(dirname(from), spec)).replaceAll('\\', '/');
 
 function exportsOf(src) {
@@ -70,8 +72,8 @@ export function checkImports(g, R) {
     graph['js/minigames/index.js'].push(p);
     checkGameModule(id, p, R);
   });
-  // Verwaiste Dateien: von den Einstiegen (index.html, print.html) aus nie geladen
-  const pages = ['index.html', 'print.html'].filter((p) => existsSync(join(ROOT, p)));
+  // Verwaiste Dateien: von den Einstiegen (PAGES) aus nie geladen
+  const pages = PAGES.filter((p) => existsSync(join(ROOT, p)));
   const entry = pages.flatMap((p) => [...read(p).matchAll(/<script[^>]*src="([^"]+)"/g)].map((m) => {
     if (!existsSync(join(ROOT, m[1]))) R.err(p, `Skript ${m[1]} fehlt`);
     return m[1];
@@ -98,7 +100,7 @@ function checkGameModule(id, p, R) {
 export function checkAssets(g, R) {
   const refs = [];
   const add = (file, path) => { if (!/^(https?:|data:|#|\$)/.test(path)) refs.push({ file, path }); };
-  const html = ['index.html', ...(existsSync(join(ROOT, 'print.html')) ? ['print.html'] : [])];
+  const html = PAGES.filter((p) => existsSync(join(ROOT, p)));
   html.forEach((f) => { for (const m of read(f).matchAll(/(?:href|src)="([^"]+)"/g)) add(f, m[1]); });
   files('css', '.css').forEach((f) => { for (const m of read(f).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) add(f, resolve(f, m[1])); });
   files('js').forEach((f) => { for (const m of read(f).matchAll(/fetch\('([^']+)'\)/g)) add(f, m[1]); });
