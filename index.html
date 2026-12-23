@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <title>Frostwinkel – Notlandung an Heiligabend</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Handys und kleine Tablets: Das Spiel braucht den Laptop, hier zeigt post.html Countdown und Hinweis
+    if (matchMedia('(pointer: coarse) and (max-width: 1100px), (pointer: coarse) and (max-height: 600px)').matches && !/[?&]admin/.test(location.search)) location.replace('post.html');
+  </script>
   <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/world.css">

@@ -116,6 +116,13 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Leistung**: Gemessen per CDP (`TaskDuration` je Bild), denn Bilder/s schwanken hier ohne Grafikkarte stark. Teuerster Einzelposten ist der Schnee → vier Ebenen mit je einem Pfad statt 220 Zeichenaufrufen. Orte außerhalb des Bildes sind jetzt ganz unsichtbar (`visibility: hidden`), Kamera schreibt nur bei Bewegung, Musikleiste ohne Weichzeichner. Ergebnis: rund 10 % weniger Rechenzeit je Bild, am Teich deutlich mehr Bilder/s. Bildvergleich mit und ohne `.idle` an 27 Scrollpositionen je Auflösung: nichts ploppt auf.
 - **Neu: `tools/stabil.mjs`** prüft all das (Neuladen, Notizbuch im Gespräch, zweiter Tab, kaputter Spielstand, fehlende Datei, offline, drei Fenstergrößen). Mit dem alten Code schlugen alle sechs Szenen fehl. Merke: Eine Animation beim Öffnen kann beim Messen „zu breit“ melden → im Test Animationen erst beenden (`getAnimations()` → `finish()`).
 
+## Startzeit 17 Uhr und Post aus Frostwinkel (23.12.)
+- **Spielstart 17 Uhr, Intro sagte „17:42 Uhr“** → die Familie hätte einen Absturz gespielt, der erst noch kommt → Absturz auf 16:42 Uhr. `tools/lib/post.mjs` vergleicht jetzt alle Uhrzeiten. Merke: Echte Startzeit und Story-Uhrzeit zusammen ändern.
+- **Sperrseite sprach vor dem Absturz schon von Schlittenteilen** → verriet die Pointe → Text spielt jetzt vor dem Absturz (Festkomitee statt Krisenstab).
+- **Spiel-Link am Handy zeigte nur „Browserfenster größer machen“** → Weiche in `index.html` auf `post.html` (nur Touch-Geräte, `?admin` nicht).
+- **Fußleiste verdeckte am Handy die vordere Elfenreihe** → Höhe der Leiste ist fest in Pixeln, die Szene skaliert → Ausschnitt der Szene aus der Lage der Leiste berechnen (`groesse()` in `js/post.js`).
+- **Lange Aufgabenliste: „Zurück ins Dorf“ lag unter dem Bildschirmrand, Scrollen ging nicht** → `max-height: 100%` begrenzt nichts, wenn die Grid-Zeile mit dem Inhalt mitwächst → `grid-template: minmax(0, 1fr) / minmax(0, 1fr)`.
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs`, `node tools/smoke.mjs --shots` und `node tools/stabil.mjs`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

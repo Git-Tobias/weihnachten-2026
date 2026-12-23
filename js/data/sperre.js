@@ -4,12 +4,12 @@
 
 export const sperre = {
   aktiv: true,                    // false = keine Sperre
-  ab: '2026-12-24T00:00:00',      // ab hier offen, Ortszeit des Laptops (ohne „Z“ am Ende!)
+  ab: '2026-12-24T17:00:00',      // ab hier offen (auch Countdown auf post.html), Ortszeit des Laptops (ohne „Z“ am Ende!)
   passwort: '581hpjisf6',         // Hash, neu erzeugen mit: node tools/passwort.mjs "neues passwort"
   texte: {
-    kicker: 'Krisenstab Frostwinkel · Sperrzone',
-    sub: 'öffnet an Heiligabend',
-    text: 'Die Elfen sammeln noch Schlittenteile ein. Bis zum 24. Dezember bleibt das Dorf abgesperrt. Bitte nicht hinter die Warnbaken treten.',
+    kicker: 'Festkomitee Frostwinkel',
+    sub: 'öffnet an Heiligabend um 17 Uhr',
+    text: 'Im Dorf laufen noch die letzten Vorbereitungen. Bis dahin bleibt abgesperrt. Bitte nicht hinter die Warnbaken treten.',
     knopf: '🔑',
     falsch: 'Falsches Passwort. Die Elfin am Absperrband schüttelt den Kopf.',
   },
