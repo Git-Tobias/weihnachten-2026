@@ -121,6 +121,52 @@ const jobs = [
       if (!(await page.waitForSelector('body.ready #title', { timeout: 5000, state: 'attached' }).catch(() => null))) R.err('js/state.js', `Spiel startet nicht mit beschädigtem Spielstand: ${bad}`);
     }
   }),
+  () => scene('Kamerafahrt zum neuen Ort', { ...START, scroll: 900 }, async (page, R) => {
+    await open(page); await weiter(page);
+    const cam = () => page.evaluate(() => import('./js/world.js').then((m) => ({ loc: m.currentLoc(), x: m.viewCenterWorld(), touring: m.touring(), veil: !!document.querySelector('.loc.fresh') })));
+    const unlock = (id) => page.evaluate((i) => { import('./js/dialog.js').then((m) => m.play([{ who: 'funke', text: 'Frei!', do: [`unlock:${i}`] }])); }, id);
+    const zu = async () => { await page.waitForSelector('#dialog.in'); await page.waitForTimeout(300); if ((await cam()).x > 1000) R.err('js/world.js', 'Kamera fährt schon während des Gesprächs los'); await page.keyboard.press('Enter'); await page.waitForTimeout(150); await page.keyboard.press('Enter'); };
+    await unlock('werkstatt'); await zu();
+    if (!(await page.waitForFunction(() => !document.querySelector('.loc.fresh'), null, { timeout: 15000 }).catch(() => null))) R.err('js/world.js', 'Kamerafahrt endet nicht');
+    const da = await cam();
+    if (da.loc !== 'werkstatt' || da.veil) R.err('js/world.js', `Nach der Kamerafahrt: Ort ${da.loc}, Schleier ${da.veil}`);
+    // abbrechen: Klick in die Welt hält die Fahrt sofort an, und nichts bleibt gesperrt
+    await page.evaluate(() => import('./js/world.js').then((m) => m.scrollToWorldX(900, true)));
+    await unlock('camping'); await zu(); await page.waitForTimeout(1300);
+    await page.mouse.move(700, 120); await page.mouse.down(); await page.mouse.up();
+    const a = await cam(); await page.waitForTimeout(500); const b = await cam();
+    if (a.touring || a.veil || Math.abs(a.x - b.x) > 80) R.err('js/world.js', 'Klick bricht die Kamerafahrt nicht ab');
+    if (await page.evaluate(() => document.body.classList.contains('modal-open'))) R.err('js/world.js', 'Nach der Kamerafahrt ist die Welt gesperrt');
+  }),
+  () => scene('Hinweis nach 2 Minuten Stillstand', { ...START, scroll: 900 }, async (page, R) => {
+    await page.addInitScript(() => { const si = window.setInterval; window.setInterval = (f, ms, ...a) => si(f, ms === 1000 ? 20 : ms, ...a); }); // Sekundentakt 50× schneller
+    await open(page); await weiter(page);
+    const on = () => page.evaluate(() => [!!document.querySelector('#world-svg.nudge'), [...document.querySelectorAll('.place.hint')].map((b) => b.dataset.loc).join()]);
+    await page.waitForTimeout(900);
+    if ((await on())[0]) R.err('js/leerlauf.js', 'Hinweis kommt zu früh');
+    if (!(await page.waitForSelector('#world-svg.nudge', { timeout: 15000, state: 'attached' }).catch(() => null))) return R.err('js/leerlauf.js', 'Kein Hinweis nach 2 Minuten');
+    if ((await on())[1] !== 'rathaus') R.err('js/leerlauf.js', `Falscher Ort blinkt: ${(await on())[1]}`);
+    if (SHOTS) await page.screenshot({ path: `${OUT}/leerlauf.png` });
+    await page.evaluate(() => window.frostwinkel.apply('note:regel'));
+    if ((await on()).join() !== 'false,') R.err('js/leerlauf.js', 'Hinweis bleibt nach Fortschritt stehen');
+    await interact(page, 'pixel'); await page.waitForSelector('#dialog.in'); await page.waitForTimeout(4000);
+    if ((await on())[0]) R.err('js/leerlauf.js', 'Uhr läuft im Gespräch weiter');
+  }),
+  () => scene('Rekorde', { ...START, records: 'kaputt' }, async (page, R) => {
+    await open(page);
+    const r = await page.evaluate(async () => {
+      const { record, state } = await import('./js/state.js');
+      [70000, 65000, 90000, NaN].forEach((v) => record('rennen', v, { lower: true })); [3, 8, 5].forEach((v) => record('serie', v));
+      return { ...state.records };
+    });
+    if (r.rennen !== 65000 || r.serie !== 8) R.err('js/state.js', `Rekorde falsch: ${JSON.stringify(r)}`);
+    await page.waitForTimeout(150); await page.reload(); await page.waitForSelector('body.ready');
+    if ((await live(page)).records.serie !== 8) R.err('js/state.js', 'Rekorde überleben das Neuladen nicht');
+    page.evaluate(() => { import('./js/minigames/abflug.js').then((m) => m.takeoff()); });
+    await page.click('.outro .intro-skip');
+    const txt = await page.textContent('.ab-records');
+    if (!txt.includes('1:05 min') || !txt.includes('8 Punkte')) R.err('js/minigames/abflug.js', `Rekorde im Finale: „${txt}“`);
+  }),
   () => scene('Spieldatei kommt nicht an', null, async (page, R) => {
     await page.route('**/js/world.js', (r) => r.abort());
     await page.goto(base);

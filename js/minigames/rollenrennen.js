@@ -3,11 +3,12 @@
 // Taste L: „gleiches Symbol wie eben“. Jeder Treffer gibt Schwung, so überholt man Geister-Tilda.
 // Erleichterung: Jede Niederlage macht Tilda langsamer und das Tempo ruhiger, ab der 3. gibt es
 // nur noch Symbole (Single-1-Back), ab der 4. darf man im Windschatten ins Ziel rollen.
+// Die Siegzeit wird als Rekord fürs Finale gemerkt (nicht bei opts.test).
 // opts: { title, who, symbols[], steps, rival, showMs, stepMs }
 import { el, wait } from '../ui.js';
-import { emit } from '../state.js';
+import { emit, record } from '../state.js';
 import { symbolSvg } from '../art/symbols.js';
-import { frame, assist, shake } from './shared.js';
+import { frame, assist, shake, mmss } from './shared.js';
 
 const COLORS = ['#e5484d', '#2f7de1', '#2fa84f', '#c9a227', '#7b5cd6', '#f08a4b'];
 
@@ -126,7 +127,7 @@ export function start(host, opts = {}) {
       const len = s.steps + 12;
       const mPos = schedule(len, s.dual ? 0.3 : 0), mSym = schedule(len, 0.3);
       let p = Math.floor(Math.random() * 9), y = Math.floor(Math.random() * symbols.length);
-      const me = race = { hits: 0, chances: 0, s };
+      const me = race = { hits: 0, chances: 0, s, t0: performance.now() };
       for (let i = 0; i < len; i++) {
         if (i > 0) {
           p = mPos[i] ? p : otherThan(9, p);
@@ -190,11 +191,13 @@ export function start(host, opts = {}) {
       cells.forEach((c) => { c.classList.remove('lit'); c.innerHTML = ''; });
       btnPos.disabled = btnSym.disabled = true;
       if (won) {
+        const ms = performance.now() - r.t0;
+        if (!opts.test) record('rennen', ms, { lower: true });
         pos.you = 1;
         emit('sfx', 'unlock');
         card.classList.add('solved');
-        msg.innerHTML = `<b>Gipfel! Ihr habt Geister-Tilda abgehängt.</b><br>${r.hits} Treffer.`;
-        await wait(1800);
+        msg.innerHTML = `<b>Gipfel! Ihr habt Geister-Tilda abgehängt.</b><br>${r.hits} Treffer, Zeit ${mmss(ms)} min.`;
+        await wait(2200);
         return finish(true);
       }
       help.fail();

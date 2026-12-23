@@ -69,6 +69,8 @@
 .place.locked { color: rgba(255, 255, 255, .45); }
 .place.locked .dot { background: transparent; border: 2px solid var(--red); }
 .place.here { background: #fff; color: var(--violet); font-weight: 600; }
+.place.hint { animation: place-hint 1.1s ease-in-out infinite; }
+@keyframes place-hint { 50% { background: var(--gold); color: var(--violet); box-shadow: 0 0 0 5px rgba(247, 210, 60, .45); } }
 body.modal-open #placebar, body.title-open #hud { opacity: .35; pointer-events: none; }
 body.title-open #placebar { display: none; }
 

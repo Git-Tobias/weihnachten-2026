@@ -20,7 +20,7 @@ Neue Insider hier eintragen und beim Einbauen den Fundort ergänzen. Insider ans
 | Kocht gern, gemeinsame Zeit | Bäckerin Hanne, Plätzchen-Memory (b2), „Die Geheimzutat: Zeit“ |
 | Fragt oft, ob alle mit Essen und Trinken versorgt sind | Running Gag: Nebenfragen bei Hanne, Klöppel und Funke; Ticker nach b2 |
 | Fängt viele Bücher gleichzeitig an | Hanne (fünf Bücher, Frieda sieben, alle bis Seite 12) |
-| Brettspiele mit Wein (mit Markus) | Henk „Was machen Sie abends im Kastenwagen?“, Elf Krümel (Spieleabend im Zelt) |
+| Brettspiele mit Wein (mit Markus) | Henk „Was machen Sie abends im Kastenwagen?“, Brettspiel „Von Hütte zu Hütte“ mit zwei Weingläsern auf dem Brett (k1_brett), Elf Krümel (Spieleabend im Zelt) |
 
 ## Steffen
 | Insider | Im Spiel |

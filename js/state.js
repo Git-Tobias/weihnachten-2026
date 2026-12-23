@@ -16,6 +16,7 @@ export const defaultState = () => ({
   unlocked: ['absturz'],
   scroll: 0,          // letzte Position in der Welt (Weltkoordinaten)
   counters: {},       // wie oft eine Nebenfigur schon geredet hat
+  records: {},        // Bestwerte fürs Finale: rennen (ms, kleiner ist besser), serie (Badminton, größer ist besser)
   pending: null,      // geschaffte Station, deren Belohnung/Dialog noch läuft (engine.js holt sie nach dem Neuladen nach)
 });
 
@@ -23,7 +24,7 @@ export const defaultState = () => ({
 function clean(obj) {
   const def = defaultState();
   const res = { ...def, ...obj };
-  for (const k of ['flags', 'gifts', 'counters']) if (!res[k] || typeof res[k] !== 'object' || Array.isArray(res[k])) res[k] = def[k];
+  for (const k of ['flags', 'gifts', 'counters', 'records']) if (!res[k] || typeof res[k] !== 'object' || Array.isArray(res[k])) res[k] = def[k];
   for (const k of ['notes', 'unlocked']) if (!Array.isArray(res[k])) res[k] = def[k];
   if (!Number.isFinite(res.chapter)) res.chapter = 0;
   if (!Number.isFinite(res.scroll)) res.scroll = 0;
@@ -91,6 +92,14 @@ export function replaceState(obj) {
   Object.assign(state, clean(obj));
   save();
   emit('change', { type: 'replace' });
+}
+
+/** Bestwert merken (nur, wenn er besser ist als der bisherige). lower: kleiner ist besser (Zeiten) */
+export function record(key, value, { lower = false } = {}) {
+  const old = state.records[key];
+  if (!Number.isFinite(value) || (Number.isFinite(old) && (lower ? value >= old : value <= old))) return;
+  state.records[key] = value;
+  save();
 }
 
 /** Prüft eine Bedingung wie 'flag:x', '!gift:m1', 'chapter>=2', 'unlocked:markt'. Leer = wahr. */

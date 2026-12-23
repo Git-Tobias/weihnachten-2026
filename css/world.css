@@ -74,9 +74,18 @@
 .attn-bounce { animation: attn 1s ease-in-out infinite; }
 @keyframes attn { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
+/* Leerlauf-Hinweis (js/leerlauf.js): Nach 2 Minuten ohne Fortschritt fällt die nächste Figur stärker auf */
+.attn-ring { display: none; fill: none; stroke: #f7d23c; stroke-width: 6; }
+.nudge .hs.attention .attn-ring { display: inline; animation: attn-ring 1.3s ease-out infinite; }
+.nudge .hs.attention .attn-bounce { animation: attn-strong .65s ease-in-out infinite; }
+.nudge .hs.attention { filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 224, 110, .95)); }
+@keyframes attn-ring { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes attn-strong { 0%, 100% { transform: translateY(0) scale(1.25); } 50% { transform: translateY(-20px) scale(1.55); } }
+
 /* ── Gesperrte Orte ── */
 .veil { opacity: 0; pointer-events: none; transition: opacity 1.2s; }
 .loc.locked .veil { opacity: 1; pointer-events: all; cursor: not-allowed; }
+.loc.fresh:not(.locked) .veil { opacity: 1; } /* neu frei: Schleier bleibt, bis die Kamera da ist */
 .loc.locked .hs { pointer-events: none; }
 .loc.locked .hs .attn-mark { display: none; }
 

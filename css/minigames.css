@@ -292,6 +292,30 @@
 .bm-msg { text-align: center; margin-top: .5em; }
 .bm-go { margin-left: auto; }
 
+/* ── Von Hütte zu Hütte (Brettspiel bei Henk) ── */
+.bs .mg-intro { margin: .3em 0; }
+.bs-rules { display: flex; justify-content: center; flex-wrap: wrap; gap: .3em 1.6em; font-weight: 600; font-size: .92em; color: var(--violet-2); margin-bottom: .4em; }
+.bs-rules span { display: flex; align-items: center; gap: .45em; }
+.bs-rules i { width: .9em; height: .9em; border-radius: 50%; }
+.bs-board { display: block; width: 100%; max-height: 47vh; }
+.bs-stream { animation: bs-stream 1.4s linear infinite; }
+@keyframes bs-stream { to { stroke-dashoffset: -24; } }
+.bs-hand { display: flex; justify-content: center; align-items: center; gap: .7em; margin-top: .7em; }
+.bs-card {
+  position: relative; width: 4.3em; padding: .3em 0 .45em; border-radius: 14px; border: 3px solid #f08a4b; background: #fff; color: var(--ink);
+  box-shadow: 0 5px 0 #f3c9a8; transition: transform .15s, opacity .15s; line-height: 1.05;
+}
+.bs-card b { display: block; font-size: 1.8em; color: #c65a1e; }
+.bs-card small { color: var(--violet-2); font-weight: 600; }
+.bs-card:not(:disabled):hover { transform: translateY(-6px); }
+.bs-card.used { opacity: .45; background: #f1ecfb; }
+.bs-card:disabled { cursor: default; }
+.bs-card[data-n]:not([data-n=""])::after { content: attr(data-n); position: absolute; top: -.7em; right: -.5em; background: var(--violet); color: #fff; font-weight: 700; border-radius: 999px; padding: .1em .5em; }
+.bs-card.pinned { border-color: var(--green); box-shadow: 0 5px 0 #b9e2c8; }
+.bs-tools { display: flex; gap: .5em; margin-left: 1em; }
+.bs-tools button:disabled { opacity: .4; cursor: default; }
+.bs-msg { min-height: 1.4em; margin: .5em 0 0; }
+
 /* ── Finale: Startcheckliste ── */
 .ab-list { display: grid; grid-template-columns: 1fr 1fr; gap: .55em; margin: .6em 0; }
 .ab-item {
@@ -314,6 +338,7 @@
 
 /* ── Finale: Abflug im Vollbild ── */
 .outro { z-index: 76; }
+.outro .intro-caption { top: 7vh; bottom: auto; } /* unten steht das Dorf */
 .outro .spark { animation: spark 4.2s ease-out forwards; transform-box: fill-box; transform-origin: center; }
 @keyframes spark { 0% { opacity: 1; } 30% { opacity: .9; transform: scale(1.3); } 100% { opacity: 0; transform: translateY(40px) scale(.3); } }
 .ab-sky {
@@ -335,6 +360,21 @@
 .ab-gifts span { width: 4.4em; height: 4.4em; background: #f6f3ff; border-radius: 18px; padding: .5em; opacity: 0; }
 .outro.ending .ab-gifts span { animation: pop .5s both; opacity: 1; }
 .ab-gifts .gift-symbol { width: 100%; height: 100%; }
+.ab-records { display: flex; justify-content: center; flex-wrap: wrap; gap: .8em; margin-top: 1em; }
+.ab-records div { background: #fff6d6; border: 3px solid var(--gold); border-radius: 16px; padding: .35em 1.1em; }
+.ab-records small { display: block; color: var(--violet-2); font-weight: 600; }
+.ab-records b { font-size: 1.35em; color: var(--red); }
+/* Das Dorf winkt: Arm schwenkt, alle wippen ein bisschen; Rufe erscheinen beim Start. transform sitzt immer auf inneren Gruppen ohne transform-Attribut */
+.cr-arm { animation: cr-wave .7s ease-in-out infinite alternate; }
+@keyframes cr-wave { from { transform: rotate(-16deg); } to { transform: rotate(24deg); } }
+.cr-hop { animation: cr-hop 1.1s ease-in-out infinite; }
+@keyframes cr-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-12px); } }
+.cr-say { opacity: 0; }
+.outro.fly .cr-say { animation: cr-say 3.2s ease-out both; }
+@keyframes cr-say { 0% { opacity: 0; transform: translateY(14px); } 12%, 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-10px); } }
+.ka-leg { animation: ka-leg .42s ease-in-out infinite alternate; }
+.ka-leg.b { animation-direction: alternate-reverse; }
+@keyframes ka-leg { from { transform: rotate(-34deg); } to { transform: rotate(30deg); } }
 .ab-thanks { font-size: 1.15em; margin: 1em 0 1.2em; }
 .ab-start:disabled { opacity: .45; cursor: default; animation: none; }
 
@@ -345,4 +385,5 @@
   .mg-portrait { width: 3.2em; height: 3.2em; }
   .mg-intro { margin: .5em 0; line-height: 1.35; }
   .ab-count { min-height: 0; }
+  .bs-board { max-height: 43vh; }
 }

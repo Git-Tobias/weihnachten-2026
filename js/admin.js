@@ -8,7 +8,7 @@ import { puzzles } from './data/puzzles.js';
 import { minigames } from './minigames/index.js';
 import { selfcheck } from './selfcheck.js';
 import { playIntro } from './scenes/intro.js';
-import { scrollToLoc } from './world.js';
+import { scrollToLoc, endTour } from './world.js';
 import * as dialog from './dialog.js';
 import { isFreed, relock, opensAt } from './sperre.js';
 import { sperre } from './data/sperre.js';
@@ -87,7 +87,7 @@ async function onClick(e) {
       if (state.unlocked.includes(v)) apply(`lock:${v}`); else apply(`unlock:${v}`);
       scrollToLoc(v);
       break;
-    case 'unlock-all': locations.forEach((l) => apply(`unlock:${l.id}`)); break;
+    case 'unlock-all': locations.forEach((l) => apply(`unlock:${l.id}`)); endTour(); break;
     case 'station': stage(); if (stations[v]) await runStation(v); return;
     case 'reward': stage(); await completeStation(v); return;
     case 'puzzle': stage(); await runGame(puzzles[v].game || 'quiz', puzzles[v]); return;
@@ -95,7 +95,7 @@ async function onClick(e) {
       stage();
       const st = stations[v];
       if (st.puzzle) await runGame(puzzles[st.puzzle].game || 'quiz', puzzles[st.puzzle]);
-      else await runGame(st.game, { ...st.opts, station: v });
+      else await runGame(st.game, { ...st.opts, station: v, test: true });
       return;
     }
     case 'check': checkResult = selfcheck(); break;

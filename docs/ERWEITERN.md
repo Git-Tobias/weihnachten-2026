@@ -22,6 +22,7 @@ Nach jeder Änderung: **`node tools/check.mjs`** (Pflicht, ohne Browser, ~2 s). 
 | Zahlenschloss | `js/data/puzzles.js` mit `game: 'zahlenschloss'` | Code, Zettel (aus dem Notizbuch), 3 Tipps |
 | Noten-Rätsel | Rätsel mit `staff: ['G4', 'A4', 'Bb4']` (+ `staffPlay: true`) | zeigt eine Notenzeile, optional zum Anhören |
 | Lied erkennen | Rätsel mit `melody: 'C5:2 B4:1.5 …'` | spielt die Melodie (gesummt) beim Start + Knopf „Nochmal“ |
+| Brettspiel | Station mit `game: 'brettspiel'`, `opts: { goal, cards, jumps: { von: nach }, glasses, rival, order, hints, solution }` | Karten in der richtigen Reihenfolge spielen; Prüf-Tool verlangt genau eine Lösung. Brett: 0–8, 9–16, 17–24 |
 | Glocken-Simon | Station mit `game: 'gitarre'`, `opts: { target, first }` | Akkordfolge nachspielen |
 | Wechselgeld | Station mit `game: 'wechselgeld'`, `opts: { items, customers }` | Preise in Cent, Kundschaft mit Porträt |
 | Memory | Station mit `game: 'memory'`, `opts: { shapes }` | Paare aus Symbolen von `js/art/symbols.js` |
@@ -54,6 +55,14 @@ Funkes `talk`-Liste in `story.js` bekommt einen Eintrag für den Kapitelstart, d
 **Finale:** Nach s3 setzt `chapter:4`. Dann zeigt der Schlitten ein „!“ und startet `finale_start` → Station `finale`
 (Startcheckliste + Abflug). Danach `flag:abgeflogen` + `chapter:5`: Schlitten, Weihnachtsmann und Kasimir verschwinden (`show: '!flag:abgeflogen'`),
 das Landeplatz-Schild (`krater`) erscheint.
+
+**Rekorde:** `record('serie', 9)` bzw. `record('rennen', ms, { lower: true })` aus `state.js` merkt sich den Bestwert, das Finale zeigt ihn
+(`recordRow()` in `abflug.js`). In Minispielen mit `if (!opts.test)` absichern, damit „Stationen testen“ nichts verändert.
+
+**Winkende Figuren im Finale:** Liste `DORF` in `js/art/finale.js` (Sprite, Platz, winkender Arm, Ärmelfarbe, Ruf).
+
+**Neuer Ort:** Nach `unlock:ort` fährt die Kamera von selbst hin, sobald das Gespräch zu Ende ist. Nach 2 Minuten Stillstand hebt `js/leerlauf.js`
+alle Figuren mit „!“ hervor. Beides braucht keine Daten.
 
 **Töne in Minispielen:** `import { pluck, strum, bell, playNotes, duck } from '../audio.js'` – `duck(true)` macht die Musik leiser, `duck(false)` am Ende nicht vergessen.
 
@@ -160,7 +169,7 @@ Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS �
 | Selbsttest | derselbe Code wie unter `?admin` (`js/selfcheck.js`), Grafik-Infos aus `sprites.svg` und `js/art/` |
 | Verweise, Flags, tote & doppelte Einträge | jede abgefragte Flag/Notiz/Geschenk/Ort wird irgendwo gesetzt; unbekannte Bedingungen (wären immer falsch); unbenutzte Dialoge, Notizen, Figuren, Minispiele; Stationen ohne `station:`-Start; doppelte Schlüssel (auch beim Zusammenführen der Kapitel in `story.js`); Dialog-Fallen (`if` ohne `goto`, unerreichbare Zeilen, doppelte Sprungmarken) |
 | CSS-Animation vs. SVG-Position | kein SVG-Element hat `transform="…"` **und** eine Klasse, deren CSS-Animation `transform` ändert (die Animation würde die Position überschreiben) |
-| Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu; W20 eindeutig; Buchstabensalat = Buchstaben der Antwort; Lösungstext enthält eine erlaubte Antwort; `correct` gültig; Wechselgeld geht mit der Kasse auf; Filmriss ohne doppelte Antworten |
+| Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu; W20 und Brettspiel eindeutig; Buchstabensalat = Buchstaben der Antwort; Lösungstext enthält eine erlaubte Antwort; `correct` gültig; Wechselgeld geht mit der Kasse auf; Filmriss ohne doppelte Antworten |
 | Story-Durchlauf (Graph) | spielt vom Start alle Klick- und Antwort-Kombinationen durch (mit `check`/`apply` aus `state.js`): Geschenke und Finale erreichbar? **Sackgassen** (mit Klickweg)? Dialoge, die nie drankommen? Zustände ohne „!“? |
 
 **Leistung:** Daueranimationen in der Welt gehören in einen Ort (`<g class="loc">`, also in die Zeichenfunktion in `js/art/`). Orte außerhalb des Bildes bekommen `.idle`, sind unsichtbar und pausieren. Zeichnung darum höchstens 150 Einheiten über den Ortsrand ragen lassen; hinter Vollbild-Overlays ruht die ganze Welt (`body.veiled`).

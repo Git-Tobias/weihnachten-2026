@@ -125,6 +125,15 @@ const solvers = {
     for (const [a, b] of pairs) { await page.click(`.mm-card[data-i="${a}"]`); await page.click(`.mm-card[data-i="${b}"]`); await sleep(350); }
     await sleep(2000);
   },
+  async brettspiel() { // einmal bewusst verlieren (2 + 6 = Weinglas), dann die Lösung ausspielen
+    const { order } = data.stations.k1_brett.opts;
+    const play = async (c) => { await page.click(`.bs-card[data-c="${c}"]`); await page.waitForFunction(() => !document.querySelector('.bs-undo') || !document.querySelector('.bs-undo').disabled || document.querySelector('.mg-card.solved')); };
+    for (const c of [2, 6]) await play(c);
+    if (!(await page.textContent('.bs-msg')).startsWith('Klirr')) warn.push('Brettspiel: Weinglas ohne Folgen');
+    await page.click('.bs-reset');
+    for (const c of order) await play(c);
+    await sleep(2300);
+  },
   async wuerfel() {
     const sol = data.stations.s1.opts.solution;
     for (const [k, v] of Object.entries(sol)) await page.click(`.wf-hero[data-h="${k}"] .wf-chip[data-v="${v}"]`);
@@ -148,13 +157,15 @@ const solvers = {
     await shot('finale-checkliste'); await page.click('.ab-start', { force: true });
     await sleep(9000); await shot('finale-abflug');
     await page.waitForSelector('.outro.ending', { timeout: 20000 }); await sleep(2000); await shot('finale-ende');
+    log('   Rekorde:', await page.$$eval('.ab-records div', (x) => x.map((d) => d.innerText.replace(/\s+/g, ' ')).join(' · ')));
+    if (await page.$$eval('.ab-records div', (x) => x.length) !== 2) warn.push('Finale: Rekorde fehlen');
     await page.click('.ab-end button'); await sleep(900);
   },
 };
 async function solveCurrent() {
   const info = await page.evaluate(() => { const c = document.querySelector('.minigame .mg-card'); return { cls: c.className, title: c.querySelector('h2').textContent, kb: !!c.querySelector('.kb-tile') }; });
-  const kind = ['ab', 'bm', 'wf', 'fr', 'gs', 'wg', 'mm', 'rr'].find((k) => info.cls.split(' ').includes(k));
-  const name = { ab: 'abflug', bm: 'badminton', wf: 'wuerfel', fr: 'filmriss', gs: 'gitarre', wg: 'wechselgeld', mm: 'memory', rr: 'rollenrennen' }[kind] || (info.kb ? 'kabelsalat' : 'quiz');
+  const kind = ['bs', 'ab', 'bm', 'wf', 'fr', 'gs', 'wg', 'mm', 'rr'].find((k) => info.cls.split(' ').includes(k));
+  const name = { bs: 'brettspiel', ab: 'abflug', bm: 'badminton', wf: 'wuerfel', fr: 'filmriss', gs: 'gitarre', wg: 'wechselgeld', mm: 'memory', rr: 'rollenrennen' }[kind] || (info.kb ? 'kabelsalat' : 'quiz');
   log(`   ▶ ${name}: ${info.title}`);
   await sleep(300); await shot(`spiel-${name}-${info.title.replace(/[^\wäöüß]+/gi, '_').slice(0, 30)}`);
   await solvers[name](info.title);
@@ -192,6 +203,8 @@ for (let iter = 0; iter < 200 && !s.flags.abgeflogen; iter++) {
     const tick = await page.evaluate(() => document.querySelector('#hud .ticker-track span').textContent.split('   ✦   '));
     log(`\n═══ Kapitel ${s.chapter} (${Math.round((Date.now() - t0) / 1000)} s) · Ticker: ${tick.slice(0, tick.length / 2).length} Meldungen`);
   }
+  // Kamerafahrt zum neuen Ort abwarten (js/world.js)
+  if (!(await page.waitForFunction(() => !document.querySelector('.loc.fresh'), null, { timeout: 15000 }).catch(() => null))) warn.push('Kamerafahrt endet nicht');
   const att = await page.evaluate(() => [...document.querySelectorAll('.loc:not(.locked) .hs.attention:not(.gone)')].map((g) => {
     const r = g.getBoundingClientRect(); return { id: g.dataset.hs, loc: g.closest('.loc').dataset.loc, sx: r.left + r.width / 2 };
   }));

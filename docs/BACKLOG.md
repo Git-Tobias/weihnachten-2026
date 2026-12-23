@@ -10,13 +10,13 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 
 ## Verbesserungen
 - ☐ Echte Aufnahmen (CC0/gemeinfrei) als Alternative zur Synth-Musik
-- ☐ Leerlauf-Hinweis: Nach 2 Minuten ohne Fortschritt blinkt die nächste Figur stärker
-- ☐ Kamerafahrt zum neu freigeschalteten Ort
+- ☑ Leerlauf-Hinweis: Nach 2 Minuten ohne Fortschritt blinkt die nächste Figur stärker – 23.12.
+- ☑ Kamerafahrt zum neu freigeschalteten Ort – 23.12.
 - ☐ Figuren-Gesten (Weihnachtsmann winkt, Pixel blättert im Klemmbrett)
 - ☑ Fortschrittsanzeige im Titelbildschirm (9 Symbole + „x von 9 Geschenken gefunden“)
 - ☑ Weitere Dorfbewohner: Bürgermeister, Tüftlerin Tilda, Camper Henk, Küster Klöppel, Bäckerin Hanne, Frieda Federbett, Lotte Leinwand (Kino), Spielleiter Bodo, Trainer Udo
 - ☑ Nebenfiguren für die Orte von Kapitel 2/3: Elf Klingel (Glockenturm), Elf Streusel (Bäckerei), Elf Popcorn + Elf Abspann (Kino), Goblin Grubbel (Elf Zipfel, Saaltür)
-- ☐ Rollenrennen: Bestzeit speichern und im Finale zeigen
+- ☑ Rollenrennen: Bestzeit speichern und im Finale zeigen – 23.12.
 - ☐ Kabelsalat: Brummgeräusch, das leiser wird, je mehr Geräte am Netz sind
 
 ## Regel ab Kapitel 1 (Tobi, 11.12.)
@@ -39,9 +39,9 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 
 ## Ideen nach Etappe 4 (11.12.)
 - ☑ „!“-Markierung pro Figur verschiebbar (`markAt`), bei Bodo genutzt
-- ☐ Finale: Dorfbewohner stehen beim Abflug an der Absturzstelle und winken (jetzt nur in der Startcheckliste zu sehen)
+- ☑ Finale: Dorfbewohner stehen beim Abflug an der Absturzstelle und winken – 23.12.
 - ☑ Nach dem Finale: Titelbild zeigt „Frohe Weihnachten!“, 9/9 und „Abflug noch mal ansehen“
-- ☐ Badminton: längste Serie merken und im Finale anzeigen
+- ☑ Badminton: längste Serie merken und im Finale anzeigen – 23.12.
 - ☑ Nach dem Finale: Abschiedssätze von 10 Dorfbewohnern, Lage-Ticker mit Abflug-Meldungen
 
 ## Ideen nach Etappe 5 (11.12.)
@@ -55,7 +55,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Lösungsblatt für die Spielleitung (alle Antworten auf einer Seite, druckbar)
 - ☐ Gesamttest in der GitHub Action (dauert ca. 6 Minuten; der Stabilitätstest läuft dort seit 23.12.)
 - ☑ Neue Insider (Bereitschaftsdienst, LAN-Partys, „versorgt?“, viele Bücher, Brettspiele + Wein) eingebaut, Übersicht in `docs/INSIDER.md`; Notizbuch-X bleibt fest (Tobi, 11.12.)
-- ☐ Optional: kleines Brettspiel-Minirätsel bei Henk (Markus + Bettina mit Wein), falls noch eine Zwischenstation gewünscht ist
+- ☑ Brettspiel-Rätsel „Von Hütte zu Hütte“ bei Henk (Markus + Bettina mit Wein), vor dem Zahlenschloss – 23.12.
 
 ## Erledigt
 - ☑ Etappe 5: Etiketten-Seite, Titelbild mit Fortschritt, Abschiedssätze, Ticker nach Spielstand, Baum-Stern-Fehler behoben, Gesamttest-Skript – 11.12.
@@ -70,7 +70,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 
 ## Ideen nach der Gesamtprüfung (12.12.)
 - ☑ Rennrad am Kastenwagen neu, Kasimir zieht im Finale sichtbar zum Schlitten, Leistung (Orte außerhalb pausieren, Welt ruht hinter Overlays) – 12.12.
-- ☐ Kasimir mit Geschirr/Leine sichtbar vor den Schlitten spannen (jetzt steht er davor)
+- ☑ Kasimir im Geschirr, in der Welt und im Abflug, dazu der reparierte Schlitten – 23.12.
 - ☑ Leertaste wirkt nicht mehr auf zuletzt geklickte Knöpfe (`js/wach.js`) – 23.12.
 - ☑ Rollenrennen: Tilda steht am Start versetzt, Zielflagge nicht mehr abgeschnitten – 23.12.
 
