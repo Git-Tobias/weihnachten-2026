@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { join, extname } from 'node:path';
 import { createReport } from './lib/report.mjs';
 import { ROOT } from './lib/load.mjs';
+import { testPost } from './lib/post.mjs';
 
 const SHOTS = process.argv.includes('--shots');
 const VIEWPORTS = [[1920, 1080], [1440, 900]];
@@ -203,6 +204,8 @@ for (const [w, h] of VIEWPORTS) {
   }
   R.info('Sperre, Countdown, falsches Passwort, Ablauf, Freigabe, ?admin geprüft');
 }
+
+await testPost(browser, base, report.section('Vorab-Seite fürs Handy (post.html)'), SHOTS && join(ROOT, 'tools/out'));
 
 await browser.close();
 server.close();

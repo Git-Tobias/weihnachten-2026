@@ -126,6 +126,13 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Brettspiel-Rätsel**: Aufbau per Skript gesucht (genau eine Reihenfolge führt ans Ziel, Bach und Seilbahn sind beide nötig). `tools/check.mjs` zählt bei jeder Änderung nach.
 - **Rekorde** stehen in `state.records` und werden nur im echten Spiel geschrieben, nicht bei „Stationen testen“ (`opts.test`).
 
+## Startzeit 17 Uhr und Post aus Frostwinkel (23.12.)
+- **Spielstart 17 Uhr, Intro sagte „17:42 Uhr“** → die Familie hätte einen Absturz gespielt, der erst noch kommt → Absturz auf 16:42 Uhr. `tools/lib/post.mjs` vergleicht jetzt alle Uhrzeiten. Merke: Echte Startzeit und Story-Uhrzeit zusammen ändern.
+- **Sperrseite sprach vor dem Absturz schon von Schlittenteilen** → verriet die Pointe → Text spielt jetzt vor dem Absturz (Festkomitee statt Krisenstab).
+- **Spiel-Link am Handy zeigte nur „Browserfenster größer machen“** → Weiche in `index.html` auf `post.html` (nur Touch-Geräte, `?admin` nicht).
+- **Fußleiste verdeckte am Handy die vordere Elfenreihe** → Höhe der Leiste ist fest in Pixeln, die Szene skaliert → Ausschnitt der Szene aus der Lage der Leiste berechnen (`groesse()` in `js/post.js`).
+- **Lange Aufgabenliste: „Zurück ins Dorf“ lag unter dem Bildschirmrand, Scrollen ging nicht** → `max-height: 100%` begrenzt nichts, wenn die Grid-Zeile mit dem Inhalt mitwächst → `grid-template: minmax(0, 1fr) / minmax(0, 1fr)`.
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs`, `node tools/smoke.mjs --shots` und `node tools/stabil.mjs`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).

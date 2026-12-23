@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Post aus Frostwinkel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1440">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Das Festkomitee lädt ein: Heiligabend, 17 Uhr.">
+  <!-- Vorschau in WhatsApp & Co. (braucht volle Adressen) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Post aus Frostwinkel">
+  <meta property="og:description" content="Das Festkomitee lädt ein: Heiligabend, 17 Uhr.">
+  <meta property="og:url" content="https://git-tobias.github.io/weihnachten-2026/post.html">
+  <meta property="og:image" content="https://git-tobias.github.io/weihnachten-2026/assets/post-vorschau.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/world.css">
+  <link rel="stylesheet" href="css/post.css">
+  <script type="module" src="js/post.js" onerror="window.ladeFehler && ladeFehler()"></script>
+</head>
+<body>
+  <div id="sprites" aria-hidden="true"></div>
+  <div id="sky"></div>
+  <svg id="szene" preserveAspectRatio="xMidYMax slice" aria-label="Frostwinkel im Schnee, Elfen bereiten Heiligabend vor"></svg>
+  <canvas id="snow"></canvas>
+  <header id="kopf">
+    <h1>Frostwinkel</h1>
+    <div id="sub"></div>
+    <div id="zaehler" role="timer">
+      <div><b>0</b><span>Tage</span></div><div><b>00</b><span>Std.</span></div><div><b>00</b><span>Min.</span></div><div><b>00</b><span>Sek.</span></div>
+    </div>
+    <p id="text"></p>
+    <a id="start" class="btn btn-big" href="./" hidden></a>
+  </header>
+  <div id="blase" aria-live="polite"><b></b><span></span></div>
+  <footer id="fuss">
+    <button id="brief" class="rund" type="button" aria-label="Brief lesen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
+    <button id="plan" type="button"><span id="plan-titel"></span><span class="leiste"><i id="plan-balken"></i></span><span id="plan-zahl"></span></button>
+    <button id="ton" class="rund" type="button" aria-label="Musik an"></button>
+  </footer>
+  <div id="loading"><p>Post ist unterwegs …</p></div>
+  <script>
+    // Ohne Module: greift auch, wenn eine Datei nicht ankommt
+    window.ladeFehler = function () {
+      if (document.body.classList.contains('ready')) return;
+      document.getElementById('loading').innerHTML = '<div><p>Der Postschlitten steckt fest. Bitte Internet prüfen.</p><button class="btn btn-big" onclick="location.reload()">Noch mal laden</button></div>';
+    };
+    setTimeout(window.ladeFehler, 20000);
+  </script>
+  <noscript>Bitte JavaScript aktivieren.</noscript>
+</body>
+</html>
