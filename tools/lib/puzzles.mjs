@@ -117,3 +117,24 @@ export function checkFilmriss(g, R) {
     });
   }
 }
+
+/** Brettspiel („Von Hütte zu Hütte“): Genau eine Reihenfolge der Karten landet mit der letzten Karte auf dem Ziel. Regeln wie in js/minigames/brettspiel.js */
+export function checkBrettspiel(g, R) {
+  for (const [id, st] of Object.entries(g.stations)) {
+    if (st.game !== 'brettspiel') continue;
+    const f = g.fileOf('stations', id);
+    const { goal, cards = [], jumps = {}, glasses = [], order = [], rival } = st.opts || {};
+    if (new Set(cards).size !== cards.length) R.err(f, `Station ${id}: Karten müssen verschieden sein`);
+    for (const [a, b] of Object.entries(jumps)) {
+      if (!(+a > 0 && +a < goal && b > 0 && b < goal)) R.err(f, `Station ${id}: Sprung ${a} → ${b} liegt außerhalb des Bretts`);
+      if (jumps[b] !== undefined || glasses.includes(b) || glasses.includes(+a)) R.err(f, `Station ${id}: Sprung ${a} → ${b} trifft auf einen weiteren Sprung oder ein Glas`);
+    }
+    if (!(rival > 0 && rival < goal)) R.err(f, `Station ${id}: rival muss auf dem Brett stehen`);
+    const fits = perms(cards).filter((p) => {
+      let at = 0;
+      return p.every((c, i) => { at += c; at = jumps[at] ?? at; return at <= goal && !glasses.includes(at) && (at === goal) === (i === p.length - 1); });
+    });
+    if (fits.length !== 1) R.err(f, `Station ${id}: ${fits.length} Reihenfolgen führen ans Ziel – muss genau eine sein`);
+    else if (String(fits[0]) !== String(order)) R.err(f, `Station ${id}: Lösung ist ${fits[0]}, eingetragen ist ${order}`);
+  }
+}

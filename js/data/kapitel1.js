@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //  KAPITEL 1: MARKUS – Rathaus-Server, MyWusch-Rollenrennen, Kastenwagen-Zahlenschloss
-//  + 3 Zwischen-Rätsel (Tür-Passwort, Eis-Prüftrupp, Kasimirs Lied).
+//  + 4 Zwischen-Rätsel (Tür-Passwort, Eis-Prüftrupp, Kasimirs Lied, Henks Brettspiel).
 //  Aufbau wie story.js (notes, hotspots, dialogs, stations); story.js führt alles zusammen.
 //  Ablauf: Funke → Rathaus (Tür-Passwort → m1 Kabelsalat) → Werkstatt (m2 Rollenrennen)
 //          → Teich (Welcher Elf lügt? → Campingplatz) → Henk + 4 Zettel (Markt, Werkstatt, Teich,
-//          Kasimirs Lied-Rätsel) → Kastenwagen (m3 Zahlenschloss)
+//          Kasimirs Lied-Rätsel) → Kastenwagen (Brettspiel auf dem Klapptisch → m3 Zahlenschloss)
 //  Stationen ohne gift sind Zwischen-Rätsel: Sie schalten nur etwas frei (done).
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -14,6 +14,7 @@ export const ticker = [
   { text: 'Rathaus-Server läuft wieder und heißt jetzt Rudolf', if: 'gift:m1' },
   'Tüftlerwerkstatt meldet Rekordverbrauch: 4000 Watt',
   { text: 'Campingplatz Tannenblick: starke Böen, Zettel bitte festhalten', if: '!gift:m3' },
+  { text: 'Sensation am Campingplatz: Camper Henk gewinnt Brettspiel, Anneke beantragt Videobeweis', if: 'flag:brettOk' },
 ];
 
 export const notes = {
@@ -36,6 +37,10 @@ export const notes = {
   henk: {
     title: 'Henks Zahlenschloss',
     text: 'Das Geschenk liegt im Staufach von Henks Kastenwagen. Den 3-stelligen Code hat Henk auf 4 Zettel verteilt, eine Böe hat sie durchs Dorf geweht: Marktplatz-Laterne, Werkstatt, Eislaufteich, und einer bei einem Rentier. Keine Ziffer kommt doppelt vor.',
+  },
+  brett: {
+    title: 'Die Partie auf dem Klapptisch',
+    text: 'Über Henks Staufach steht der Klapptisch mit „Von Hütte zu Hütte“. Abgeräumt wird erst, wenn die Partie zu Ende ist. Henk ist am Zug und muss mit seinen fünf Wanderkarten genau auf der Hütte landen.',
   },
   zettel1: { title: 'Zettel von der Laterne', text: '1 2 7 – Eine Ziffer stimmt und steht an der richtigen Stelle. Eine weitere stimmt, steht aber an der falschen Stelle.' },
   zettel2: { title: 'Zettel aus der Werkstatt', text: '2 9 0 – Eine Ziffer stimmt, steht aber an der falschen Stelle.' },
@@ -97,7 +102,9 @@ export const hotspots = {
     attention: ['flag:metHenk', '!gift:m3', ...ALLE_ZETTEL],
     talk: [
       { if: 'gift:m3', dialog: 'wohnmobil_done' },
-      { if: ['flag:metHenk', ...ALLE_ZETTEL], dialog: 'wohnmobil_open' },
+      { if: ['flag:metHenk', 'flag:brettOk', ...ALLE_ZETTEL], dialog: 'wohnmobil_open' },
+      { if: ['flag:metBrett', ...ALLE_ZETTEL], dialog: 'brett_retry' },
+      { if: ['flag:metHenk', ...ALLE_ZETTEL], dialog: 'brett_first' },
       { if: 'flag:metHenk', dialog: 'wohnmobil_wait' },
       { dialog: 'wohnmobil_first' },
     ],
@@ -131,6 +138,24 @@ export const stations = {
   k1_tuer: { puzzle: 'server_passwort', after: 'tuer_after', done: ['flag:serverTuer'] },
   k1_eis: { puzzle: 'eis_weg', after: 'eis_after', done: ['flag:eisOk', 'unlock:camping', 'unlock:wald'] },
   k1_lied: { puzzle: 'kasimir_lied', after: 'lied_after', done: ['flag:liedOk'] },
+  k1_brett: {
+    game: 'brettspiel', after: 'brett_after', done: ['flag:brettOk'],
+    // tools/check.mjs prüft: genau eine Reihenfolge der Karten führt ans Ziel, und sie ist die eingetragene
+    opts: {
+      title: 'Von Hütte zu Hütte', who: 'henk',
+      intro: 'Henk (orange) steht noch am Kastenwagen, Anneke (lila) schon fast am Ziel. Spielt alle fünf Wanderkarten nacheinander aus. Mit der letzten müsst ihr genau auf der Hütte landen.',
+      goal: 24, cards: [2, 3, 4, 5, 6],
+      jumps: { 11: 18, 13: 20, 6: 3, 19: 14 },   // nach oben = Seilbahn, zurück = Bach
+      glasses: [8, 17], rival: 23,
+      order: [6, 2, 5, 3, 4],
+      hints: [
+        'Zählt alle Karten zusammen: Das macht 20. Bis zur Hütte sind es aber 24 Felder. Vier Felder müsst ihr also geschenkt bekommen.',
+        'Eine Seilbahn bringt 7 Felder, das sind 3 zu viel. Ein Bach spült genau 3 Felder zurück. Manchmal muss man mit Absicht baden gehen.',
+        'Spielt zuerst die 6 und lasst euch nass machen. Danach nehmt ihr die Seilbahn auf Feld 13.',
+      ],
+      solution: 'Erst die 6 (Bach, zurück auf 3), dann 2, 5 und 3 (Seilbahn von 13 auf 20), zuletzt die 4.',
+    },
+  },
   m3: { gift: 'm3', puzzle: 'kastenwagen_schloss', after: 'm3_after', done: ['chapter:2'] },
 };
 
@@ -319,7 +344,33 @@ export const dialogs = {
     { who: 'info', text: 'Das Staufach hat ein Zahlenschloss mit drei Rädern. Ohne alle vier Zettel wird das nichts. Im Notizbuch steht, welche ihr schon habt.' },
   ],
   wohnmobil_open: [
-    { who: 'henk', text: 'Alle vier Zettel? Fantastisch! Legt sie nebeneinander. Ich hab’s ja gesagt: raffiniert verschlüsselt.', do: ['station:m3'] },
+    { who: 'henk', text: 'Der Tisch ist hochgeklappt, das Staufach ist frei. Legt die Zettel nebeneinander. Ich hab’s ja gesagt: raffiniert verschlüsselt.', do: ['station:m3'] },
+  ],
+  brett_first: [
+    { who: 'henk', text: 'Alle vier Zettel? Fantastisch! Nur … das Staufach ist unter dem Klapptisch. Und auf dem Klapptisch steht unsere Partie „Von Hütte zu Hütte“. Meine Frau Anneke holt gerade Glühwein. Ich bin am Zug.',
+      choices: [
+        { text: 'Können wir das Spiel nicht einfach abräumen?', goto: 'weg' },
+        { text: 'Steht da ein Weinglas auf dem Brett?', goto: 'wein' },
+        { text: 'Markus und Bettina haben Erfahrung mit Spieleabenden!', goto: 'zug' },
+      ] },
+    { label: 'weg', who: 'henk', text: 'Abräumen? Mitten in der Partie? Dann redet Anneke bis Ostern nur noch Niederländisch mit mir. Und zwar die schnellen Wörter.' },
+    { label: 'wein', who: 'henk', text: 'Zwei sogar. Eins von ihr, eins von mir. Wer eins umkippt, hat verloren. Hausregel. Der Teppich ist übrigens neu. Aus Gründen.' },
+    { label: 'zug', who: 'henk', text: 'Dann schaut mal: Anneke steht ein Feld vor der Hütte. Wenn ich jetzt nicht ankomme, gewinnt sie. Zum zwölften Mal. Diesen Urlaub.', do: ['flag:metBrett', 'note:brett'],
+      choices: [
+        { text: 'Ab an den Spieltisch!', do: ['station:k1_brett'] },
+        { text: 'Später.' },
+      ] },
+  ],
+  brett_retry: [
+    { who: 'henk', text: 'Anneke steht immer noch in der Glühwein-Schlange. Schnell, bevor sie zurückkommt und mir über die Schulter guckt!',
+      choices: [
+        { text: 'Ab an den Spieltisch!', do: ['station:k1_brett'] },
+        { text: 'Gleich.' },
+      ] },
+  ],
+  brett_after: [
+    { who: 'henk', text: 'Genau auf die Hütte! Ich habe gewonnen! Macht schnell ein Foto vom Brett. Das glaubt mir Anneke sonst nie.' },
+    { who: 'henk', text: 'So. Tisch hoch, Staufach frei. Jetzt legt eure vier Zettel nebeneinander. Raffiniert verschlüsselt, ihr werdet sehen.', do: ['station:m3'] },
   ],
   m3_after: [
     { who: 'henk', text: 'Klick! Ha, ich wusste, dass mein System funktioniert. Irgendwann.' },

@@ -63,6 +63,7 @@ export function build() {
   refresh();
   bindInput(vp);
   on('change', refresh);
+  on('unlock', (id) => { if (locIndex(id) < 0) return; fresh.push(id); svg.querySelector(`.loc[data-loc="${id}"]`)?.classList.add('fresh'); });
   window.addEventListener('resize', resize);
   resize();
   scrollToWorldX(state.scroll || locCenter('absturz'), true);
@@ -82,7 +83,7 @@ function addAttentionMarkers() {
     m.setAttribute('class', 'attn-mark');
     const [dx, dy] = def.markAt || [0, 0]; // optional: „!“ verschieben, falls es etwas verdeckt
     m.setAttribute('transform', `translate(${b.x + b.width / 2 + dx} ${b.y - 34 + dy})`);
-    m.innerHTML = '<g class="attn-bounce"><circle r="22" fill="#f7d23c" stroke="#fff" stroke-width="4"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2b3a">!</text></g>';
+    m.innerHTML = '<circle class="attn-ring" r="24"/><g class="attn-bounce"><circle r="22" fill="#f7d23c" stroke="#fff" stroke-width="4"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2b3a">!</text></g>';
     g.append(m);
   });
 }
@@ -115,6 +116,7 @@ function resize() {
 const clamp = (v) => Math.max(0, Math.min(maxX, v));
 
 export function scrollToWorldX(wx, instant = false) {
+  endTour();
   target = clamp(wx * scale - window.innerWidth / 2);
   if (instant) { x = target; apply(); }
 }
@@ -148,9 +150,10 @@ function idleOffscreen() {
 const inView = (wx, pad = 120) => wx > x / scale - pad && wx < (x + window.innerWidth) / scale + pad;
 
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const real = (now - last) / 1000, dt = Math.min(0.05, real);
   last = now;
   if (isVeiled()) { requestAnimationFrame(loop); return; } // Welt ist verdeckt: nichts bewegen
+  if (touring()) stepTour(Math.min(0.25, real)); // echte Zeit: Auch wenn es ruckelt, dauert die Fahrt nicht länger
   if (!anyModal()) {
     const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
     if (dir) target = clamp(target + dir * 1100 * dt);
@@ -187,12 +190,46 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
+// ── Kamerafahrt zum neuen Ort ──
+// Wird im Gespräch ein Ort freigeschaltet, fährt die Kamera danach hin, erst dort hebt sich der Schleier (.fresh hält ihn so lange).
+// Die Fahrt sperrt nichts: Ziehen, Mausrad, Pfeiltasten oder ein Klick auf die Ortsleiste brechen sie ab.
+const fresh = [];   // freigeschaltet, aber noch nicht gezeigt
+let tour = null;    // { from, to, t, ms } in Weltkoordinaten / Millisekunden
+let calm = 0;       // so lange (s) ist schon kein Gespräch oder Fenster mehr offen
+
+export const touring = () => !!tour || fresh.length > 0;
+export function endTour() {
+  tour = null;
+  if (!fresh.length) return;
+  fresh.length = 0;
+  svg.querySelectorAll('.loc.fresh').forEach((g) => g.classList.remove('fresh'));
+}
+const stopTour = () => { if (tour) endTour(); };
+
+function stepTour(dt) {
+  if (!tour) {
+    calm = anyModal() || dragging ? 0 : calm + dt; // kurz warten: Nach dem Gespräch kann gleich ein Rätsel starten
+    if (calm < 0.4) return;
+    calm = 0;
+    const from = viewCenterWorld(), half = window.innerWidth / 2 / scale;
+    const to = Math.max(half, Math.min(WORLD_W - half, locCenter(fresh[0])));
+    tour = { from, to, t: 0, ms: Math.min(3200, 1100 + Math.abs(to - from) * 0.6) };
+    vel = 0;
+  }
+  tour.t += dt * 1000;
+  const p = Math.min(1, tour.t / tour.ms);
+  const ease = p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
+  x = target = clamp((tour.from + (tour.to - tour.from) * ease) * scale - window.innerWidth / 2);
+  if (p >= 1) endTour();
+}
+
 // ── Eingabe ──
 let dragging = false, downX = 0, startT = 0, moved = 0, lastMoveX = 0;
 
 function bindInput(vp) {
   vp.addEventListener('pointerdown', (e) => {
     if (anyModal() || e.button !== 0) return;
+    stopTour();
     dragging = true; moved = 0; downX = lastMoveX = e.clientX; startT = target; vel = 0;
     vp.setPointerCapture(e.pointerId);
   });
@@ -226,12 +263,14 @@ function bindInput(vp) {
   vp.addEventListener('wheel', (e) => {
     if (anyModal()) return;
     e.preventDefault();
+    stopTour();
     target = clamp(target + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY));
   }, { passive: false });
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
     if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+    if (keys.left || keys.right) stopTour();
   });
   window.addEventListener('keyup', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
@@ -261,7 +300,3 @@ function click(t, cx, cy) {
   if (h) { hideTip(); emit('interact', h.dataset.hs); }
 }
 
-/** Kurze Kamerafahrt (z. B. nach dem Intro) */
-export function panTo(id, ms = 1500) {
-  return new Promise((res) => { scrollToLoc(id); setTimeout(res, ms); });
-}

@@ -1,4 +1,5 @@
 // Orte 1–5: Absturzstelle, Marktplatz, Bäckerei, Glockenturm, Rathaus
+import { harness, sleigh } from './finale.js';
 import { GROUND as G, smoke, pine, win, lights, bake, tape, snowCap, sign, elf, elfHs, hs, house, zettel } from './helpers.js';
 
 export function absturz(x) {
@@ -44,7 +45,9 @@ export function absturz(x) {
       <rect x="-48" y="-146" width="96" height="14" rx="3" fill="#fff" transform="rotate(-4)"/>
       <text x="0" y="-135" text-anchor="middle" font-size="10" font-weight="600" fill="#e5484d" transform="rotate(-4)">KRISENGEBIET</text>
     </g>`, x + 540, G + 6)}
-  ${hs('kasimir_start', `<g transform="scale(.72)"><g class="breathe"><use href="#reindeer" x="-100" y="-210" width="210" height="210"/></g></g>`, x + 500, G + 58)}`;
+  ${hs('schlitten_neu', `<ellipse cx="0" cy="26" rx="140" ry="9" fill="#3d3550" opacity=".18"/>${sleigh()}`, x + 318, G + 2)}
+  ${hs('kasimir_start', `<path d="M-52 -64 Q-90 -52 -136 -62 M-52 -58 Q-90 -44 -136 -56" stroke="#8a2238" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g transform="scale(.72)"><g class="breathe"><use href="#reindeer" x="-100" y="-210" width="210" height="210"/>${harness}</g></g>`, x + 540, G + 58)}`;
 }
 
 export function markt(x) {

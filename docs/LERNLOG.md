@@ -116,6 +116,16 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Leistung**: Gemessen per CDP (`TaskDuration` je Bild), denn Bilder/s schwanken hier ohne Grafikkarte stark. Teuerster Einzelposten ist der Schnee → vier Ebenen mit je einem Pfad statt 220 Zeichenaufrufen. Orte außerhalb des Bildes sind jetzt ganz unsichtbar (`visibility: hidden`), Kamera schreibt nur bei Bewegung, Musikleiste ohne Weichzeichner. Ergebnis: rund 10 % weniger Rechenzeit je Bild, am Teich deutlich mehr Bilder/s. Bildvergleich mit und ohne `.idle` an 27 Scrollpositionen je Auflösung: nichts ploppt auf.
 - **Neu: `tools/stabil.mjs`** prüft all das (Neuladen, Notizbuch im Gespräch, zweiter Tab, kaputter Spielstand, fehlende Datei, offline, drei Fenstergrößen). Mit dem alten Code schlugen alle sechs Szenen fehl. Merke: Eine Animation beim Öffnen kann beim Messen „zu breit“ melden → im Test Animationen erst beenden (`getAnimations()` → `finish()`).
 
+## Fünf Erweiterungen (23.12.)
+- **Kamerafahrt zum neuen Ort** (`world.js`): `unlock:` merkt sich den Ort, die Fahrt beginnt erst, wenn 0,4 s lang kein Gespräch oder Fenster offen ist (nach dem Dialog startet oft gleich ein Rätsel). Der Schleier hebt sich erst bei der Ankunft (`.loc.fresh`). Die Fahrt sperrt bewusst nichts: Ziehen, Mausrad, Pfeiltasten und Ortsleiste brechen sie ab. Merke: Automatische Bewegungen nie über ein Modal absichern, sonst hängt bei einem Fehler das ganze Spiel.
+- **Kamerafahrt dauerte bei wenig Bildern pro Sekunde viel zu lang** → `dt` in der Weltschleife ist auf 0,05 s gedeckelt → die Fahrt rechnet mit echter Zeit (Deckel 0,25 s).
+- **Playwright: `waitForFunction(() => import(…).then(…))` war sofort fertig** → ein Promise gilt als „wahr“ → auf etwas im DOM warten (hier `.loc.fresh`), keine Promises in `waitForFunction`.
+- **Leerlauf-Hinweis** (`js/leerlauf.js`): zählt nur, solange die Welt frei zu sehen ist, und beginnt bei jedem `change` neu. Beim Auspacken läuft die Uhr also nicht. Im Test den Sekundentakt per `addInitScript` beschleunigen statt `page.clock.runFor(120000)` (rechnet jedes Bild nach, dauert über eine Minute).
+- **Winkende Figuren hatten drei Arme** (Vorüberlegung) → Arme in `#person` und `#elf` und Kasimirs Beine sind einzeln ausblendbar: `style="--arm-r:none"` am `<use>`. CSS-Variablen wirken durch verschachtelte `<use>` hindurch, auch bei `display:var(--arm-r,inline)`.
+- **Untertitel lag im Abflug auf den Dorfbewohnern** → im Finale oben statt unten. Bei 16:10 schneidet `slice` links und rechts je 96 Einheiten ab: Wichtiges zwischen x = 100 und 1820 halten.
+- **Brettspiel-Rätsel**: Aufbau per Skript gesucht (genau eine Reihenfolge führt ans Ziel, Bach und Seilbahn sind beide nötig). `tools/check.mjs` zählt bei jeder Änderung nach.
+- **Rekorde** stehen in `state.records` und werden nur im echten Spiel geschrieben, nicht bei „Stationen testen“ (`opts.test`).
+
 ## Startzeit 17 Uhr und Post aus Frostwinkel (23.12.)
 - **Spielstart 17 Uhr, Intro sagte „17:42 Uhr“** → die Familie hätte einen Absturz gespielt, der erst noch kommt → Absturz auf 16:42 Uhr. `tools/lib/post.mjs` vergleicht jetzt alle Uhrzeiten. Merke: Echte Startzeit und Story-Uhrzeit zusammen ändern.
 - **Sperrseite sprach vor dem Absturz schon von Schlittenteilen** → verriet die Pointe → Text spielt jetzt vor dem Absturz (Festkomitee statt Krisenstab).

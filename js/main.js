@@ -16,6 +16,7 @@ import { symbolSvg } from './art/symbols.js';
 import { gate } from './sperre.js';
 import { preload } from './minigames/index.js';
 import * as wach from './wach.js';
+import * as leerlauf from './leerlauf.js';
 
 /** Fortschritt für den Titelbildschirm: 9 Symbole, gefundene in Personenfarbe. */
 function progressRow() {
@@ -123,6 +124,7 @@ async function boot() {
   hud.init({ onMenu: openMenu });
   engine.init();
   ambient.init();
+  leerlauf.init();
   const isAdmin = new URLSearchParams(location.search).has('admin');
   if (isAdmin) (await import('./admin.js')).init();
   document.body.classList.add('ready');

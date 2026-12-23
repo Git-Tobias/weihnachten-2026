@@ -3,9 +3,10 @@
 // Schneebälle von der Tribüne NICHT schlagen (Go/No-Go). Gespielt wird bis `target` Punkte.
 // Jeder Punkt macht Udo schneller. Erleichterung: Je 3 Punkte für Udo wird er langsamer, ab Stufe 2 keine
 // Schneebälle mehr, ab Stufe 3 keine Hochbälle. Gewinnt Udo einen Satz, gibt es sofort eine Revanche.
+// Die längste Serie (Punkte in Folge) wird als Rekord fürs Finale gemerkt (nicht bei opts.test).
 // opts: { title, who, target }
 import { el, wait } from '../ui.js';
-import { emit } from '../state.js';
+import { emit, record } from '../state.js';
 import { frame, assist } from './shared.js';
 
 const W = 900, H = 470;
@@ -76,7 +77,7 @@ export function start(host, opts = {}) {
     const go = el('<button class="btn btn-big bm-go">Aufschlag!</button>');
     foot.append(go);
 
-    let you = 0, them = 0, streak = 0, sets = 0, flight = null, rallies = 0;
+    let you = 0, them = 0, streak = 0, best = 0, sets = 0, flight = null, rallies = 0;
 
     const speedMs = () => Math.max(720, 1500 - 50 * you) + 220 * help.level;
     const showScore = () => {
@@ -148,7 +149,7 @@ export function start(host, opts = {}) {
     };
 
     const point = async (forYou, text, color) => {
-      if (forYou) { you++; streak++; } else { them++; streak = 0; help.fail(); }
+      if (forYou) { you++; streak++; best = Math.max(best, streak); if (!opts.test) record('serie', best); } else { them++; streak = 0; help.fail(); }
       popText(text, color);
       emit('sfx', forYou ? 'unlock' : 'nope');
       showScore();
@@ -211,7 +212,7 @@ export function start(host, opts = {}) {
     const victory = async () => {
       flight = null;
       card.classList.add('solved');
-      msg.innerHTML = `<b>Spiel, Satz und Sieg!</b> ${you}:${them}. Udo lässt den Schläger sinken und strahlt.`;
+      msg.innerHTML = `<b>Spiel, Satz und Sieg!</b> ${you}:${them}. Udo lässt den Schläger sinken und strahlt. Längste Serie: ${best} Punkte.`;
       popText('SIEG!', '#2fa84f');
       emit('sfx', 'reward');
       await wait(2200);

@@ -107,6 +107,12 @@ export const hotspots = {
       { dialog: 'halle_zu' },
     ],
   },
+  schlitten_neu: {   // der reparierte Schlitten, sobald Kasimir eingespannt ist
+    label: 'Schlitten (repariert)',
+    attention: ['flag:finaleBereit', '!flag:abgeflogen'],
+    show: ['flag:finaleBereit', '!flag:abgeflogen'],
+    talk: [{ dialog: 'finale_retry' }],
+  },
   kasimir_start: {   // Kasimir vor dem Schlitten, sobald er sich im Finale gemeldet hat (am Waldrand ist er dann weg)
     label: 'Rentier Kasimir',
     show: ['flag:finaleBereit', '!flag:abgeflogen'],
@@ -423,7 +429,7 @@ export const dialogs = {
     { who: 'pixel', text: 'Lagebericht Schlitten: Tilda hat die Kufen geschweißt, Henk hat seinen Kompass gespendet, Klöppel hat die Glocke gestimmt. Und Hanne hat Proviant für drei Wochen eingepackt.' },
     { who: 'santa', text: 'Und der Bürgermeister hat das Navi neu gestartet. Aus und wieder ein. Hätte ich auch gekonnt. Aber er war so stolz.' },
     { who: 'santa', text: 'Bleibt nur ein Problem: Meine Rentiere sind immer noch auf der Flucht.' },
-    { who: 'info', text: 'Ein Rascheln am Waldrand. Rentier Kasimir trottet heran, spuckt seinen Strohhalm aus und stellt sich vor den Schlitten.' },
+    { who: 'info', text: 'Ein Rascheln am Waldrand. Rentier Kasimir trottet heran, spuckt seinen Strohhalm aus und schlüpft ins Geschirr. Es passt. Sogar die Glöckchen.' },
     { who: 'santa', text: 'Kasimir? Du willst ziehen? Ganz allein? Na, wenn das kein Weihnachtswunder ist.', do: ['flag:finaleBereit'] },
     { who: 'pixel', text: 'Ohne Startcheckliste kein Start. Steht so in der Dienstvorschrift. Seite 1, ganz oben.',
       choices: [

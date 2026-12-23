@@ -73,6 +73,9 @@ export function assist(after = 3) {
   };
 }
 
+/** Zeit als „1:07“ (Minuten:Sekunden) */
+export const mmss = (ms) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
 export function shake(node) {
   node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake');
 }

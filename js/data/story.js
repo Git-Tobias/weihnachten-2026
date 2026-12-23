@@ -63,7 +63,7 @@ export const notes = {
 
 // Lage-Ticker oben im Bildschirm. Eintrag = Text oder { text, if: Bedingung } (wird nur angezeigt, solange sie stimmt)
 export const ticker = [
-  { text: 'Schlitten raucht weiterhin, aber stilvoll', if: '!flag:abgeflogen' },
+  { text: 'Schlitten raucht weiterhin, aber stilvoll', if: '!flag:finaleBereit' },
   'Plätzchenvorrat: stabil',
   { text: 'Rentier Kasimir zuletzt am Waldrand gesichtet', if: 'chapter<4' },
   'Krisenstab empfiehlt: Ruhe bewahren, Glühwein trinken',
@@ -110,10 +110,9 @@ export const hotspots = {
   },
   schlitten: {
     label: 'Schlittenwrack',
-    attention: ['chapter>=4', '!flag:abgeflogen'],   // Finale: hier startet die Startcheckliste
-    show: '!flag:abgeflogen',
+    attention: 'chapter>=4',   // Finale: hier startet die Startcheckliste
+    show: '!flag:finaleBereit',   // danach steht dort der reparierte (schlitten_neu, kapitel3.js)
     talk: [
-      { if: 'flag:finaleBereit', dialog: 'finale_retry' },
       { if: 'chapter>=4', dialog: 'finale_start' },
       { dialog: 'schlitten' },
     ],
