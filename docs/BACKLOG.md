@@ -90,5 +90,5 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 
 ## Ideen nach dem gezielten Test (23.12.)
 - ☑ Klicks auf Funke, Pixel und das „!“, Textwidersprüche, Zufalls- und Fehlversuche-Test – 23.12.
-- ☐ Dialogoptionen: jede Person kommt nur im eigenen Kapitel vor → je Kapitel eine Nebenfrage für die anderen zwei (Vorschlag an Tobi)
-- ☐ Funke hat als Einziger keinen Abschiedssatz nach dem Finale (Vorschlag an Tobi)
+- ☑ Dialogoptionen: jede Person kommt jetzt in jedem Kapitel vor (neue Nebenfragen bei Tilda, Klöppel, Lotte), Antworten bei Hanne, Henk und Bodo natürlicher (Tobi, 23.12.)
+- ☑ Funke hat jetzt einen eigenen Abschiedssatz nach dem Finale (Tobi, 23.12.)
