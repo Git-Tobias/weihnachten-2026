@@ -135,7 +135,7 @@ export const hotspots = {
       { if: '!flag:sitzOk', dialog: 'funke_k3_premiere' },
       { if: '!gift:s3', dialog: 'funke_k3_udo' },
       { if: '!flag:abgeflogen', dialog: 'funke_finale' },
-      { dialog: 'funke_idle' },
+      { dialog: 'funke_ende' },
     ],
   },
   baum: { label: 'Dorfbaum', talk: [{ dialog: 'baum' }] },
@@ -216,8 +216,9 @@ export const dialogs = {
     { label: 'rathaus', who: 'funke', text: 'Gute Nachricht: Die Kollegen haben den Weg zum Rathaus gerade freigeräumt. Bis auf 14 Warnbaken. Die bleiben. Aus Tradition.',
       do: ['flag:metFunke', 'unflag:funkeRuft', 'note:krisenstab', 'chapter:1', 'unlock:rathaus'] },
   ],
-  funke_idle: [
-    { who: 'funke', text: 'Lage stabil! Der Krisenstab hat soeben beschlossen: Glühwein ist ab sofort systemrelevant.' },
+  funke_ende: [   // nach dem Abflug (die Abschiedssätze der anderen stehen in kapitel3.js)
+    { who: 'funke', text: 'Achtung, Durchsage: Es gibt keine Durchsage. Zum ersten Mal heute. Das Megafon ist ganz verwirrt.' },
+    { who: 'funke', text: 'Moment, doch noch eine. Achtung, Achtung: Frohe Weihnachten, Markus, Bettina und Steffen! Wiederhole: FROHE WEIHNACHTEN!' },
   ],
   baum: [
     { who: 'info', text: 'Der Dorfbaum. Drei Lichter flackern, eins brummt verdächtig. Jemand hat einen Zettel drangeklebt: „Nicht anfassen. Krisenstab.“' },
