@@ -50,7 +50,7 @@ export const puzzles = {
   },
   eis_weg: {
     title: 'Welcher Elf lügt?', type: 'choice', who: 'funke',
-    intro: 'Drei Elfen vom Eis-Prüftrupp. Nur ein Weg über den Teich ist sicher, und genau ein Elf lügt.\nRot: „Der linke Weg ist nicht sicher.“\nGrün: „Der mittlere Weg ist nicht sicher.“\nBlau: „Rot sagt die Wahrheit.“',
+    intro: 'Drei Elfen vom Eis-Prüftrupp. Nur ein Weg über den Teich ist sicher, und genau ein Elf lügt.\nRot: „Der linke Weg ist nicht sicher.“\nGrün: „Der mittlere Weg ist nicht sicher.“\nBlau: „Rot sagt die Wahrheit.“\nWelcher Weg ist sicher?',
     options: ['Linker Weg', 'Mittlerer Weg', 'Rechter Weg'],
     correct: 1,
     hints: ['Nehmt nacheinander an, ein Weg sei sicher, und zählt, wie viele Elfen dann lügen.',

@@ -76,14 +76,14 @@ function addAttentionMarkers() {
     const b = g.getBBox();
     // unsichtbare Trefferfläche, damit man nicht genau die Figur treffen muss
     const hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    Object.entries({ x: b.x - 10, y: b.y - 10, width: b.width + 20, height: b.height + 20, fill: 'transparent' }).forEach(([k, v]) => hit.setAttribute(k, v));
+    Object.entries({ x: b.x - 10, y: b.y - 10, width: b.width + 20, height: b.height + 20, fill: 'transparent', class: 'hit' }).forEach(([k, v]) => hit.setAttribute(k, v));
     g.prepend(hit);
     if (!def?.attention) return;
     const m = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     m.setAttribute('class', 'attn-mark');
     const [dx, dy] = def.markAt || [0, 0]; // optional: „!“ verschieben, falls es etwas verdeckt
     m.setAttribute('transform', `translate(${b.x + b.width / 2 + dx} ${b.y - 34 + dy})`);
-    m.innerHTML = '<circle class="attn-ring" r="24"/><g class="attn-bounce"><circle r="22" fill="#f7d23c" stroke="#fff" stroke-width="4"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2b3a">!</text></g>';
+    m.innerHTML = '<circle cy="-6" r="32" fill="transparent"/><circle class="attn-ring" r="24"/><g class="attn-bounce"><circle r="22" fill="#f7d23c" stroke="#fff" stroke-width="4"/><text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2b3a">!</text></g>';
     g.append(m);
   });
 }
@@ -243,8 +243,8 @@ function bindInput(vp) {
       if (moved > 6) { vp.classList.add('dragging'); hideTip(); }
       return;
     }
-    const hsEl = anyModal() ? null : hotspotAt(e.target, e.clientX, e.clientY);
-    if (hsEl && !hsEl.closest('.locked')) showTip(hotspots[hsEl.dataset.hs]?.label || '', e.clientX, e.clientY);
+    const hsEl = anyModal() ? null : hotspotAt(e.clientX, e.clientY);
+    if (hsEl) showTip(hotspots[hsEl.dataset.hs]?.label || '', e.clientX, e.clientY);
     else hideTip();
   });
   const end = (e) => {
@@ -279,24 +279,31 @@ function bindInput(vp) {
   window.addEventListener('blur', () => { keys.left = keys.right = false; });
 }
 
-/** Figur unter dem Zeiger. Läuft gerade ein Quatsch-Elf davor (oder ragt Deko darüber), gewinnt die Figur dahinter, die ein „!“ hat. */
-function hotspotAt(t, cx, cy) {
-  const top = t?.closest?.('[data-hs]') || null;
-  if (top && !hotspots[top.dataset.hs]?.cycle) return top;
-  const behind = document.elementsFromPoint(cx, cy).map((n) => n.closest('[data-hs]')).filter((g) => g && g !== top && !g.closest('.locked'));
-  return behind.find((g) => g.classList.contains('attention')) || top || behind[0] || null;
+/** Figur unter dem Zeiger (null = keine). Gezeichnetes geht vor: Die unsichtbaren Trefferflächen (.hit) reichen über die Figur hinaus
+ *  und dürfen den Nachbarn nicht verdecken (Ortsschild über Pixel). Ebenso wenig der Schleier eines gesperrten Nachbarorts (Bäckerei über Funke).
+ *  Läuft gerade ein Quatsch-Elf davor, gewinnt die Figur dahinter, die ein „!“ hat. */
+export function hotspotAt(cx, cy) {
+  const drawn = [], near = [];
+  const here = locations[Math.floor((x + cx) / scale / LOC_W)]; // der Schleier ragt etwas über den Ort hinaus, also zählt die Position
+  const veiled = !!here && !state.unlocked.includes(here.id);
+  for (const n of document.elementsFromPoint(cx, cy)) {
+    const g = n.closest('[data-hs]');
+    if (g && !g.closest('.locked')) (n.classList.contains('hit') ? near : drawn).push(g);
+  }
+  const all = veiled ? drawn : [...drawn, ...near];
+  if (all[0] && !hotspots[all[0].dataset.hs]?.cycle) return all[0];
+  return all.find((g) => g.classList.contains('attention')) || all[0] || null;
 }
 
 function click(t, cx, cy) {
   if (!t || anyModal()) return;
+  const h = hotspotAt(cx, cy);
+  if (h) { hideTip(); emit('interact', h.dataset.hs); return; }
   const locked = t.closest?.('.loc.locked');
   if (locked) {
     const l = locations.find((q) => q.id === locked.dataset.loc);
     toast(`${l.name}: noch abgesperrt. Der Krisenstab räumt noch.`, { kind: 'warn' });
     emit('sfx', 'nope');
-    return;
   }
-  const h = hotspotAt(t, cx, cy);
-  if (h) { hideTip(); emit('interact', h.dataset.hs); }
 }
 

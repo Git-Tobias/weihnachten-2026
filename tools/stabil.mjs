@@ -138,6 +138,21 @@ const jobs = [
     if (a.touring || a.veil || Math.abs(a.x - b.x) > 80) R.err('js/world.js', 'Klick bricht die Kamerafahrt nicht ab');
     if (await page.evaluate(() => document.body.classList.contains('modal-open'))) R.err('js/world.js', 'Nach der Kamerafahrt ist die Welt gesperrt');
   }),
+  () => scene('Klicks treffen die richtige Figur', { ...START, chapter: 0, flags: { introDone: true, funkeRuft: true }, unlocked: ['absturz', 'markt'], scroll: 900 }, async (page, R) => {
+    await open(page); await weiter(page);
+    // Raster über die Figur: Pixel lag unter dem Ortsschild, Funke unter dem Schleier der gesperrten Bäckerei
+    const share = (id) => page.evaluate(async (i) => {
+      const m = await import('./js/world.js'); const g = document.querySelector(`[data-hs="${i}"]`);
+      const box = () => g.querySelector('use').getBoundingClientRect(); let r = box();
+      m.scrollToWorldX(m.viewCenterWorld() + (r.left + r.width / 2 - innerWidth / 2) / (innerHeight / 1080), true); r = box();
+      let ok = 0; for (let a = 1; a < 10; a++) for (let b = 1; b < 10; b++) if (m.hotspotAt(r.left + r.width * a / 10, r.top + r.height * b / 10)?.dataset.hs === i) ok++;
+      return ok / 81;
+    }, id);
+    for (const id of ['pixel', 'funke']) { const q = await share(id); if (q < 0.7) R.err('js/world.js', `${id}: nur ${Math.round(q * 100)} % der Figur sind anklickbar`); }
+    const c = await page.evaluate(() => { const r = document.querySelector('[data-hs="funke"] .attn-bounce').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await page.mouse.click(...c);
+    if (!(await page.waitForSelector('#dialog.in', { timeout: 1500 }).catch(() => null))) R.err('js/world.js', 'Klick auf das „!“ öffnet kein Gespräch');
+  }),
   () => scene('Hinweis nach 2 Minuten Stillstand', { ...START, scroll: 900 }, async (page, R) => {
     await page.addInitScript(() => { const si = window.setInterval; window.setInterval = (f, ms, ...a) => si(f, ms === 1000 ? 20 : ms, ...a); }); // Sekundentakt 50× schneller
     await open(page); await weiter(page);

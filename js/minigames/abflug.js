@@ -143,7 +143,7 @@ export function takeoff(names = 'Markus, Bettina und Steffen') {
       setTimeout(() => { o.remove(); resolve(); }, 700);
     };
 
-    cap.textContent = 'Heiligabend, kurz vor Mitternacht. Startfreigabe für Schlitten 1.';
+    cap.textContent = 'Heiligabend, spät am Abend. Startfreigabe für Schlitten 1.';
     cap.classList.add('show');
     duck(true);
     const sec = playNotes(JINGLE, { bpm: 150, kind: 'bell' });

@@ -165,6 +165,8 @@ node tools/check.mjs -q     # nur Fehler zeigen (Hinweise zählen nur)
 node tools/smoke.mjs        # Browser (Playwright): Konsole, Selbsttest mit echtem DOM, alle Minispiele, Story-Start
 node tools/smoke.mjs --shots  # zusätzlich Screenshots 1920×1080 + 1440×900 nach tools/out/ (nicht eingecheckt)
 node tools/stabil.mjs       # was am Abend schiefgehen kann: Neuladen, zweiter Tab, offline, kleine Fenster (ca. 40 s), Option --shots
+node tools/fehlversuche.mjs # jedes Minispiel absichtlich schlecht spielen: Tipps, Erleichterungen, Lösung (ca. 1 Min.), einzeln: … b1 m2
+node tools/zufall.mjs       # ganzes Spiel in zufälliger Reihenfolge mit Neuladen und echten Klicks (ca. 3 Min.), kürzer: … 2 --seed=7
 node tools/gesamttest.mjs   # ganzes Spiel von vorn bis zum Abflug (ca. 6 Min.), Option 1440x900 und --shots
 ```
 Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS …`; Exit-Code 1 bei Fehlern.

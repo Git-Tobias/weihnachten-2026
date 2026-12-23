@@ -9,7 +9,7 @@
 export const ticker = [
   { text: 'Glockenturm spielt seit dem Absturz in Moll', if: '!gift:b1' },
   { text: 'Glockenturm wieder in Dur, Küster Klöppel gerührt', if: 'gift:b1' },
-  { text: 'Bäckerei Zuckerguss: Warteschlange reicht bis zum Rathaus', if: '!gift:b2' },
+  { text: 'Bäckerei Zuckerguss: Warteschlange reicht bis zum Rathaus', if: '!flag:kasseOk' },
   { text: 'Umfrage im Dorf: Sind alle mit Essen und Trinken versorgt? Bäckerei meldet: jetzt ja', if: 'gift:b2' },
   'Krisenstab lagert Warnbaken in Privatwohnzimmern, Bevölkerung gelassen',
   'Neue Folge „Die Bergwacht von Frostwinkel“: Frieda Federbett schläft bereits',

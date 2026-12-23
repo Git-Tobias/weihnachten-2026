@@ -68,7 +68,7 @@
 .hs { cursor: pointer; transition: filter .2s; }
 .hs:hover { filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 240, 180, .9)); }
 #viewport.dragging .hs { cursor: grabbing; }
-.attn-mark { display: none; pointer-events: none; }
+.attn-mark { display: none; } /* ein Klick auf das „!“ selbst zählt auch */
 .hs.gone { display: none; }
 .hs.attention .attn-mark { display: inline; }
 .attn-bounce { animation: attn 1s ease-in-out infinite; }

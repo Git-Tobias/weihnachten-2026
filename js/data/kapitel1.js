@@ -178,7 +178,7 @@ export const dialogs = {
   bm_first: [
     { who: 'buergermeister', text: 'Endlich! Hilfe! Seit dem Absturz piept mein Server. Ich habe alles versucht. Ich habe ihn sogar höflich gefragt.',
       choices: [
-        { text: 'Habt ihr es mit Aus- und wieder Einschalten versucht?', goto: 'aus' },
+        { text: 'Haben Sie es mit Aus- und wieder Einschalten versucht?', goto: 'aus' },
         { text: 'Was ist denn passiert?', goto: 'was' },
         { text: 'Haben Sie ein Backup?', goto: 'backup' },
         { text: 'Markus hat sowieso Bereitschaftsdienst.', goto: 'bereitschaft' },
@@ -382,6 +382,6 @@ export const dialogs = {
     { who: 'henk', text: 'Ich bleibe noch ein paar Tage. Der Platz ist schön, der Wind ist gut, und keiner fragt nach Zetteln.' },
   ],
   wohnmobil_done: [
-    { who: 'info', text: 'Henks Kastenwagen. Innen: eine kleine Holzküche, eine Rennrad-Halterung und eine Wanderkarte mit sehr vielen Kreuzchen.' },
+    { who: 'info', text: 'Henks Kastenwagen. Innen: eine kleine Holzküche, der hochgeklappte Spieltisch und eine Wanderkarte mit sehr vielen Kreuzchen.' },
   ],
 };
