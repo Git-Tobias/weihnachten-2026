@@ -10,6 +10,7 @@ export const sperre = {
     kicker: 'Festkomitee Frostwinkel',
     sub: 'öffnet an Heiligabend um 17 Uhr',
     text: 'Im Dorf laufen noch die letzten Vorbereitungen. Bis dahin bleibt abgesperrt. Bitte nicht hinter die Warnbaken treten.',
+    textAlarm: 'Um 16:42 Uhr hat es laut gerumst. Der Krisenstab tagt. Bitte Ruhe bewahren und nicht hinter die Warnbaken treten.', // ab `ueberflug` (post.js), wie auf der Handy-Seite
     knopf: '🔑',
     falsch: 'Falsches Passwort. Die Elfin am Absperrband schüttelt den Kopf.',
   },

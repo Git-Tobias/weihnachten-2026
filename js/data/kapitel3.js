@@ -15,7 +15,7 @@ export const ticker = [
   { text: 'Saal 2: LAN-Party nach der Premiere geplant, Verlängerungskabel dringend gesucht', if: 'gift:s2' },
   { text: 'Trainer Udo trainiert seit 1987 ohne Pause, Fachwelt ratlos', if: '!gift:s3' },
   { text: 'Trainer Udo geschlagen, geht erstmals seit 1987 ins Kino', if: 'gift:s3' },
-  'Krisenstab erklärt Kino für systemrelevant, Krisenstab hat Karten',
+  { text: 'Krisenstab erklärt Kino für systemrelevant, Krisenstab hat Karten', if: '!flag:abgeflogen' },
 ];
 
 export const notes = {
@@ -467,7 +467,7 @@ export const dialogs = {
     { who: 'tilda', text: 'Ich hatte einen Leistungsmesser am Schlitten. Kasimir hat beim Start 412 Watt getreten. Ohne Rolle, ohne Windschatten. Respekt.' },
   ],
   henk_ende: [
-    { who: 'henk', text: 'Mooi, mooi! Der Wind steht perfekt. Für Schlitten und für Surfbretter. Morgen fahre ich nach Zandvoort. Wer kommt mit?' },
+    { who: 'henk', text: 'Mooi, mooi! Der Wind steht perfekt. Für Schlitten und für Surfbretter. Im Frühling fahren Anneke und ich nach Zandvoort. Wer kommt mit?' },
   ],
   kloeppel_ende: [
     { who: 'kloeppel', text: 'Die Glocke summt seit dem Abflug „Jingle Bells“ vor sich hin. Ich lasse sie. Ist ja Weihnachten.' },

@@ -1,6 +1,7 @@
 // Sperre bis Heiligabend: Vor dem Termin aus js/data/sperre.js zeigt das Spiel nur einen Countdown.
 // Durchlass für die Spielleitung: ?admin in der URL oder das Passwort (gilt danach auf diesem Gerät).
 import { sperre } from './data/sperre.js';
+import { ueberflug } from './data/post.js';
 import { el, openModal, closeModal } from './ui.js';
 
 const KEY = 'frostwinkel.sperre.frei';
@@ -59,6 +60,7 @@ export function gate({ bypass = false } = {}) {
   const nums = [...o.querySelectorAll('.sp-unit b')];
   const form = o.querySelector('.sp-form');
   const input = form.querySelector('input');
+  const hint = o.querySelector('.sp-text');
   const msg = form.querySelector('.sp-msg');
   o.querySelector('.sp-key').onclick = () => { form.classList.remove('hidden'); input.focus(); };
 
@@ -74,6 +76,8 @@ export function gate({ bypass = false } = {}) {
     const tick = () => {
       const left = ab() - Date.now();
       parts(left).forEach((v, i) => { const s = pad(v); if (nums[i].textContent !== s) nums[i].textContent = s; });
+      const text = Date.now() >= new Date(ueberflug).getTime() ? t.textAlarm : t.text;
+      if (hint.textContent !== text) hint.textContent = text;
       if (left <= 0) open();
     };
     tick();

@@ -87,3 +87,8 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 - ☐ Drei Rätsel-Vorlagen in `puzzles.js` sind nicht in der Story verbaut (Hinweis im Prüf-Tool): einbauen oder entfernen
 - ☐ Schwierigkeit an der Story-Mitte nachjustieren, sobald der Probedurchlauf Zeiten liefert (Spielzeit je Kapitel im Spielstand mitschreiben)
 - ☐ Nach Weihnachten: Spiel als Erinnerung behalten (Sperre aus, Fotos vom Auspacken auf der Geschenke-Tafel)
+
+## Ideen nach dem gezielten Test (23.12.)
+- ☑ Klicks auf Funke, Pixel und das „!“, Textwidersprüche, Zufalls- und Fehlversuche-Test – 23.12.
+- ☐ Dialogoptionen: jede Person kommt nur im eigenen Kapitel vor → je Kapitel eine Nebenfrage für die anderen zwei (Vorschlag an Tobi)
+- ☐ Funke hat als Einziger keinen Abschiedssatz nach dem Finale (Vorschlag an Tobi)

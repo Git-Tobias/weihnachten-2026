@@ -133,10 +133,19 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Fußleiste verdeckte am Handy die vordere Elfenreihe** → Höhe der Leiste ist fest in Pixeln, die Szene skaliert → Ausschnitt der Szene aus der Lage der Leiste berechnen (`groesse()` in `js/post.js`).
 - **Lange Aufgabenliste: „Zurück ins Dorf“ lag unter dem Bildschirmrand, Scrollen ging nicht** → `max-height: 100%` begrenzt nichts, wenn die Grid-Zeile mit dem Inhalt mitwächst → `grid-template: minmax(0, 1fr) / minmax(0, 1fr)`.
 
+## Gezielter Test einen Tag vorher (23.12.)
+- **Klick auf Elf Funke, das allererste „!“, meldete „Bäckerei Zuckerguss: noch abgesperrt“** → Der Schleier gesperrter Orte ragt 40 Einheiten in den Nachbarort und lag über Funkes rechter Hälfte → `hotspotAt()` in `world.js` entscheidet nach der Position, in welchem Ort man klickt, nicht nach dem obersten Element.
+- **Klick auf Pixel öffnete meist das Ortsschild** (nur 22 % der Figur trafen) → Die unsichtbare Trefferfläche des Schilds (Figur + 10 px, als Rechteck) lag über ihr → Gezeichnetes geht vor, Trefferflächen (`.hit`) zählen erst danach.
+- **Klick auf das gelbe „!“ selbst tat nichts** (`pointer-events: none`) → zählt jetzt zur Figur, mit etwas Rand, weil es hüpft.
+- Merke: Alle drei fielen nicht auf, weil Tests Figuren per `interact()` ansprachen und der Gesamttest Verdecktes nur als Hinweis meldete („Mittelpunkt trifft …“). Hinweise ernst nehmen. `tools/stabil.mjs` prüft jetzt ein Klick-Raster über Funke und Pixel.
+- **Textwidersprüche**: Henk wollte erst „im Frühling“, dann „morgen“ und zugleich „noch ein paar Tage“ bleiben · Abflug „kurz vor Mitternacht“, obwohl um 17 Uhr gestartet wird · Sperrseite sprach nach 16:42 Uhr noch von Vorbereitungen, die Handy-Seite schon vom Rumms · Rennrad-Halterung innen und Fahrradträger außen · Krisenstab gab nach seiner Auflösung noch Meldungen im Ticker heraus · „Habt ihr“ und „Haben Sie“ gemischt beim Bürgermeister · Eis-Prüftrupp fragte nach dem Lügner, die Antworten sind Wege → alles angeglichen.
+- **Neu: `tools/zufall.mjs`** (zufällige Reihenfolge, Antworten, „Später“, Neuladen, echte Mausklicks) und **`tools/fehlversuche.mjs`** (jedes Spiel absichtlich schlecht, alle Tipps und Erleichterungen).
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs`, `node tools/smoke.mjs --shots` und `node tools/stabil.mjs`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).
 2. `?admin` → Selbsttest muss „Alles in Ordnung“ (Hinweise zu Platzhaltern sind ok) zeigen.
 3. Konsole frei von Fehlern.
+3a. Nach Änderungen an Story, Dialogen oder Minispielen: `node tools/zufall.mjs` und `node tools/fehlversuche.mjs`.
 4. Neue Stationen einzeln starten (Spielleitung ▶ oder `runStation('m1')`), Screenshots in 1920×1080 und 1440×900.
 5. Kurzes Review des neuen Codes auf Bugs und doppelten Code. Gefundene Fehler hier eintragen.

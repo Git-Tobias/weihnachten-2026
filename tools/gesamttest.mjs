@@ -216,11 +216,11 @@ for (let iter = 0; iter < 200 && !s.flags.abgeflogen; iter++) {
   await page.evaluate((sx) => import('./js/world.js').then((m) => m.scrollToWorldX(m.viewCenterWorld() + (sx - innerWidth / 2) / (innerHeight / 1080), true)), pick.sx);
   await sleep(450);
   // verdeckt? Mittelpunkt der Figur muss die Figur selbst treffen
-  const hit = await page.evaluate((id) => {
+  const hit = await page.evaluate(async (id) => {
+    const { hotspotAt } = await import('./js/world.js');
     const g = document.querySelector(`[data-hs="${id}"]`); const r = g.getBoundingClientRect();
     const inView = r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
-    const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height * 0.6);
-    return { inView, hit: e?.closest('[data-hs]')?.dataset.hs || e?.tagName };
+    return { inView, hit: hotspotAt(r.left + r.width / 2, r.top + r.height * 0.6)?.dataset.hs || 'nichts' };
   }, pick.id);
   if (!hit.inView) warn.push(`${pick.id}: nicht ganz im Bild`);
   if (hit.hit !== pick.id) warn.push(`${pick.id}: Mittelpunkt trifft „${hit.hit}“`);

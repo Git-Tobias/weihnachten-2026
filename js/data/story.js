@@ -66,7 +66,7 @@ export const ticker = [
   { text: 'Schlitten raucht weiterhin, aber stilvoll', if: '!flag:finaleBereit' },
   'Plätzchenvorrat: stabil',
   { text: 'Rentier Kasimir zuletzt am Waldrand gesichtet', if: 'chapter<4' },
-  'Krisenstab empfiehlt: Ruhe bewahren, Glühwein trinken',
+  { text: 'Krisenstab empfiehlt: Ruhe bewahren, Glühwein trinken', if: '!flag:abgeflogen' },
   'Lichterkette am Marktplatz flackert planmäßig',
   'Kirchturm meldet: „War nicht meine Schuld“',
   { text: 'Dorfkino zeigt heute: nichts (Projektor verschwunden)', if: '!gift:s1' },
