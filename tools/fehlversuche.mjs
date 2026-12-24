@@ -140,7 +140,7 @@ const jobs = [
     for (const c of [6, 2, 5, 4, 3]) await karte(c); // letzte zwei Karten vertauscht, dann einzeln zurück
     for (let i = 0; i < 2; i++) await page.click('.bs-undo');
     await tipps(page, R); await page.click('.mg-foot > .btn');
-    await page.waitForSelector('.mg-card.solved', { timeout: 20000 });
+    await page.waitForFunction(() => window.__ok === true, null, { timeout: 20000 }); // nicht auf .solved warten: im Zeitraffer nur ca. 240 ms zu sehen
   }),
   () => spiel('k2_kasse', async (page, R) => { // je Kunde zu viel, zu wenig, dann drei Tipps
     for (let n = 0; n < 5; n++) {

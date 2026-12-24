@@ -144,6 +144,9 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 ## Start auf 19 Uhr verschoben (24.12.)
 - **Wer den Brief schon gelesen hatte, hätte die neue Uhrzeit leicht übersehen** (der Umschlag kommt nur einmal) → der Merker „gelesen“ hängt jetzt an der Startzeit aus `sperre.js`: Nach jeder Verschiebung kommt der Umschlag wieder.
 - **Handy-Tests hatten feste Uhrzeiten** → `um(Sekunden)` in `tools/lib/post.mjs` rechnet ab der Startzeit. Verschieben heißt jetzt: `ab`, `ueberflug` und die Texte ändern, `check.mjs` meldet, was vergessen wurde.
+- **Beim Lesen aller Dialoge am Stück gefunden**: Kasimir summte „seit Stunden“, obwohl er erst seit 18:42 Uhr da ist · Lotte sagte „Die Premiere läuft“, während alle Gäste draußen im Dorf stehen → Filmpause. Merke: Wer im Dialog woanders ist, darf nicht gleichzeitig in der Welt stehen.
+- **`fehlversuche.mjs` brach bei `k1_brett` manchmal mit Timeout ab, obwohl das Spiel gewonnen war** → im 8-fachen Zeitraffer steht die Erfolgskarte nur ca. 240 ms da, der Test hat sie verpasst → auf das Ergebnis (`window.__ok`) warten statt auf `.solved`.
+- **`zufall.mjs` meldete selten „Von Hütte zu Hütte endet nach der Lösung nicht“** → unter Last (3 Bilder/s ohne Grafikkarte) kam der Klick auf „Lösung ausspielen“ nie an, und der Test hat das verschluckt → Klick mit `force` und Wiederholung. Merke: Vor einer Fehlersuche im Spiel prüfen, ob der Klick des Tests überhaupt ankam.
 
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs`, `node tools/smoke.mjs --shots` und `node tools/stabil.mjs`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).

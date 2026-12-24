@@ -86,8 +86,9 @@ async function run(n) {
     if (await page.$('.mg-answer input')) { await page.fill('.mg-answer input', 'quatsch').catch(() => {}); await click('.mg-answer .btn'); }
     if (await page.$('.zs-open')) await click('.zs-open');
     for (let i = 0; i < 8 && await page.$('.mg-hint-btn'); i++) await click('.mg-hint-btn');
+    // force: ohne Grafikkarte ruckelt der Testbrowser so stark, dass Playwright sonst vergeblich auf Stillstand wartet
     const go = await page.$('.mg-foot > .btn:last-child');
-    if (go) await go.click({ timeout: 1500 }).catch(() => {});
+    for (let i = 0, ok = !go; i < 4 && !ok; i++) ok = await go.click({ timeout: 1500, force: true }).then(() => true).catch(() => false);
     if (!(await page.waitForSelector('.minigame', { state: 'detached', timeout: 15000 }).then(() => true).catch(() => false))) fail(`„${title}“ endet nach der Lösung nicht`);
   }
 
