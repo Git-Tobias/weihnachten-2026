@@ -298,7 +298,7 @@ export const dialogs = {
     { who: 'lotte', text: 'Er hat ein Päckchen mit Lebkuchenmann. Er nennt es seinen Pokal. Er gibt es nur her, wenn ihn jemand im Badminton schlägt. Das hat seit 1987 niemand geschafft.' },
   ],
   lotte_idle: [
-    { who: 'lotte', text: 'Die Premiere läuft! Bisher: zwei Lacher, ein Schnarcher und ein Bürgermeister, der an der falschen Stelle klatscht. Ein voller Erfolg.' },
+    { who: 'lotte', text: 'Kurze Filmpause! Frieda liegt wieder auf ihrer Couch, Hanne schaut nach den Zimtsternen, der Bürgermeister nach Rudolf. Bisher: zwei Lacher und ein Schnarcher. Ein voller Erfolg.' },
   ],
 
   // ── Station k3_zauber: Goblin Grubbel ──
@@ -432,7 +432,7 @@ export const dialogs = {
     { who: 'santa', text: 'Und der Bürgermeister hat das Navi neu gestartet. Aus und wieder ein. Hätte ich auch gekonnt. Aber er war so stolz.' },
     { who: 'santa', text: 'Bleibt nur ein Problem: Meine Rentiere sind immer noch auf der Flucht.' },
     { who: 'info', text: 'Ein Rascheln am Waldrand. Rentier Kasimir trottet heran, spuckt seinen Strohhalm aus und schlüpft ins Geschirr. Es passt. Sogar die Glöckchen.' },
-    { who: 'santa', text: 'Kasimir? Du willst ziehen? Ganz allein? Na, wenn das kein Weihnachtswunder ist.', do: ['flag:finaleBereit'] },
+    { who: 'santa', text: 'Kasimir? Du willst ziehen? Ganz allein? Und ohne Strohhalm? Na, wenn das kein Weihnachtswunder ist.', do: ['flag:finaleBereit'] },
     { who: 'pixel', text: 'Ohne Startcheckliste kein Start. Steht so in der Dienstvorschrift. Seite 1, ganz oben.',
       choices: [
         { text: 'Checkliste abarbeiten!', do: ['station:finale'] },

@@ -317,7 +317,7 @@ export const dialogs = {
     { label: 'keks', who: 'info', text: 'Kasimir schnuppert am Plätzchen. Dann schaut er weg. Beleidigt? Hungrig? Beides?' },
     { label: 'singen', who: 'info', text: 'Kasimir hält sich die Ohren zu. Mit beiden Hufen. Das sieht schwieriger aus, als ihr denkt.' },
     { label: 'reden', who: 'info', text: 'Kasimir schaut euch an, als hättet ihr ihn gebeten, an Heiligabend zu arbeiten.' },
-    { label: 'ute', who: 'ute', text: 'Huhu. Ich übersetze: Kasimir gibt den Zettel nur her, wenn ihr errät, welches Lied er gerade summt. Er summt es seit Stunden. Ich kann nicht mehr.',
+    { label: 'ute', who: 'ute', text: 'Huhu. Ich übersetze: Kasimir gibt den Zettel nur her, wenn ihr errät, welches Lied er gerade summt. Er summt es seit der Landung. Ich kann nicht mehr.',
       choices: [
         { text: 'Wir raten mit!', do: ['station:k1_lied'] },
         { text: 'Später.' },
