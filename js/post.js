@@ -12,13 +12,14 @@ import * as audio from './audio.js';
 const $ = (id) => document.getElementById(id);
 const zeit = (s) => new Date(s).getTime();
 const START = zeit(sperre.ab), RUMMS = zeit(ueberflug);
-// ?zeit=2026-12-24T16:50 stellt die Uhr der Seite (Vorschau für Tobi und Tests); sie läuft von dort weiter
+// ?zeit=2026-12-24T18:50 stellt die Uhr der Seite (Vorschau für Tobi und Tests); sie läuft von dort weiter
 const versatz = (() => { const z = zeit(new URLSearchParams(location.search).get('zeit') || ''); return Number.isFinite(z) ? z - Date.now() : 0; })();
 const jetzt = () => Date.now() + versatz;
 // gleiche Grenze wie die Weiterleitung in index.html: Hier läuft das Spiel nicht
 const klein = window.matchMedia('(max-width: 1100px), (max-height: 600px)');
 
-const GELESEN = 'frostwinkel.post.gelesen';
+// hängt an der Startzeit: Wird verschoben, kommt der Umschlag auch bei allen wieder, die ihn schon offen hatten
+const GELESEN = `frostwinkel.post.gelesen.${sperre.ab}`;
 const gelesen = () => { try { return localStorage.getItem(GELESEN) === '1'; } catch { return false; } };
 
 // ── Szene und Elfen ──
@@ -172,7 +173,7 @@ function briefZeigen(erstesMal = false) {
   karte(`<article class="brief">
     <div class="brief-kopf">${brief.absender}</div>
     <p>${brief.anrede}</p>${brief.absaetze.map((a) => `<p>${a}</p>`).join('')}
-    <div class="brief-termin">${brief.termin}</div>
+    <div class="brief-termin">${brief.tag} ${brief.terminAlt ? `<s>${brief.terminAlt}</s> ` : ''}${brief.termin}</div>
     <p>${brief.mitbringen}</p><p class="brief-gruss">${brief.gruss}</p><p class="brief-ps">${brief.ps}</p>
     <button class="btn" type="button" data-zu>${erstesMal ? brief.weiter : brief.zurueck}</button></article>`);
 }

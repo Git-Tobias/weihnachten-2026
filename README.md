@@ -7,7 +7,7 @@ Frostwinkel ihre 9 Geschenke. Reines HTML/CSS/JavaScript, ohne Build-Schritt, ve
 - Online über GitHub Pages: `https://git-tobias.github.io/weihnachten-2026/`
 - Spielleitung (Kapitel springen, Orte/Geschenke freischalten, Stationen testen, Reset): URL mit `?admin` aufrufen.
 - **Vorab fürs Handy:** `post.html` („Post aus Frostwinkel“) zeigt Einladungsbrief, Countdown und wuselnde Elfen, zum Verschicken vor dem Spiel. Texte: `js/data/post.js`.
-- **Sperre bis Heiligabend:** Vor dem 24.12., 17 Uhr (Uhrzeit des Laptops) zeigt das Spiel nur einen Countdown. Zum Testen: `?admin` in der URL oder unten links auf den 🔑 und das Passwort eingeben (gilt danach auf diesem Gerät; in der Spielleitung „Sperre wieder an“). Termin und Passwort-Hash: `js/data/sperre.js`, neues Passwort: `node tools/passwort.mjs "…"`.
+- **Sperre bis Heiligabend:** Vor dem 24.12., 19 Uhr (Uhrzeit des Laptops) zeigt das Spiel nur einen Countdown. Zum Testen: `?admin` in der URL oder unten links auf den 🔑 und das Passwort eingeben (gilt danach auf diesem Gerät; in der Spielleitung „Sperre wieder an“). Termin und Passwort-Hash: `js/data/sperre.js`, neues Passwort: `node tools/passwort.mjs "…"`.
   „Stationen testen“ spielt Rätsel/Minispiele ohne Belohnung; „Rätsel-Vorlagen“ sind Beispiele, die noch nicht in der Story vorkommen.
 - Etiketten drucken: `https://git-tobias.github.io/weihnachten-2026/print.html` (auch über die Spielleitung).
 - Lokal testen: im Ordner `python3 -m http.server` starten und `http://localhost:8000` öffnen

@@ -101,6 +101,7 @@ export const umschlag = (brief) => `<svg viewBox="0 0 360 240" role="img" aria-l
   <rect x="6" y="10" width="348" height="224" rx="14" fill="#fff4dc"/>
   <path d="M6 222 L150 118 M354 222 L210 118" stroke="#e6d3a8" stroke-width="4"/>
   <path class="lasche" d="M8 20 Q8 10 20 10 H340 Q352 10 352 20 L194 128 Q180 137 166 128z" fill="#ffe9bd" stroke="#e6d3a8" stroke-width="4" stroke-linejoin="round"/>
+  ${brief.stempel ? `<g transform="translate(86 158) rotate(-5)"><rect x="-62" y="-14" width="124" height="28" rx="6" fill="#fff4dc" stroke="#e5484d" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#e5484d">${brief.stempel}</text></g>` : ''}
   <text x="26" y="196" font-size="19" font-weight="600" fill="#3a2766">${brief.an[0]}</text><text x="26" y="219" font-size="19" font-weight="600" fill="#3a2766">${brief.an[1]}</text>
   <g transform="translate(318 194) rotate(5)"><rect x="-23" y="-27" width="46" height="54" rx="3" fill="#fff" stroke="#e5484d" stroke-width="3" stroke-dasharray="4 3"/><rect x="-17" y="-21" width="34" height="42" fill="#6b3f8f"/>
     <path d="M0 -14 L8 -2 H4 L12 12 H-12 L-4 -2 H-8z" fill="#36a36a"/><rect x="-2" y="12" width="4" height="5" fill="#6b4a36"/><circle cx="0" cy="-15" r="3" fill="#f7d23c"/></g>

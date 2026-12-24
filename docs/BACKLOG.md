@@ -77,6 +77,7 @@ Status: ☐ offen · ◐ in Arbeit · ☑ erledigt. Neue Ideen einfach unten anh
 ## Sperre bis Heiligabend (20.12.)
 - ☑ Countdown-Sperre bis 24.12. 0 Uhr, Durchlass per `?admin` oder Passwort, „Sperre wieder an“ in der Spielleitung (Tobi, 20.12.)
 - ☑ Freigabe auf 24.12., 17 Uhr gelegt, Absturz im Intro dazu passend auf 16:42 Uhr (Tobi, 23.12.)
+- ☑ Start kurzfristig von 17 auf 19 Uhr verschoben, Absturz auf 18:42 Uhr, Verspätung in Brief und Dialogen erklärt (Tobi, 24.12.)
 - ☑ Vorab-Seite fürs Handy `post.html`: Brief, Countdown, Elfen mit Aufgabenliste, Alarm ab 16:42 Uhr (Tobi, 23.12.)
 
 ## Ideen nach der Komplettprüfung (23.12.)

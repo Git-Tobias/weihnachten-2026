@@ -4,13 +4,13 @@
 
 export const sperre = {
   aktiv: true,                    // false = keine Sperre
-  ab: '2026-12-24T17:00:00',      // ab hier offen (auch Countdown auf post.html), Ortszeit des Laptops (ohne „Z“ am Ende!)
+  ab: '2026-12-24T19:00:00',      // ab hier offen (auch Countdown auf post.html), Ortszeit des Laptops (ohne „Z“ am Ende!)
   passwort: '581hpjisf6',         // Hash, neu erzeugen mit: node tools/passwort.mjs "neues passwort"
   texte: {
     kicker: 'Festkomitee Frostwinkel',
-    sub: 'öffnet an Heiligabend um 17 Uhr',
-    text: 'Im Dorf laufen noch die letzten Vorbereitungen. Bis dahin bleibt abgesperrt. Bitte nicht hinter die Warnbaken treten.',
-    textAlarm: 'Um 16:42 Uhr hat es laut gerumst. Der Krisenstab tagt. Bitte Ruhe bewahren und nicht hinter die Warnbaken treten.', // ab `ueberflug` (post.js), wie auf der Handy-Seite
+    sub: 'öffnet an Heiligabend um 19 Uhr',
+    text: 'Neue Uhrzeit: Der Weihnachtsmann hat zwei Stunden Verspätung. Bis dahin bleibt abgesperrt. Bitte nicht hinter die Warnbaken treten.',
+    textAlarm: 'Um 18:42 Uhr hat es laut gerumst. Der Krisenstab tagt. Bitte Ruhe bewahren und nicht hinter die Warnbaken treten.', // ab `ueberflug` (post.js), wie auf der Handy-Seite
     knopf: '🔑',
     falsch: 'Falsches Passwort. Die Elfin am Absperrband schüttelt den Kopf.',
   },
