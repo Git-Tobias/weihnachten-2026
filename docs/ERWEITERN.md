@@ -150,13 +150,13 @@ Tests: `tools/smoke.mjs` stellt die Uhr (Countdown, falsches Passwort, Ablauf, F
 
 ## Post aus Frostwinkel (Vorab-Seite fürs Handy)
 `post.html` ist die Seite zum Verschicken. Alle Texte und Zeiten stehen in `js/data/post.js`, die Szene in `js/art/postszene.js`.
-- Drei Phasen nach der Uhr des Geräts: `vorher` (Vorbereitungen), `alarm` (ab `ueberflug`, 16:42 Uhr), `offen` (ab `ab` in `sperre.js`).
+- Drei Phasen nach der Uhr des Geräts: `vorher` (Vorbereitungen), `alarm` (ab `ueberflug`, 18:42 Uhr), `offen` (ab `ab` in `sperre.js`).
 - `aufgaben`: aufsteigend nach `ab`; mit `teil` erscheint beim Erledigen ein Stück der Szene (`data-teil="…"`).
 - `leute`: Sprüche beim Antippen, `lauf: [von, bis, Tempo, Reihe]` für laufende Elfen, sonst fester Platz (`data-wer="…"`).
-- Vorschau zu jeder Uhrzeit: `post.html?zeit=2026-12-24T16:50`.
+- Vorschau zu jeder Uhrzeit: `post.html?zeit=2026-12-24T18:50`.
 - Handys, die den Spiel-Link öffnen, landen automatisch auf `post.html` (Weiche in `index.html`, `?admin` ausgenommen).
 - Neue Startzeit? `ab` in `sperre.js` ändern, dann `node tools/check.mjs`: Es meldet jeden Text, der noch die alte Zeit nennt.
-- Vorschaubild für WhatsApp: `assets/post-vorschau.jpg` (1200 × 630).
+- Vorschaubild für WhatsApp: `assets/post-vorschau-19uhr.jpg` (1200 × 630), enthält die Uhrzeit. Bei neuer Zeit neu aufnehmen und umbenennen, WhatsApp merkt sich sonst das alte Bild.
 
 ## Prüf-Tool (Pflicht vor jedem Push)
 ```
@@ -181,7 +181,7 @@ Ausgabe: je Bereich `✓`/`✗`, darunter `FEHLER datei: Grund` bzw. `HINWEIS �
 | Selbsttest | derselbe Code wie unter `?admin` (`js/selfcheck.js`), Grafik-Infos aus `sprites.svg` und `js/art/` |
 | Verweise, Flags, tote & doppelte Einträge | jede abgefragte Flag/Notiz/Geschenk/Ort wird irgendwo gesetzt; unbekannte Bedingungen (wären immer falsch); unbenutzte Dialoge, Notizen, Figuren, Minispiele; Stationen ohne `station:`-Start; doppelte Schlüssel (auch beim Zusammenführen der Kapitel in `story.js`); Dialog-Fallen (`if` ohne `goto`, unerreichbare Zeilen, doppelte Sprungmarken) |
 | CSS-Animation vs. SVG-Position | kein SVG-Element hat `transform="…"` **und** eine Klasse, deren CSS-Animation `transform` ändert (die Animation würde die Position überschreiben) |
-| Vorab-Seite (post.html) | Uhrzeiten in Brief, Intro und Sperre passen zusammen, Aufgaben aufsteigend, alle Figuren und Szenenteile gezeichnet, Texte verraten nichts (smoke: vier Handygrößen, Alarm, ab 17 Uhr, Weiterleitung) |
+| Vorab-Seite (post.html) | Uhrzeiten in Brief, Intro und Sperre passen zusammen, Aufgaben aufsteigend, alle Figuren und Szenenteile gezeichnet, Texte verraten nichts (smoke: vier Handygrößen, Alarm, ab Spielstart, Weiterleitung) |
 | Rätsel-Logik | Zahlenschloss: Zettel passen zum Code und lassen **genau einen** Code zu; W20 und Brettspiel eindeutig; Buchstabensalat = Buchstaben der Antwort; Lösungstext enthält eine erlaubte Antwort; `correct` gültig; Wechselgeld geht mit der Kasse auf; Filmriss ohne doppelte Antworten |
 | Story-Durchlauf (Graph) | spielt vom Start alle Klick- und Antwort-Kombinationen durch (mit `check`/`apply` aus `state.js`): Geschenke und Finale erreichbar? **Sackgassen** (mit Klickweg)? Dialoge, die nie drankommen? Zustände ohne „!“? |
 

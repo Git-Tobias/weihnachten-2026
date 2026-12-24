@@ -75,6 +75,7 @@ body { touch-action: manipulation; -webkit-user-select: none; -webkit-tap-highli
 .brief p { margin: 0 0 .75em; }
 .brief-kopf { color: var(--red); font-weight: 700; font-size: 1.15em; margin-bottom: .6em; }
 .brief-termin { background: var(--violet); color: var(--gold); border-radius: 12px; padding: .5em; margin: 0 0 .75em; text-align: center; font-weight: 700; font-size: 1.3em; }
+.brief-termin s { opacity: .55; font-weight: 500; }
 .brief-gruss { font-weight: 600; }
 .brief .brief-ps { font-size: .92em; color: #5b4a7a; }
 .brief .btn { display: block; margin: 1em auto 0; }

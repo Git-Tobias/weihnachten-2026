@@ -65,6 +65,7 @@ export const notes = {
 export const ticker = [
   { text: 'Schlitten raucht weiterhin, aber stilvoll', if: '!flag:finaleBereit' },
   'Plätzchenvorrat: stabil',
+  { text: 'Festkomitee verlegt Heiligabend von 17 auf 19 Uhr, 17 Uhr ist beleidigt', if: '!flag:abgeflogen' },
   { text: 'Rentier Kasimir zuletzt am Waldrand gesichtet', if: 'chapter<4' },
   { text: 'Krisenstab empfiehlt: Ruhe bewahren, Glühwein trinken', if: '!flag:abgeflogen' },
   'Lichterkette am Marktplatz flackert planmäßig',
@@ -171,15 +172,18 @@ export const dialogs = {
   ...nfDialogs,
   intro: [
     { who: 'santa', text: 'Hohoho … ho … autsch. Wer hat denn da einen Kirchturm mitten in meine Flugroute gestellt?' },
-    { who: 'pixel', text: 'Lagebericht, Chef! Schlitten: Totalschaden. Rentiere: geflüchtet. Stimmung: hervorragend. Den Umständen entsprechend.' },
+    { who: 'pixel', text: 'Lagebericht, Chef! Ankunft: zwei Stunden zu spät. Schlitten: Totalschaden. Rentiere: geflüchtet. Stimmung: hervorragend. Den Umständen entsprechend.' },
     { who: 'santa', text: 'Und die Geschenke?' },
     { who: 'pixel', text: 'Gute Nachricht: Der Krisenstab hat 99,7 Prozent eingesammelt. Schlechte Nachricht: Es fehlen genau neun. Für einen Markus, eine Bettina und einen Steffen.' },
     { who: 'santa', text: 'Ausgerechnet! Die drei stehen seit Jahren ganz oben auf der Liste der Braven. Na gut … meistens.',
       choices: [
         { text: 'Wo sind die Geschenke jetzt?', goto: 'wo' },
+        { text: 'Sollte es nicht schon um 17 Uhr losgehen?', goto: 'verspaetung' },
         { text: 'Wer seid ihr überhaupt?', goto: 'wer' },
         { text: 'Ist der Schlitten eigentlich versichert?', goto: 'versichert' },
       ] },
+    { label: 'verspaetung', who: 'santa', text: 'Sollte es! Aber kurz hinter dem Polarkreis fiel Kasimir ein, dass er seinen Strohhalm vergessen hat. Also alles umdrehen, zurück, Halm holen. Zwei Stunden!' },
+    { who: 'pixel', text: 'Darum hat das Festkomitee alles auf 19 Uhr verschoben. Nur der Kirchturm war pünktlich.' },
     { label: 'wer', who: 'pixel', text: 'Oberelfin Pixel, Leiterin des Weihnachts-Krisenstabs. Mit Klemmbrett. Das Klemmbrett ist das Wichtigste.' },
     { who: 'santa', text: 'Und ich bin der mit dem Bart. Den kennt ihr ja.' },
     { label: 'versichert', who: 'pixel', text: 'Vollkasko! Ausgenommen sind Kirchtürme, Rentierstreiks und höhere Gewalt. Also genau das hier.' },
@@ -227,7 +231,7 @@ export const dialogs = {
     { who: 'info', text: 'Kasimir summt zufrieden vor sich hin. Seit ihr sein Lied erraten habt, hat er euch ins Herz geschlossen. Er bietet euch einen angekauten Strohhalm an.' },
   ],
   kasimir: [
-    { who: 'info', text: 'Rentier Kasimir kaut gelangweilt auf einem Strohhalm. Es sieht nicht so aus, als wolle es heute noch irgendwohin fliegen.' },
+    { who: 'info', text: 'Rentier Kasimir kaut gelangweilt auf einem Strohhalm. Angeblich kam der Schlitten genau deswegen zwei Stunden zu spät. Es sieht nicht so aus, als wolle es heute noch irgendwohin fliegen.' },
   ],
   zelt: [
     { who: 'info', text: 'Das Krisenstab-Zelt. Drinnen: ein Klapptisch, eine Thermoskanne Glühwein und eine Pinnwand mit der Aufschrift „LAGE“. Darunter ein gemaltes Fragezeichen.' },
@@ -236,6 +240,6 @@ export const dialogs = {
 
 // Intro-Sequenz (Untertitel während der Absturz-Animation)
 export const introCaptions = [
-  'Heiligabend, 16:42 Uhr.',   // vor Spielbeginn (17 Uhr), gleiche Zeit wie `ueberflug` in post.js
+  'Heiligabend, 18:42 Uhr. Zwei Stunden Verspätung.',   // vor Spielbeginn (19 Uhr), gleiche Zeit wie `ueberflug` in post.js
   'Irgendwo über einem kleinen Dorf namens Frostwinkel …',
 ];

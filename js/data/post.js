@@ -2,33 +2,36 @@
 //  POST AUS FROSTWINKEL – Texte der Vorab-Seite post.html (fürs Handy, zum Verschicken vor Heiligabend).
 //  Spielt VOR dem Absturz: nichts über Rätsel, Lösungen, Geschenke oder die Notlandung verraten.
 //  Startzeit des Spiels: `ab` in sperre.js. Der Rest hängt an der Uhr des Geräts (Ortszeit, ohne „Z“).
-//  Vorschau zu einer anderen Uhrzeit: post.html?zeit=2026-12-24T16:50
+//  Vorschau zu einer anderen Uhrzeit: post.html?zeit=2026-12-24T18:50
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Ab hier ist im Dorf etwas passiert. Muss zur Uhrzeit im Intro passen (introCaptions in story.js).
-export const ueberflug = '2026-12-24T16:42:00';
+export const ueberflug = '2026-12-24T18:42:00';
 
 export const brief = {
   absender: 'Festkomitee Frostwinkel',
   an: ['Markus, Bettina', 'und Steffen'],
-  knopf: 'Brief öffnen',
+  stempel: 'NEUE UHRZEIT',
+  knopf: 'Eilbrief öffnen',
   anrede: 'Liebe Familie,',
   absaetze: [
-    'ganz Frostwinkel steckt in den Vorbereitungen für Heiligabend. Um 16:42 Uhr fliegt der Weihnachtsmann über unser Dorf. Laut Flugplan ohne Zwischenfälle.',
-    'Danach seid ihr herzlich eingeladen:',
+    'kleine Planänderung! Ein Rentier hat zu Hause etwas vergessen, und der Weihnachtsmann musste noch mal umkehren. Er fliegt erst um 18:42 statt um 16:42 Uhr über unser Dorf. Laut Flugplan weiterhin ohne Zwischenfälle.',
+    'Darum fangen auch wir zwei Stunden später an:',
   ],
-  termin: '24. Dezember, 17 Uhr',
-  mitbringen: 'Bitte mitbringen: warme Socken, Kekse und drei ausgeruhte Köpfe.',
+  tag: '24. Dezember,',
+  terminAlt: '17 Uhr',   // wird durchgestrichen; leer lassen, wenn nichts verschoben ist
+  termin: '19 Uhr',
+  mitbringen: 'Bitte mitbringen: warme Socken, Kekse und drei ausgeruhte Köpfe. Zum Ausruhen habt ihr jetzt zwei Stunden mehr.',
   gruss: 'Euer Festkomitee',
-  ps: 'PS: Der Krisenstab wurde nur vorsorglich gegründet. Es gibt keine Krise.',
+  ps: 'PS: Der Krisenstab wurde nur vorsorglich gegründet. Eine Verspätung ist noch keine Krise.',
   weiter: 'Ins Dorf schauen',
   zurueck: 'Zurück ins Dorf',
 };
 
 // Kopfzeile je Phase. offen: `text` fürs Handy, `textLaptop` + Knopf auf großen Bildschirmen.
 export const phasen = {
-  vorher: { sub: 'Heiligabend, 17 Uhr', text: 'Die Vorbereitungen laufen. Tippt die Elfen ruhig an.' },
-  alarm: { sub: 'Bitte Ruhe bewahren', text: 'Um 16:42 Uhr hat es laut gerumst. Der Krisenstab tagt. Näheres um 17 Uhr am Laptop.' },
+  vorher: { sub: 'Heiligabend, 19 Uhr', text: 'Neue Uhrzeit: 19 statt 17 Uhr! Der Weihnachtsmann hat Verspätung. Tippt die Elfen ruhig an.' },
+  alarm: { sub: 'Bitte Ruhe bewahren', text: 'Um 18:42 Uhr hat es laut gerumst. Der Krisenstab tagt. Näheres um 19 Uhr am Laptop.' },
   offen: {
     sub: 'Es geht los!',
     text: 'Frostwinkel braucht euch. Alle drei. Sofort. Legt das Handy weg und kommt an den Laptop.',
@@ -51,6 +54,8 @@ export const aufgaben = [
   { ab: '2026-12-24T13:00', jetzt: 'Wimpel aufhängen', fertig: 'Wimpel aufgehängt.', teil: 'wimpel' },
   { ab: '2026-12-24T15:00', jetzt: 'Warnbaken aufstellen', fertig: 'Warnbaken aufgestellt. Rein vorsorglich.', teil: 'baken' },
   { ab: '2026-12-24T16:30', jetzt: 'Kirchturm abstauben', fertig: 'Kirchturm abgestaubt, damit man ihn von oben gut sieht.' },
+  { ab: '2026-12-24T17:00', jetzt: 'Pünktlich um 17 Uhr fertig sein', fertig: 'Um 17 Uhr waren alle fertig. Außer dem Weihnachtsmann.' },
+  { ab: '2026-12-24T18:15', jetzt: 'Plätzchen bewachen', fertig: 'Plätzchen bewacht. Es sind fast noch alle da.' },
   { ab: ueberflug, jetzt: 'Nach oben schauen und winken', fertig: 'Gewunken. Dann hat es gerumst.' },
 ];
 export const planTexte = {
@@ -66,15 +71,15 @@ export const planTexte = {
 export const leute = {
   schraube: {
     name: 'Elf Schraube', figur: 'elf-box', lauf: [-1.1, 0.7, 46, 1],
-    sagt: ['Ich trage dieses Paket von links nach rechts. Morgen trage ich es zurück.', 'Vorsicht, zerbrechlich! Oder leer. Ich habe nicht nachgesehen.', 'Hinten links fehlt noch was. Ich weiß nur nicht, was. Und wo hinten ist.'],
+    sagt: ['Ich trage dieses Paket von links nach rechts. Zwei Stunden mehr heißt: noch vierzigmal zurück.', 'Vorsicht, zerbrechlich! Oder leer. Ich habe nicht nachgesehen.', 'Hinten links fehlt noch was. Ich weiß nur nicht, was. Und wo hinten ist.'],
   },
   kruemel: {
     name: 'Elf Krümel', figur: 'elf', stil: '--hat:#7b5cd6;--band:#f3c95b;--pom:#f3c95b', lauf: [-0.5, 1.1, 62, 2],
-    sagt: ['Welche Plätzchen? Ich habe keine Plätzchen gesehen. Das sind Bartkrümel.', 'Seid ihr alle versorgt? Genug getrunken? Genug gegessen? Ich frage nur, falls etwas übrig ist.', 'Die Stimmung liegt bei 36,9. Das ist kurz vor festlich.'],
+    sagt: ['Welche Plätzchen? Ich habe keine Plätzchen gesehen. Das sind Bartkrümel.', 'Seid ihr alle versorgt? Genug getrunken? Genug gegessen? Ich frage nur, falls etwas übrig ist.', 'Zwei Stunden Verspätung! So lange sollen die Plätzchen halten? Ich verspreche nichts.'],
   },
   streusel: {
     name: 'Elf Streusel', figur: 'elf', stil: '--hat:#c4823f;--pom:#f08ab8', lauf: [-0.9, 0.2, 34, 2],
-    sagt: ['Ich stehe in keiner Schlange. Das fühlt sich falsch an.', 'Wir haben Decken bereitgelegt. Einschlafen ist erlaubt. Schnarchen wird protokolliert.', 'Drei Gäste, drei Stühle. Ich habe zweimal nachgezählt und einmal probegesessen.'],
+    sagt: ['Verspätung heißt: zwei Stunden länger warten. Mein schönstes Weihnachten.', 'Wir haben Decken bereitgelegt. Einschlafen ist erlaubt. Schnarchen wird protokolliert.', 'Drei Gäste, drei Stühle. Ich habe zweimal nachgezählt und einmal probegesessen.'],
   },
   popcorn: {
     name: 'Elf Popcorn', figur: 'elf-popcorn', lauf: [0.1, 1.1, 40, 0],
@@ -82,7 +87,7 @@ export const leute = {
   },
   klingel: {
     name: 'Elf Klingel', figur: 'elf-klingel', lauf: [-1.1, -0.1, 52, 0],
-    sagt: ['Was? 17 Uhr? Ich habe siebzehn Uhren verstanden. Die hängen jetzt alle.', 'Den Kirchturm kann man gar nicht übersehen. Sage ich seit Jahren.'],
+    sagt: ['Was? 19 Uhr? Ich hatte siebzehn Uhren verstanden. Die hängen schon alle. Jetzt fehlen zwei.', 'Den Kirchturm kann man gar nicht übersehen. Sage ich seit Jahren.'],
   },
   loetzinn: {
     name: 'Elf Lötzinn', wo: 'leiter',
@@ -90,7 +95,7 @@ export const leute = {
   },
   gustav: {
     name: 'Schneemann Gustav', wo: 'schneemann',
-    sagt: ['Ich habe mich nicht freiwillig gemeldet. Ich wurde hingestellt.', 'Alle rennen. Ich nicht. Einer muss ja die Nerven behalten.'],
+    sagt: ['Ich habe mich nicht freiwillig gemeldet. Ich wurde hingestellt.', 'Zwei Stunden länger herumstehen? Für mich ändert sich nichts.'],
   },
   turm: {
     name: 'Kirchturm', wo: 'turm',

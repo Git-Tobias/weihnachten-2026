@@ -30,6 +30,11 @@ export async function checkPost(R) {
 const HANDYS = [['handy', 390, 664], ['klein', 360, 560], ['gross', 430, 860], ['quer', 844, 390]];
 
 export async function testPost(browser, base, R, shots) {
+  const { sperre } = await import('../../js/data/sperre.js');
+  const { aufgaben } = await import('../../js/data/post.js');
+  /** Seite, deren Uhr s Sekunden nach dem Spielstart steht (negativ = davor) */
+  const um = (s) => { const d = new Date(zeit(sperre.ab) + s * 1000); return `post.html?zeit=${new Date(d - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 19)}`; };
+  const fertig = aufgaben.filter((a) => zeit(a.ab) <= zeit(sperre.ab) - 5400e3).length; // 90 Minuten vorher, wie V
   const fall = async (name, w, h, pfad, tun, { touch = w < 1100, neu = false } = {}) => {
     const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
     const page = await c.newPage();
@@ -38,7 +43,7 @@ export async function testPost(browser, base, R, shots) {
     page.on('pageerror', (e) => err(`Skriptfehler: ${e.message}`));
     page.on('console', (m) => { if (m.type() === 'error') err(`Konsole: ${m.text()}`); });
     try {
-      if (!neu) await page.addInitScript(() => localStorage.setItem('frostwinkel.post.gelesen', '1'));
+      if (!neu) await page.addInitScript((k) => localStorage.setItem(k, '1'), `frostwinkel.post.gelesen.${sperre.ab}`);
       await page.goto(base + pfad);
       await page.waitForSelector('body.ready', { timeout: 15000 });
       await tun(page, err);
@@ -57,9 +62,9 @@ export async function testPost(browser, base, R, shots) {
   })).forEach(err);
   const phase = (page) => page.evaluate(() => document.body.dataset.phase);
 
-  const V = 'post.html?zeit=2026-12-24T15:30', A = 'post.html?zeit=2026-12-24T16:50', O = 'post.html?zeit=2026-12-24T17:01';
+  const V = um(-5400), A = um(-600), O = um(60);
   const faelle = [
-    ['brief', 360, 560, 'post.html?zeit=2026-12-23T10:30', async (page, err) => {
+    ['brief', 360, 560, um(-109800), async (page, err) => {
       await page.click('.umschlag');
       await page.waitForSelector('.brief [data-zu]');
       const zu = page.locator('.brief [data-zu]');
@@ -79,19 +84,19 @@ export async function testPost(browser, base, R, shots) {
       const b = await page.evaluate(() => { const r = document.getElementById('blase').getBoundingClientRect(); return document.getElementById('blase').classList.contains('da') && r.left >= 0 && r.right <= innerWidth && r.top >= 0; });
       if (!b) err('Sprechblase fehlt oder ragt über den Rand');
       await page.click('#plan');
-      if ((await page.$$('.liste .fertig')).length !== 10) err('Aufgabenliste zeigt nicht 10 erledigte Aufgaben');
+      if ((await page.$$('.liste .fertig')).length !== fertig) err(`Aufgabenliste zeigt nicht ${fertig} erledigte Aufgaben`);
       await page.click('.liste [data-zu]');
-    }], [`${n}-alarm`, w, h, A, async (page, err) => { if ((await phase(page)) !== 'alarm') err('kein Alarm um 16:50'); await passt(page, err); await page.waitForTimeout(shots ? 2500 : 0); }]]),
-    ['ab17', 390, 664, O, async (page, err) => {
-      if ((await phase(page)) !== 'offen') err('um 17:01 noch nicht offen');
+    }], [`${n}-alarm`, w, h, A, async (page, err) => { if ((await phase(page)) !== 'alarm') err('kein Alarm 10 Minuten vor dem Start'); await passt(page, err); await page.waitForTimeout(shots ? 2500 : 0); }]]),
+    ['ab-start', 390, 664, O, async (page, err) => {
+      if ((await phase(page)) !== 'offen') err('nach der Startzeit noch nicht offen');
       if (await page.isVisible('#start')) err('Startknopf am Handy sichtbar, dort läuft das Spiel nicht');
       if (!/Laptop/.test(await page.textContent('#text'))) err('kein Hinweis auf den Laptop');
     }],
-    ['laptop-ab17', 1440, 900, O, async (page, err) => { if (!(await page.isVisible('#start'))) err('Startknopf am Laptop fehlt'); }],
-    ['uebergang', 390, 664, 'post.html?zeit=2026-12-24T16:59:58', async (page, err) => { await page.waitForFunction(() => document.body.dataset.phase === 'offen', null, { timeout: 6000 }).catch(() => err('Countdown läuft nicht von selbst ab')); }],
+    ['laptop-ab-start', 1440, 900, O, async (page, err) => { if (!(await page.isVisible('#start'))) err('Startknopf am Laptop fehlt'); }],
+    ['uebergang', 390, 664, um(-2), async (page, err) => { await page.waitForFunction(() => document.body.dataset.phase === 'offen', null, { timeout: 6000 }).catch(() => err('Countdown läuft nicht von selbst ab')); }],
     ['spiel-link', 390, 664, '', async (page, err) => { if (!page.url().endsWith('post.html')) err('Handy landet mit dem Spiel-Link nicht auf post.html'); }],
     ['spiel-link-laptop', 1440, 900, '', async (page, err) => { if (page.url().endsWith('post.html')) err('Laptop wird vom Spiel weggeleitet'); }],
   ];
   for (let i = 0; i < faelle.length; i += 4) await Promise.all(faelle.slice(i, i + 4).map((f) => fall(...f)));
-  R.info(`${faelle.length} Fälle: Brief, Countdown, Alarm, ab 17 Uhr, Weiterleitung vom Spiel`);
+  R.info(`${faelle.length} Fälle: Brief, Countdown, Alarm, ab Spielstart, Weiterleitung vom Spiel`);
 }

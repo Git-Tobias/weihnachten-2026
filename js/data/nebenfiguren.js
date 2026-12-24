@@ -78,6 +78,7 @@ export const nebenfiguren = {
     name: 'Elf Streusel', portrait: 'p-streusel', label: 'Elf Streusel (wartet)',
     sprueche: [
       'Ich habe Wartemarke 347. Aufgerufen wird gerade die 12. Ich habe Zeit. Ich bin ein Elf, ich werde 400.',
+      'Zwei Stunden Verspätung heute! Andere haben geschimpft. Ich durfte zwei Stunden länger anstehen.',
       'Ich stehe hier gar nicht für Plätzchen an. Ich mag einfach Schlangen. Man lernt Leute kennen.',
       ['Vor mir stand vorhin ein Schneemann.', 'Er ist dann gegangen. Also, eher geschmolzen. Neben dem Ofen.'],
       'Der Krisenstab sagt: Plätzchen sind systemrelevant. Ich sage: Krümel auch. Aber auf mich hört ja keiner.',

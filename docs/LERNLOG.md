@@ -141,6 +141,10 @@ Jeder Eintrag: **Problem → Ursache → Lösung**. Vor neuen Etappen lesen, nac
 - **Textwidersprüche**: Henk wollte erst „im Frühling“, dann „morgen“ und zugleich „noch ein paar Tage“ bleiben · Abflug „kurz vor Mitternacht“, obwohl um 17 Uhr gestartet wird · Sperrseite sprach nach 16:42 Uhr noch von Vorbereitungen, die Handy-Seite schon vom Rumms · Rennrad-Halterung innen und Fahrradträger außen · Krisenstab gab nach seiner Auflösung noch Meldungen im Ticker heraus · „Habt ihr“ und „Haben Sie“ gemischt beim Bürgermeister · Eis-Prüftrupp fragte nach dem Lügner, die Antworten sind Wege → alles angeglichen.
 - **Neu: `tools/zufall.mjs`** (zufällige Reihenfolge, Antworten, „Später“, Neuladen, echte Mausklicks) und **`tools/fehlversuche.mjs`** (jedes Spiel absichtlich schlecht, alle Tipps und Erleichterungen).
 
+## Start auf 19 Uhr verschoben (24.12.)
+- **Wer den Brief schon gelesen hatte, hätte die neue Uhrzeit leicht übersehen** (der Umschlag kommt nur einmal) → der Merker „gelesen“ hängt jetzt an der Startzeit aus `sperre.js`: Nach jeder Verschiebung kommt der Umschlag wieder.
+- **Handy-Tests hatten feste Uhrzeiten** → `um(Sekunden)` in `tools/lib/post.mjs` rechnet ab der Startzeit. Verschieben heißt jetzt: `ab`, `ueberflug` und die Texte ändern, `check.mjs` meldet, was vergessen wurde.
+
 ## Prüfroutine vor jedem Push
 0. **`node tools/check.mjs`, `node tools/smoke.mjs --shots` und `node tools/stabil.mjs`** müssen `ERGEBNIS: OK` zeigen (Details: `docs/ERWEITERN.md` → Prüf-Tool).
 1. Lokal `python3 -m http.server`, mit Playwright bei 1920×1080 und 1440×900 durchklicken (Intro → Dialoge → Panels).
